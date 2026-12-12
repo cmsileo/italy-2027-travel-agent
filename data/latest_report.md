@@ -1,6 +1,6 @@
 # Italy 2027 Family Trip (Venice → Florence → Rome) — Flight & Transport Monitor
 
-**Last Updated:** 2026-12-12 22:19 UTC  
+**Last Updated:** 2026-12-12 22:46 UTC  
 **Origin:** Lancaster, PA (comparing PHL, MDT, BWI, EWR)  
 **Travelers:** 2 Adults + 2 Kids (ages 6, 9)  
 **Budget Target:** $4,600 total door-to-door (Alert under $4,000)
