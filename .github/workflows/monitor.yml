@@ -1,14 +1,17 @@
-name: Daily Italy Flight & Transport Monitor
+name: Twice-Daily Italy Flight & Transport Monitor
 
 on:
   schedule:
-    # Runs daily at 11:00 UTC (7:00 AM EDT / 6:00 AM EST)
-    - cron: "0 11 * * *"
+    # Runs twice daily at 11:00 UTC (~6-7 AM ET) and 23:00 UTC (~6-7 PM ET)
+    - cron: "0 11,23 * * *"
   workflow_dispatch:
   push:
+    branches:
+      - main
     paths:
       - "config/trip.json"
       - "dashboard/index.html"
+      - ".github/workflows/monitor.yml"
 
 permissions:
   contents: write
