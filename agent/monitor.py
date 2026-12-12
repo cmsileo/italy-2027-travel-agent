@@ -240,6 +240,10 @@ def run_monitor(config_path: Path = DEFAULT_CONFIG_PATH) -> dict[str, Any]:
         "history": history,
     }
 
+    if not itineraries and (DATA_DIR / "deals.json").exists():
+        print("[monitor] Warning: 0 itineraries returned; preserving existing deals.json.")
+        return json.loads((DATA_DIR / "deals.json").read_text(encoding="utf-8"))
+
     # Write outputs to both data/ and dashboard/data/ (for GitHub Pages static hosting)
     (DATA_DIR / "deals.json").write_text(json.dumps(deals_payload, indent=2), encoding="utf-8")
     (DATA_DIR / "latest_report.md").write_text(report_md, encoding="utf-8")
@@ -252,9 +256,11 @@ def run_monitor(config_path: Path = DEFAULT_CONFIG_PATH) -> dict[str, Any]:
     if doc_id:
         push_to_google_doc(doc_id, deals_payload, itinerary_doc_url=itinerary_url)
 
+    best_val = deals_payload["summary"]["best_overall_usd"]
+    best_str = f"${best_val:,.0f}" if best_val is not None else "N/A"
     print(
         f"[monitor] Done! Evaluated {len(itineraries)} door-to-door itineraries. "
-        f"Best overall: ${deals_payload['summary']['best_overall_usd']:,.0f}"
+        f"Best overall: {best_str}"
     )
     return deals_payload
 

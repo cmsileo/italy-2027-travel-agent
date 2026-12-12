@@ -738,12 +738,23 @@
           const routeStr = o.is_open_jaw
             ? `${o.origin_airport} → ${o.arrive_italy_airport} &nbsp;/&nbsp; ${o.depart_italy_airport} → ${o.return_airport}`
             : `${o.origin_airport} ↔ ${o.arrive_italy_airport}`;
-          const stopsStr =
-            o.outbound_stops === 0 && o.return_stops === 0
-              ? "Nonstop both ways"
-              : `${o.outbound_stops} stop out / ${o.return_stops} stop back`;
+          const hasLayover = o.outbound_stops > 0 || o.return_stops > 0;
+          const layoverLabel = (() => {
+            if (!hasLayover) return "";
+            const minL = Number(o.min_layover_min || 0);
+            const maxL = Number(o.max_layover_min || 0);
+            if (minL > 0 && maxL > 0 && minL !== maxL) {
+              return `Layover: ${fmtDur(minL)} – ${fmtDur(maxL)}`;
+            }
+            const single = maxL || minL;
+            return single > 0 ? `Layover: ${fmtDur(single)}` : "Layover included";
+          })();
+          const stopsStr = !hasLayover
+            ? "Nonstop both ways"
+            : `${o.outbound_stops} stop out / ${o.return_stops} stop back (${layoverLabel})`;
           const badgesHtml = [
             `<span class="badge ${recClass(i.recommendation)}">${i.recommendation}</span>`,
+            ...(hasLayover && layoverLabel ? [`<span class="badge" style="background:var(--amber-soft);color:var(--amber);">${layoverLabel}</span>`] : []),
             ...i.badges.map((b) => `<span class="badge">${b}</span>`),
           ].join("");
 

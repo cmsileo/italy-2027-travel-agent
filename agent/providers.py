@@ -90,17 +90,32 @@ class SerpApiProvider:
         children = int(travelers["children"])
         hubs = [h["code"] for h in config["origin"]["hubs"]]
         route_pairs = _get_route_pairs(config)
-        date_pairs = config["dates"]["candidate_date_pairs"]
+        date_pairs = sorted(
+            config["dates"]["candidate_date_pairs"],
+            key=lambda d: (0 if d.get("is_primary") else 1),
+        )
         max_stops = int(config["preferences"].get("max_stops", 1))
         stops_param = min(max_stops + 1, 3)
+        max_queries = int(
+            os.environ.get("SERPAPI_MAX_QUERIES")
+            or config.get("integrations", {}).get("serpapi_max_queries_per_run", 12)
+        )
+        queries_used = 0
 
         for dp in date_pairs:
             depart_date = dp["depart"]
             return_date = dp["return"]
             label = dp.get("label", f"{depart_date} → {return_date}")
 
-            for origin in hubs:
-                for dest_in, dest_out in route_pairs:
+            for dest_in, dest_out in route_pairs:
+                for origin in hubs:
+                    if queries_used >= max_queries:
+                        print(
+                            f"[serpapi] Reached per-run query cap ({queries_used}/{max_queries}); "
+                            "stopping to protect API limits."
+                        )
+                        return offers
+                    queries_used += 1
                     is_oj = dest_in != dest_out
                     if is_oj:
                         multi_city = [
@@ -137,6 +152,12 @@ class SerpApiProvider:
                     url = "https://serpapi.com/search.json?" + urllib.parse.urlencode(params)
                     try:
                         payload = _http_json(url)
+                    except urllib.error.HTTPError as exc:
+                        print(f"[serpapi] Skipping {origin}->{dest_in}/{dest_out} ({depart_date}): {exc}")
+                        if exc.code in (401, 403):
+                            print("[serpapi] Auth/quota error (HTTP 401/403); aborting remaining queries.")
+                            return offers
+                        continue
                     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
                         print(f"[serpapi] Skipping {origin}->{dest_in}/{dest_out} ({depart_date}): {exc}")
                         continue
