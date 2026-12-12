@@ -674,7 +674,8 @@ class FastFlightsScraperProvider:
                             currency="USD",
                             max_stops=max_stops,
                         )
-                        results = fast_flights.get_flights(q)
+                        html = fast_flights.fetch_flights_html(q)
+                        parsed_items = self._safe_parse_html(html)
                     except Exception as exc:
                         err = f"{origin}->{dest_in}/{dest_out} ({depart_date}): {type(exc).__name__}: {exc}"
                         print(f"[scraper] Error on {err}")
@@ -683,7 +684,7 @@ class FastFlightsScraperProvider:
                         time.sleep(1.5)
                         continue
 
-                    if not results:
+                    if not parsed_items:
                         self.stats["queries_failed"] += 1
                         self.stats["errors"].append(
                             f"{origin}->{dest_in}/{dest_out} ({depart_date}): 0 results returned"
@@ -692,30 +693,14 @@ class FastFlightsScraperProvider:
                         continue
 
                     self.stats["queries_succeeded"] += 1
-                    for idx, item in enumerate(list(results)[:3]):
-                        price = getattr(item, "price", None)
+                    for idx, item in enumerate(parsed_items[:3]):
+                        price = item["price"]
                         if not price or price <= 0:
                             continue
-                        segs = list(getattr(item, "flights", []) or [])
-                        airlines = list(getattr(item, "airlines", []) or [])
-                        out_stops = max(0, len(segs) - 1)
-                        out_dur = sum(int(getattr(s, "duration", 0) or 0) for s in segs) or 560
-
-                        # Estimate layover duration between consecutive segments if available
-                        layover_mins: list[int] = []
-                        for s_i in range(len(segs) - 1):
-                            try:
-                                arr = segs[s_i].arrival
-                                dep = segs[s_i + 1].departure
-                                arr_m = arr.time[0] * 60 + arr.time[1]
-                                dep_m = dep.time[0] * 60 + dep.time[1]
-                                diff = dep_m - arr_m
-                                if diff < 0:
-                                    diff += 24 * 60
-                                if 20 <= diff <= 900:
-                                    layover_mins.append(diff)
-                            except Exception:
-                                pass
+                        airlines = item["airlines"]
+                        out_stops = item["stops"]
+                        out_dur = item["duration_min"]
+                        layover_mins = item["layover_mins"]
 
                         offers.append(
                             FlightOffer(
@@ -757,6 +742,96 @@ class FastFlightsScraperProvider:
             f"({self.stats['success_rate_pct']}% success rate)."
         )
         return offers
+
+    @staticmethod
+    def _safe_parse_html(html: str) -> list[dict[str, Any]]:
+        """Defensively parse Google Flights `script.ds:1` JSON without crashing on missing optional fields."""
+        from selectolax.lexbor import LexborHTMLParser
+
+        parser = LexborHTMLParser(html)
+        script = parser.css_first(r"script.ds\:1")
+        if script is None:
+            return []
+        js = script.text()
+        if "data:" not in js:
+            return []
+        data = js.split("data:", 1)[1].rsplit(",", 1)[0]
+        if data.endswith("errorHasStatus: true"):
+            return []
+        payload = json.loads(data)
+
+        # Google Flights stores "best flights" in payload[2][0] and "other flights" in payload[3][0]
+        raw_groups: list[Any] = []
+        for idx in (2, 3):
+            if isinstance(payload, list) and len(payload) > idx and isinstance(payload[idx], list):
+                if payload[idx] and isinstance(payload[idx][0], list):
+                    raw_groups.extend(payload[idx][0])
+
+        parsed: list[dict[str, Any]] = []
+        for k in raw_groups:
+            try:
+                if not isinstance(k, list) or len(k) < 2:
+                    continue
+                flight = k[0]
+                price_block = k[1]
+                # Price sits at k[1][0][1]
+                price = None
+                if (
+                    isinstance(price_block, list)
+                    and price_block
+                    and isinstance(price_block[0], list)
+                    and len(price_block[0]) > 1
+                ):
+                    price = price_block[0][1]
+                if not isinstance(price, (int, float)) or price <= 0:
+                    continue
+
+                airlines = flight[1] if isinstance(flight, list) and len(flight) > 1 and isinstance(flight[1], list) else []
+                segs = flight[2] if isinstance(flight, list) and len(flight) > 2 and isinstance(flight[2], list) else []
+                stops = max(0, len(segs) - 1)
+
+                # Total outbound duration: flight[9] if present, else sum of segment durations
+                dur_min = 0
+                if isinstance(flight, list) and len(flight) > 9 and isinstance(flight[9], int):
+                    dur_min = flight[9]
+                if not dur_min:
+                    dur_min = sum(
+                        int(s[11]) for s in segs if isinstance(s, list) and len(s) > 11 and isinstance(s[11], int)
+                    ) or 560
+
+                # Compute layover durations from consecutive segment arrival/departure times
+                layover_mins: list[int] = []
+                for s_i in range(len(segs) - 1):
+                    try:
+                        arr = segs[s_i][10] or []
+                        dep = segs[s_i + 1][8] or []
+                        arr_h = arr[0] if len(arr) > 0 and arr[0] is not None else 0
+                        arr_m = arr[1] if len(arr) > 1 and arr[1] is not None else 0
+                        dep_h = dep[0] if len(dep) > 0 and dep[0] is not None else 0
+                        dep_m = dep[1] if len(dep) > 1 and dep[1] is not None else 0
+                        diff = (dep_h * 60 + dep_m) - (arr_h * 60 + arr_m)
+                        if diff < 0:
+                            diff += 24 * 60
+                        if 20 <= diff <= 900:
+                            layover_mins.append(diff)
+                    except Exception:
+                        pass
+
+                parsed.append(
+                    {
+                        "price": float(price),
+                        "airlines": [str(a) for a in airlines if a],
+                        "stops": stops,
+                        "duration_min": dur_min,
+                        "layover_mins": layover_mins,
+                    }
+                )
+            except Exception:
+                continue
+
+        # Sort cheapest first
+        parsed.sort(key=lambda x: x["price"])
+        return parsed
 
 
 def get_provider(
