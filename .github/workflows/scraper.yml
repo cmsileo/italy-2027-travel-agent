@@ -31,7 +31,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install free fast-flights scraper
-        run: python3 -m pip install --upgrade fast-flights
+        run: python3 -m pip install --upgrade fast-flights typing_extensions
 
       - name: Run free Python scraper (no API key used)
         env:
