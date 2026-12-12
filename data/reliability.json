@@ -1,15 +1,15 @@
 {
   "summary": {
-    "compared_at": "2026-12-12 23:28 UTC",
-    "scraper_snapshot_at": "2026-12-12 23:28 UTC",
+    "compared_at": "2026-12-12 23:34 UTC",
+    "scraper_snapshot_at": "2026-12-12 23:32 UTC",
     "serpapi_routes": 10,
-    "scraper_routes": 0,
-    "matched_routes": 0,
-    "coverage_pct": 0.0,
-    "within_4pct_accuracy_pct": 0.0,
-    "avg_abs_diff_usd": null,
-    "avg_abs_diff_pct": null,
-    "scraper_fetch_success_rate_pct": 0.0
+    "scraper_routes": 5,
+    "matched_routes": 4,
+    "coverage_pct": 40.0,
+    "within_4pct_accuracy_pct": 100.0,
+    "avg_abs_diff_usd": 66.25,
+    "avg_abs_diff_pct": 1.0,
+    "scraper_fetch_success_rate_pct": 62.5
   },
   "routes": [
     {
@@ -26,21 +26,21 @@
       "route": "BWI\u2192MXP/FCO\u2192BWI (2027-06-06..2027-06-17)",
       "serpapi_airfare_usd": 5680.0,
       "serpapi_airline": "Icelandair",
-      "scraper_airfare_usd": null,
-      "scraper_airline": null,
-      "diff_usd": null,
-      "diff_pct": null,
-      "verdict": "Scraper Missed"
+      "scraper_airfare_usd": 5680.0,
+      "scraper_airline": "Icelandair",
+      "diff_usd": 0.0,
+      "diff_pct": 0.0,
+      "verdict": "Exact Match"
     },
     {
       "route": "BWI\u2192VCE/FCO\u2192BWI (2027-06-06..2027-06-17)",
       "serpapi_airfare_usd": 6572.0,
       "serpapi_airline": "Delta",
-      "scraper_airfare_usd": null,
-      "scraper_airline": null,
-      "diff_usd": null,
-      "diff_pct": null,
-      "verdict": "Scraper Missed"
+      "scraper_airfare_usd": 6307.0,
+      "scraper_airline": "Icelandair",
+      "diff_usd": -265.0,
+      "diff_pct": -4.0,
+      "verdict": "Close (<4%)"
     },
     {
       "route": "EWR\u2192BLQ/FCO\u2192EWR (2027-06-06..2027-06-17)",
@@ -56,11 +56,11 @@
       "route": "EWR\u2192MXP/FCO\u2192EWR (2027-06-06..2027-06-17)",
       "serpapi_airfare_usd": 2816.0,
       "serpapi_airline": "Tap Air Portugal",
-      "scraper_airfare_usd": null,
-      "scraper_airline": null,
-      "diff_usd": null,
-      "diff_pct": null,
-      "verdict": "Scraper Missed"
+      "scraper_airfare_usd": 2816.0,
+      "scraper_airline": "Tap Air Portugal",
+      "diff_usd": 0.0,
+      "diff_pct": 0.0,
+      "verdict": "Exact Match"
     },
     {
       "route": "EWR\u2192VCE/FCO\u2192EWR (2027-06-06..2027-06-17)",
@@ -76,11 +76,11 @@
       "route": "MDT\u2192MXP/FCO\u2192MDT (2027-06-06..2027-06-17)",
       "serpapi_airfare_usd": 5640.0,
       "serpapi_airline": "United",
-      "scraper_airfare_usd": null,
-      "scraper_airline": null,
-      "diff_usd": null,
-      "diff_pct": null,
-      "verdict": "Scraper Missed"
+      "scraper_airfare_usd": 5640.0,
+      "scraper_airline": "United",
+      "diff_usd": 0.0,
+      "diff_pct": 0.0,
+      "verdict": "Exact Match"
     },
     {
       "route": "MDT\u2192VCE/FCO\u2192MDT (2027-06-06..2027-06-17)",
@@ -111,18 +111,28 @@
       "diff_usd": null,
       "diff_pct": null,
       "verdict": "Scraper Missed"
+    },
+    {
+      "route": "PHL\u2192VCE/FCO\u2192PHL (2027-06-06..2027-06-17)",
+      "serpapi_airfare_usd": null,
+      "serpapi_airline": null,
+      "scraper_airfare_usd": 6175.0,
+      "scraper_airline": "British Airways",
+      "diff_usd": null,
+      "diff_pct": null,
+      "verdict": "Scraper Only"
     }
   ],
   "history": [
     {
       "date": "2026-12-12",
-      "compared_at": "2026-12-12 23:28 UTC",
-      "matched_routes": 0,
+      "compared_at": "2026-12-12 23:34 UTC",
+      "matched_routes": 4,
       "serpapi_routes": 10,
-      "coverage_pct": 0.0,
-      "within_4pct_accuracy_pct": 0.0,
-      "avg_abs_diff_usd": null,
-      "avg_abs_diff_pct": null
+      "coverage_pct": 40.0,
+      "within_4pct_accuracy_pct": 100.0,
+      "avg_abs_diff_usd": 66.25,
+      "avg_abs_diff_pct": 1.0
     }
   ]
 }
