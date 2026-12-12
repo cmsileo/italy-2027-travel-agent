@@ -1,9 +1,9 @@
-name: Italy Flight & Transport Monitor
+name: Daily Italy Flight & Transport Monitor
 
 on:
   schedule:
-    # Runs every 3 days at 12:00 UTC (~7-8 AM ET) — ~10 runs/month × 8 queries = ~80/month (fits SerpApi 100/mo free tier)
-    - cron: "0 12 */3 * *"
+    # Runs once daily at 12:00 UTC (~7:00 AM EST / 8:00 AM EDT) — 30 runs/mo × 8 queries = 240/mo (fits SerpApi 250/mo free tier)
+    - cron: "0 12 * * *"
   workflow_dispatch:
   push:
     branches:
