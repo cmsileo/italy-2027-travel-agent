@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-12 23:25 UTC",
+  "provider": "python_fast_flights",
+  "scraper_stats": {
+    "queries_attempted": 0,
+    "queries_succeeded": 0,
+    "queries_failed": 0,
+    "success_rate_pct": 0.0,
+    "errors": [
+      "fast-flights package not installed: No module named 'typing_extensions'"
+    ]
+  },
+  "summary": {
+    "total_options_evaluated": 0,
+    "best_overall_usd": null,
+    "lowest_total_usd": null
+  },
+  "itineraries": []
+}
