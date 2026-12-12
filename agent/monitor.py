@@ -189,11 +189,15 @@ def update_history(
 
 
 from agent.gdocs_sync import push_to_google_doc
+from agent.reliability import compare_serpapi_vs_scraper
 
 
-def run_monitor(config_path: Path = DEFAULT_CONFIG_PATH) -> dict[str, Any]:
+def run_monitor(
+    config_path: Path = DEFAULT_CONFIG_PATH,
+    mode: str | None = None,
+) -> dict[str, Any]:
     config = json.loads(config_path.read_text(encoding="utf-8"))
-    provider = get_provider(config)
+    provider = get_provider(config, mode=mode)
     now = datetime.now(timezone.utc)
     run_timestamp = now.strftime("%Y-%m-%d %H:%M UTC")
     run_date = now.strftime("%Y-%m-%d")
@@ -205,6 +209,58 @@ def run_monitor(config_path: Path = DEFAULT_CONFIG_PATH) -> dict[str, Any]:
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     DASHBOARD_DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Free Python scraper mode: write dedicated scraper_latest.json without overwriting SerpApi deals.json
+    if provider.name == "python_fast_flights":
+        scraper_payload = {
+            "generated_at": run_timestamp,
+            "provider": provider.name,
+            "scraper_stats": getattr(provider, "stats", {}),
+            "summary": {
+                "total_options_evaluated": len(itineraries),
+                "best_overall_usd": itineraries[0].door_to_door_total_usd if itineraries else None,
+                "lowest_total_usd": (
+                    min(i.door_to_door_total_usd for i in itineraries) if itineraries else None
+                ),
+            },
+            "itineraries": [i.to_dict() for i in itineraries],
+        }
+        (DATA_DIR / "scraper_latest.json").write_text(
+            json.dumps(scraper_payload, indent=2), encoding="utf-8"
+        )
+        (DASHBOARD_DATA_DIR / "scraper_latest.json").write_text(
+            json.dumps(scraper_payload, indent=2), encoding="utf-8"
+        )
+        # Also refresh reliability comparison if we already have a SerpApi deals.json snapshot
+        deals_file = DATA_DIR / "deals.json"
+        if deals_file.exists():
+            try:
+                existing_deals = json.loads(deals_file.read_text(encoding="utf-8"))
+                if not existing_deals.get("is_simulated") and existing_deals.get("itineraries"):
+                    from agent.models import FlightOffer
+
+                    serp_itins = [
+                        EvaluatedItinerary(
+                            **{**item, "offer": FlightOffer(**item["offer"])}
+                        )
+                        for item in existing_deals["itineraries"]
+                    ]
+                    rel = compare_serpapi_vs_scraper(
+                        serp_itins, scraper_payload, DATA_DIR / "reliability.json"
+                    )
+                    (DASHBOARD_DATA_DIR / "reliability.json").write_text(
+                        json.dumps(rel, indent=2), encoding="utf-8"
+                    )
+            except Exception as exc:
+                print(f"[reliability] Skipping scraper-side comparison: {exc}")
+
+        best_val = scraper_payload["summary"]["best_overall_usd"]
+        best_str = f"${best_val:,.0f}" if best_val is not None else "N/A"
+        print(
+            f"[scraper] Saved {len(itineraries)} door-to-door itineraries to scraper_latest.json. "
+            f"Best overall: {best_str}"
+        )
+        return scraper_payload
 
     history = update_history(DATA_DIR / "history.json", itineraries, run_date, is_simulated)
     report_md = generate_markdown_report(config, itineraries, provider.name, is_simulated, run_timestamp)
@@ -250,6 +306,24 @@ def run_monitor(config_path: Path = DEFAULT_CONFIG_PATH) -> dict[str, Any]:
     (DASHBOARD_DATA_DIR / "deals.json").write_text(json.dumps(deals_payload, indent=2), encoding="utf-8")
     (DASHBOARD_DATA_DIR / "trip.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
 
+    # Compare live SerpApi results against latest Python scraper snapshot for reliability tracking
+    if not is_simulated:
+        scraper_file = DATA_DIR / "scraper_latest.json"
+        scraper_payload = (
+            json.loads(scraper_file.read_text(encoding="utf-8"))
+            if scraper_file.exists()
+            else None
+        )
+        rel = compare_serpapi_vs_scraper(itineraries, scraper_payload, DATA_DIR / "reliability.json")
+        (DASHBOARD_DATA_DIR / "reliability.json").write_text(
+            json.dumps(rel, indent=2), encoding="utf-8"
+        )
+        s = rel["summary"]
+        print(
+            f"[reliability] SerpApi vs Python scraper: {s['matched_routes']}/{s['serpapi_routes']} "
+            f"routes matched ({s['coverage_pct']}%), avg diff: {s['avg_abs_diff_usd']}"
+        )
+
     # Optional styled Google Doc sync
     doc_id = os.environ.get("GOOGLE_DOC_ID") or config.get("integrations", {}).get("google_doc_id", "")
     itinerary_url = os.environ.get("ITINERARY_DOC_URL", "")
@@ -273,8 +347,15 @@ def main() -> None:
         default=DEFAULT_CONFIG_PATH,
         help="Path to trip.json configuration file",
     )
+    parser.add_argument(
+        "--mode",
+        type=str,
+        default=None,
+        choices=["auto", "serpapi", "amadeus", "scraper", "simulated"],
+        help="Override flight search provider mode",
+    )
     args = parser.parse_args()
-    run_monitor(args.config)
+    run_monitor(args.config, mode=args.mode)
 
 
 if __name__ == "__main__":

@@ -597,12 +597,181 @@ class BaselineSimulatorProvider:
         return offers
 
 
-def get_provider(config: dict[str, Any]) -> SerpApiProvider | AmadeusProvider | BaselineSimulatorProvider:
-    """Select the best configured flight search provider from environment variables."""
+class FastFlightsScraperProvider:
+    """Free open-source Google Flights scraper via `fast-flights` (no API key needed)."""
+
+    name = "python_fast_flights"
+
+    def __init__(self) -> None:
+        self.stats: dict[str, Any] = {
+            "queries_attempted": 0,
+            "queries_succeeded": 0,
+            "queries_failed": 0,
+            "success_rate_pct": 0.0,
+            "errors": [],
+        }
+
+    def search(self, config: dict[str, Any]) -> list[FlightOffer]:
+        import time
+
+        try:
+            import fast_flights
+        except ImportError as exc:
+            msg = f"fast-flights package not installed: {exc}"
+            print(f"[scraper] {msg}")
+            self.stats["errors"].append(msg)
+            return []
+
+        offers: list[FlightOffer] = []
+        travelers = config["travelers"]
+        adults = int(travelers["adults"])
+        children = int(travelers["children"])
+        hubs = [h["code"] for h in config["origin"]["hubs"]]
+        route_pairs = _get_route_pairs(config)
+        date_pairs = sorted(
+            config["dates"]["candidate_date_pairs"],
+            key=lambda d: (0 if d.get("is_primary") else 1),
+        )
+        max_stops = int(config["preferences"].get("max_stops", 1))
+        max_queries = int(
+            os.environ.get("SCRAPER_MAX_QUERIES")
+            or config.get("integrations", {}).get("scraper_max_queries_per_run", 8)
+        )
+
+        # Match the same primary routes SerpApi checks so comparisons are apples-to-apples
+        for dp in date_pairs:
+            depart_date = dp["depart"]
+            return_date = dp["return"]
+            label = dp.get("label", f"{depart_date} → {return_date}")
+
+            for dest_in, dest_out in route_pairs:
+                for origin in hubs:
+                    if self.stats["queries_attempted"] >= max_queries:
+                        break
+                    self.stats["queries_attempted"] += 1
+                    is_oj = dest_in != dest_out
+
+                    try:
+                        q = fast_flights.create_query(
+                            flights=[
+                                fast_flights.FlightQuery(
+                                    date=depart_date,
+                                    from_airport=origin,
+                                    to_airport=dest_in,
+                                    max_stops=max_stops,
+                                ),
+                                fast_flights.FlightQuery(
+                                    date=return_date,
+                                    from_airport=dest_out,
+                                    to_airport=origin,
+                                    max_stops=max_stops,
+                                ),
+                            ],
+                            seat=config["preferences"].get("cabin_class", "economy").lower(),
+                            trip="multi-city" if is_oj else "round-trip",
+                            passengers=fast_flights.Passengers(adults=adults, children=children),
+                            language="en-US",
+                            currency="USD",
+                            max_stops=max_stops,
+                        )
+                        results = fast_flights.get_flights(q)
+                    except Exception as exc:
+                        err = f"{origin}->{dest_in}/{dest_out} ({depart_date}): {type(exc).__name__}: {exc}"
+                        print(f"[scraper] Error on {err}")
+                        self.stats["queries_failed"] += 1
+                        self.stats["errors"].append(err[:180])
+                        time.sleep(1.5)
+                        continue
+
+                    if not results:
+                        self.stats["queries_failed"] += 1
+                        self.stats["errors"].append(
+                            f"{origin}->{dest_in}/{dest_out} ({depart_date}): 0 results returned"
+                        )
+                        time.sleep(1.2)
+                        continue
+
+                    self.stats["queries_succeeded"] += 1
+                    for idx, item in enumerate(list(results)[:3]):
+                        price = getattr(item, "price", None)
+                        if not price or price <= 0:
+                            continue
+                        segs = list(getattr(item, "flights", []) or [])
+                        airlines = list(getattr(item, "airlines", []) or [])
+                        out_stops = max(0, len(segs) - 1)
+                        out_dur = sum(int(getattr(s, "duration", 0) or 0) for s in segs) or 560
+
+                        # Estimate layover duration between consecutive segments if available
+                        layover_mins: list[int] = []
+                        for s_i in range(len(segs) - 1):
+                            try:
+                                arr = segs[s_i].arrival
+                                dep = segs[s_i + 1].departure
+                                arr_m = arr.time[0] * 60 + arr.time[1]
+                                dep_m = dep.time[0] * 60 + dep.time[1]
+                                diff = dep_m - arr_m
+                                if diff < 0:
+                                    diff += 24 * 60
+                                if 20 <= diff <= 900:
+                                    layover_mins.append(diff)
+                            except Exception:
+                                pass
+
+                        offers.append(
+                            FlightOffer(
+                                offer_id=f"ff_{origin}_{dest_in}_{dest_out}_{depart_date}_{idx}",
+                                provider=self.name,
+                                is_simulated=False,
+                                origin_airport=origin,
+                                arrive_italy_airport=dest_in,
+                                depart_italy_airport=dest_out,
+                                return_airport=origin,
+                                depart_date=depart_date,
+                                return_date=return_date,
+                                date_label=label,
+                                airline=" / ".join(airlines[:2]) or "Airline",
+                                is_open_jaw=is_oj,
+                                outbound_stops=out_stops,
+                                return_stops=out_stops,
+                                outbound_duration_min=out_dur,
+                                return_duration_min=int(out_dur * 1.12),
+                                max_layover_min=max(layover_mins) if layover_mins else (120 if out_stops else 0),
+                                min_layover_min=min(layover_mins) if layover_mins else (95 if out_stops else 0),
+                                airfare_total_usd=round(float(price), 2),
+                                fare_class=config["preferences"].get("cabin_class", "ECONOMY"),
+                                bags_included=False,
+                                booking_url=_google_flights_deeplink(
+                                    origin, dest_in, depart_date, return_date, adults, children, dest_out
+                                ),
+                                notes="Live price via free Python fast-flights scraper.",
+                            )
+                        )
+                    time.sleep(1.5)
+
+        attempted = self.stats["queries_attempted"]
+        self.stats["success_rate_pct"] = (
+            round((self.stats["queries_succeeded"] / attempted) * 100.0, 1) if attempted else 0.0
+        )
+        print(
+            f"[scraper] Completed {self.stats['queries_succeeded']}/{attempted} routes "
+            f"({self.stats['success_rate_pct']}% success rate)."
+        )
+        return offers
+
+
+def get_provider(
+    config: dict[str, Any],
+    mode: str | None = None,
+) -> SerpApiProvider | AmadeusProvider | FastFlightsScraperProvider | BaselineSimulatorProvider:
+    """Select the best configured flight search provider from CLI mode or environment variables."""
     requested = (
-        os.environ.get("FLIGHT_PROVIDER")
+        mode
+        or os.environ.get("FLIGHT_PROVIDER")
         or config.get("integrations", {}).get("provider", "auto")
     ).lower()
+
+    if requested in ("scraper", "fast_flights", "python_fast_flights"):
+        return FastFlightsScraperProvider()
 
     serpapi_key = os.environ.get("SERPAPI_API_KEY", "").strip()
     amadeus_id = os.environ.get("AMADEUS_CLIENT_ID", "").strip()

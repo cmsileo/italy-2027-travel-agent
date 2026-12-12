@@ -1,0 +1,67 @@
+name: Free Python Flight Scraper (3x Daily)
+
+on:
+  schedule:
+    # 3x daily: 11:30 UTC (6:30 AM EST, 30 min before SerpApi for apples-to-apples comparison),
+    # 18:00 UTC (1:00 PM EST), and 00:00 UTC (7:00 PM EST). Uses ZERO SerpApi credits.
+    - cron: "30 11 * * *"
+    - cron: "0 18 * * *"
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "italy-travel-scraper"
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install free fast-flights scraper
+        run: python3 -m pip install --upgrade fast-flights
+
+      - name: Run free Python scraper (no API key used)
+        env:
+          SCRAPER_MAX_QUERIES: ${{ vars.SCRAPER_MAX_QUERIES || '8' }}
+        run: python3 -m agent.monitor --mode scraper
+
+      - name: Commit updated scraper snapshot and reliability report
+        run: |
+          git config user.name "italy-travel-agent[bot]"
+          git config user.email "italy-travel-agent[bot]@users.noreply.github.com"
+          git add data/scraper_latest.json dashboard/data/scraper_latest.json data/reliability.json dashboard/data/reliability.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update 3x-daily Python scraper snapshot & reliability check"
+            git push
+          else
+            echo "No scraper changes to commit."
+          fi
+
+      - name: Upload GitHub Pages dashboard artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dashboard/
+
+  deploy-dashboard:
+    needs: scrape
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy shared family dashboard to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -455,6 +455,7 @@
 
     <div class="tabs">
       <button class="tab-btn active" data-tab="deals">Flight &amp; Transport Deals</button>
+      <button class="tab-btn" data-tab="reliability">Python Scraper &amp; Reliability</button>
       <button class="tab-btn" data-tab="config">Family Trip Preferences</button>
     </div>
 
@@ -514,6 +515,53 @@
       <div class="deal-list" id="dealList"></div>
     </section>
 
+    <!-- RELIABILITY TAB -->
+    <section id="tab-reliability" class="tab-panel">
+      <div class="config-card">
+        <h2 style="margin-top:0;">Free Python Scraper (3x Daily) vs. SerpApi Reliability</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-top:4px;">
+          The free Python scraper (<code>fast-flights</code>) runs <strong>3x daily</strong> (6:30 AM, 1:00 PM, 7:00 PM EST) using <strong>zero SerpApi credits</strong>.
+          When SerpApi runs each morning at 7:00 AM EST, this panel compares both side-by-side so you can track how reliable the free scraper is over time.
+        </p>
+        <div class="kpi-grid" id="relKpiGrid" style="margin-top:16px;"></div>
+
+        <h3 style="margin:18px 0 10px;font-size:0.98rem;">Route-by-Route Comparison (Lowest Airfare for 4 Travelers)</h3>
+        <div style="overflow-x:auto;">
+          <table id="relRouteTable" style="width:100%;border-collapse:collapse;font-size:0.86rem;">
+            <thead>
+              <tr style="background:var(--navy);color:#fff;text-align:left;">
+                <th style="padding:9px 10px;">Route</th>
+                <th style="padding:9px 10px;">SerpApi Lowest</th>
+                <th style="padding:9px 10px;">Python Scraper</th>
+                <th style="padding:9px 10px;">Diff</th>
+                <th style="padding:9px 10px;">Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="relRouteBody"></tbody>
+          </table>
+        </div>
+
+        <h3 style="margin:22px 0 10px;font-size:0.98rem;">Latest 3x-Daily Python Scraper Top Results</h3>
+        <div id="scraperDealsSummary" style="font-size:0.88rem;color:var(--text-muted);"></div>
+
+        <h3 style="margin:22px 0 10px;font-size:0.98rem;">Daily Reliability History</h3>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.84rem;">
+            <thead>
+              <tr style="background:var(--surface-muted);text-align:left;">
+                <th style="padding:8px 10px;">Date</th>
+                <th style="padding:8px 10px;">Routes Matched</th>
+                <th style="padding:8px 10px;">Coverage</th>
+                <th style="padding:8px 10px;">Within 4%</th>
+                <th style="padding:8px 10px;">Avg Diff</th>
+              </tr>
+            </thead>
+            <tbody id="relHistoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <!-- CONFIG TAB -->
     <section id="tab-config" class="tab-panel">
       <div class="config-card">
@@ -521,7 +569,7 @@
         <p style="color:var(--text-muted);font-size:0.9rem;">
           Update your Italy arrival/departure cities, June dates, or target budget below.
           Download the updated <code>trip.json</code> and commit it to <code>config/trip.json</code>
-          in your GitHub repo to automatically update the daily monitor.
+          in your GitHub repo to automatically update the daily monitor. (Viewing or editing here never calls your API key.)
         </p>
 
         <div class="form-grid">
@@ -569,6 +617,8 @@
   <script>
     let dealsData = null;
     let tripConfig = null;
+    let reliabilityData = null;
+    let scraperData = null;
 
     const fmtMoney = (n) => "$" + Math.round(n).toLocaleString("en-US");
     const fmtDur = (m) => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`;
@@ -591,6 +641,14 @@
         try {
           const cfgRes = await fetch("./data/trip.json");
           tripConfig = await cfgRes.json();
+        } catch (_) {}
+        try {
+          const relRes = await fetch("./data/reliability.json");
+          if (relRes.ok) reliabilityData = await relRes.json();
+        } catch (_) {}
+        try {
+          const scrRes = await fetch("./data/scraper_latest.json");
+          if (scrRes.ok) scraperData = await scrRes.json();
         } catch (_) {}
       }
       renderAll();
@@ -623,7 +681,113 @@
       renderKPIs();
       renderHubs();
       renderDeals();
+      renderReliability();
       initConfigEditor();
+    }
+
+    function renderReliability() {
+      const kpi = document.getElementById("relKpiGrid");
+      const routeBody = document.getElementById("relRouteBody");
+      const histBody = document.getElementById("relHistoryBody");
+      const scraperDiv = document.getElementById("scraperDealsSummary");
+
+      if (!reliabilityData && !scraperData) {
+        kpi.innerHTML = `<div class="kpi-card"><div class="kpi-label">Status</div><div class="kpi-value" style="font-size:1.1rem;">Waiting for first scraper run</div><div class="kpi-sub">Runs 3x daily (6:30 AM, 1:00 PM, 7:00 PM EST) with zero SerpApi credits.</div></div>`;
+        routeBody.innerHTML = `<tr><td colspan="5" style="padding:12px;color:var(--text-muted);">No comparison data yet.</td></tr>`;
+        histBody.innerHTML = `<tr><td colspan="5" style="padding:10px;color:var(--text-muted);">No daily history yet.</td></tr>`;
+        scraperDiv.textContent = "Waiting for the first Python scraper run.";
+        return;
+      }
+
+      const s = (reliabilityData && reliabilityData.summary) || {};
+      const scrStats = (scraperData && scraperData.scraper_stats) || {};
+      kpi.innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Scraper Fetch Health</div>
+          <div class="kpi-value">${scrStats.success_rate_pct != null ? scrStats.success_rate_pct + "%" : "—"}</div>
+          <div class="kpi-sub">${scrStats.queries_succeeded || 0}/${scrStats.queries_attempted || 0} routes fetched (${(scraperData && scraperData.generated_at) || "—"})</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Route Coverage vs. SerpApi</div>
+          <div class="kpi-value">${s.coverage_pct != null ? s.coverage_pct + "%" : "—"}</div>
+          <div class="kpi-sub">${s.matched_routes || 0}/${s.serpapi_routes || 0} SerpApi routes matched</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Price Accuracy (Within 4%)</div>
+          <div class="kpi-value">${s.within_4pct_accuracy_pct != null ? s.within_4pct_accuracy_pct + "%" : "—"}</div>
+          <div class="kpi-sub">Compared at ${s.compared_at || "—"}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Avg Price Difference</div>
+          <div class="kpi-value">${s.avg_abs_diff_usd != null ? fmtMoney(s.avg_abs_diff_usd) : "—"}</div>
+          <div class="kpi-sub">${s.avg_abs_diff_pct != null ? s.avg_abs_diff_pct + "% avg delta on 4-pax airfare" : "Awaiting matched routes"}</div>
+        </div>
+      `;
+
+      const routes = (reliabilityData && reliabilityData.routes) || [];
+      routeBody.innerHTML = routes.length
+        ? routes
+            .map((r) => {
+              const vColor =
+                r.verdict === "Exact Match" || r.verdict === "Close (<4%)"
+                  ? "rec-strong"
+                  : r.verdict === "Price Drift"
+                  ? "rec-watch"
+                  : "rec-wait";
+              const diffStr =
+                r.diff_usd != null
+                  ? `${r.diff_usd >= 0 ? "+" : ""}${fmtMoney(r.diff_usd)} (${r.diff_pct >= 0 ? "+" : ""}${r.diff_pct}%)`
+                  : "—";
+              return `
+                <tr style="border-bottom:1px solid var(--border);">
+                  <td style="padding:9px 10px;font-weight:600;">${r.route}</td>
+                  <td style="padding:9px 10px;">${r.serpapi_airfare_usd != null ? fmtMoney(r.serpapi_airfare_usd) + " <span style='color:var(--text-muted);font-size:0.78rem;'>(" + r.serpapi_airline + ")</span>" : "—"}</td>
+                  <td style="padding:9px 10px;">${r.scraper_airfare_usd != null ? fmtMoney(r.scraper_airfare_usd) + " <span style='color:var(--text-muted);font-size:0.78rem;'>(" + r.scraper_airline + ")</span>" : "—"}</td>
+                  <td style="padding:9px 10px;">${diffStr}</td>
+                  <td style="padding:9px 10px;"><span class="badge ${vColor}">${r.verdict}</span></td>
+                </tr>
+              `;
+            })
+            .join("")
+        : `<tr><td colspan="5" style="padding:12px;color:var(--text-muted);">No route comparison yet.</td></tr>`;
+
+      const scrItins = (scraperData && scraperData.itineraries) || [];
+      if (scrItins.length) {
+        scraperDiv.innerHTML =
+          `<p style="margin:0 0 8px;">Last scraped <strong>${scraperData.generated_at}</strong> — evaluated <strong>${scrItins.length}</strong> door-to-door options:</p>` +
+          `<ul style="margin:0;padding-left:18px;">` +
+          scrItins
+            .slice(0, 5)
+            .map(
+              (i) =>
+                `<li><strong>${i.offer.origin_airport}→${i.offer.arrive_italy_airport}/${i.offer.depart_italy_airport}→${i.offer.return_airport}</strong> on ${i.offer.airline} — <strong>${fmtMoney(i.door_to_door_total_usd)}</strong> door-to-door (Airfare ${fmtMoney(i.offer.airfare_total_usd)})</li>`
+            )
+            .join("") +
+          `</ul>`;
+      } else {
+        const errs = scrStats.errors || [];
+        scraperDiv.innerHTML = errs.length
+          ? `<p style="color:var(--terracotta);">Latest scraper run returned 0 results (${errs[0]}).</p>`
+          : "No scraper results saved yet.";
+      }
+
+      const hist = ((reliabilityData && reliabilityData.history) || []).slice().reverse();
+      histBody.innerHTML = hist.length
+        ? hist
+            .slice(0, 14)
+            .map(
+              (h) => `
+                <tr style="border-bottom:1px solid var(--border);">
+                  <td style="padding:8px 10px;">${h.date}</td>
+                  <td style="padding:8px 10px;">${h.matched_routes}/${h.serpapi_routes}</td>
+                  <td style="padding:8px 10px;">${h.coverage_pct}%</td>
+                  <td style="padding:8px 10px;">${h.within_4pct_accuracy_pct}%</td>
+                  <td style="padding:8px 10px;">${h.avg_abs_diff_usd != null ? fmtMoney(h.avg_abs_diff_usd) + " (" + h.avg_abs_diff_pct + "%)" : "—"}</td>
+                </tr>
+              `
+            )
+            .join("")
+        : `<tr><td colspan="5" style="padding:10px;color:var(--text-muted);">Daily comparison history will appear after SerpApi and the Python scraper both run.</td></tr>`;
     }
 
     function populateDateFilter() {
