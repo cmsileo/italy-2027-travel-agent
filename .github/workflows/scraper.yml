@@ -30,8 +30,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install free fast-flights scraper
-        run: python3 -m pip install --upgrade fast-flights typing_extensions
+      - name: Install Playwright (Chromium) and fast-flights URL builder
+        run: |
+          python3 -m pip install --upgrade playwright fast-flights typing_extensions
+          python3 -m playwright install chromium
 
       - name: Run free Python scraper (no API key used)
         env:

@@ -211,7 +211,7 @@ def run_monitor(
     DASHBOARD_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
     # Free Python scraper mode: write dedicated scraper_latest.json without overwriting SerpApi deals.json
-    if provider.name == "python_fast_flights":
+    if provider.name in ("python_fast_flights", "python_playwright_flights"):
         scraper_payload = {
             "generated_at": run_timestamp,
             "provider": provider.name,
