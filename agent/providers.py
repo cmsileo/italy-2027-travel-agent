@@ -98,7 +98,7 @@ class SerpApiProvider:
         stops_param = min(max_stops + 1, 3)
         max_queries = int(
             os.environ.get("SERPAPI_MAX_QUERIES")
-            or config.get("integrations", {}).get("serpapi_max_queries_per_run", 12)
+            or config.get("integrations", {}).get("serpapi_max_queries_per_run", 8)
         )
         queries_used = 0
 

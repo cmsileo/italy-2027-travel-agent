@@ -1,9 +1,9 @@
-name: Twice-Daily Italy Flight & Transport Monitor
+name: Italy Flight & Transport Monitor
 
 on:
   schedule:
-    # Runs twice daily at 11:00 UTC (~6-7 AM ET) and 23:00 UTC (~6-7 PM ET)
-    - cron: "0 11,23 * * *"
+    # Runs every 3 days at 12:00 UTC (~7-8 AM ET) — ~10 runs/month × 8 queries = ~80/month (fits SerpApi 100/mo free tier)
+    - cron: "0 12 */3 * *"
   workflow_dispatch:
   push:
     branches:
@@ -38,7 +38,7 @@ jobs:
         if: github.event_name != 'push'
         env:
           SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
-          SERPAPI_MAX_QUERIES: ${{ vars.SERPAPI_MAX_QUERIES || '12' }}
+          SERPAPI_MAX_QUERIES: ${{ vars.SERPAPI_MAX_QUERIES || '8' }}
           AMADEUS_CLIENT_ID: ${{ secrets.AMADEUS_CLIENT_ID }}
           AMADEUS_CLIENT_SECRET: ${{ secrets.AMADEUS_CLIENT_SECRET }}
           AMADEUS_ENV: ${{ secrets.AMADEUS_ENV }}
