@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Italy Family Trip — June 2027 Travel Monitor</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-muted: #f3efe8;
+      --border: #e5dfd5;
+      --text: #1f2421;
+      --text-muted: #5f6660;
+      --terracotta: #b85337;
+      --terracotta-soft: #faeae4;
+      --olive: #3e6b4c;
+      --olive-soft: #e6f2ea;
+      --navy: #1f3b5c;
+      --navy-soft: #e7eff7;
+      --amber: #b37317;
+      --amber-soft: #fdf3e1;
+      --shadow: 0 2px 10px rgba(31, 36, 33, 0.05);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1f3b5c 0%, #2c527a 60%, #3e6b4c 100%);
+      color: #fff;
+      padding: 28px 20px 24px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.7rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .mode-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f6c453;
+    }
+    .mode-dot.live { background: #5ee38c; }
+
+    .banner {
+      margin: 16px auto 0;
+      background: var(--amber-soft);
+      border: 1px solid #efd39c;
+      color: #6b460b;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 22px 0 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin: 4px 0 2px;
+      color: var(--navy);
+    }
+
+    .kpi-sub {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 22px 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hub-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .hub-card:hover { border-color: var(--navy); transform: translateY(-1px); }
+    .hub-card.selected { border: 2px solid var(--navy); background: var(--navy-soft); }
+
+    .hub-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .hub-code {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
+
+    .hub-price {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--olive);
+    }
+
+    .hub-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .filters {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 145px;
+    }
+
+    .filter-group label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    select, input[type="text"], input[type="number"], input[type="date"] {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .deal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .deal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .deal-card { grid-template-columns: 1fr; }
+    }
+
+    .deal-route {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rank-badge {
+      background: var(--surface-muted);
+      color: var(--text);
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+    }
+    .badge.rec-strong { background: var(--olive-soft); color: var(--olive); }
+    .badge.rec-buy { background: var(--navy-soft); color: var(--navy); }
+    .badge.rec-watch { background: var(--amber-soft); color: var(--amber); }
+    .badge.rec-wait { background: var(--terracotta-soft); color: var(--terracotta); }
+
+    .breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.82rem;
+    }
+
+    .breakdown strong { display: block; color: var(--text); }
+    .breakdown span { color: var(--text-muted); }
+
+    .deal-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      min-width: 195px;
+      text-align: right;
+    }
+
+    @media (max-width: 760px) {
+      .deal-right { align-items: flex-start; text-align: left; }
+    }
+
+    .total-price {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .per-person {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .score-pills {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0;
+      font-size: 0.8rem;
+    }
+
+    .score-pill {
+      background: var(--surface-muted);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: none;
+      cursor: pointer;
+    }
+    .cta-btn:hover { background: #9c442c; }
+    .cta-btn.secondary { background: var(--navy); }
+
+    .config-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    pre.json-preview {
+      background: #1b222c;
+      color: #e6edf3;
+      padding: 14px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      max-height: 280px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      padding: 18px 0 36px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <h1 id="tripTitle">Italy Family Trip — June 2027</h1>
+          <p class="subtitle" id="tripSubtitle">
+            Door-to-door monitor from Lancaster, PA • 2 Adults + 2 Kids (ages 6 &amp; 9)
+          </p>
+        </div>
+        <div class="mode-pill">
+          <span class="mode-dot" id="modeDot"></span>
+          <span id="modeLabel">Loading...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="banner" id="modeBanner" style="display:none;"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="deals">Flight &amp; Transport Deals</button>
+      <button class="tab-btn" data-tab="config">Family Trip Preferences</button>
+    </div>
+
+    <!-- DEALS TAB -->
+    <section id="tab-deals" class="tab-panel active">
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="section-title">
+        <span>Best Door-to-Door Total by Departure Hub (from Lancaster, PA)</span>
+        <span style="font-size:0.8rem;font-weight:500;color:var(--text-muted);">Click a hub to filter</span>
+      </div>
+      <div class="hub-grid" id="hubGrid"></div>
+
+      <div class="filters">
+        <div class="filter-group">
+          <label for="filterHub">Departure Hub</label>
+          <select id="filterHub">
+            <option value="ALL">All Hubs (PHL, MDT, BWI, EWR)</option>
+            <option value="PHL">PHL — Philadelphia</option>
+            <option value="MDT">MDT — Harrisburg</option>
+            <option value="BWI">BWI — Baltimore</option>
+            <option value="EWR">EWR — Newark</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filterStops">Stops</label>
+          <select id="filterStops">
+            <option value="ALL">Any (Nonstop or 1-Stop)</option>
+            <option value="0">Nonstop Only</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filterDate">Date Window</label>
+          <select id="filterDate">
+            <option value="ALL">All June Windows</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filterType">Routing</label>
+          <select id="filterType">
+            <option value="ALL">Round-Trip &amp; Open-Jaw</option>
+            <option value="OPEN_JAW">Open-Jaw Only</option>
+            <option value="ROUND_TRIP">Round-Trip Only</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="sortBy">Sort By</label>
+          <select id="sortBy">
+            <option value="overall">Best Family Value (Score)</option>
+            <option value="price">Lowest Door-to-Door Cost</option>
+            <option value="comfort">Highest Kid-Comfort Score</option>
+            <option value="duration">Shortest Travel Day</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="deal-list" id="dealList"></div>
+    </section>
+
+    <!-- CONFIG TAB -->
+    <section id="tab-config" class="tab-panel">
+      <div class="config-card">
+        <h2 style="margin-top:0;">Adjust Family Trip Criteria</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;">
+          Update your Italy arrival/departure cities, June dates, or target budget below.
+          Download the updated <code>trip.json</code> and commit it to <code>config/trip.json</code>
+          in your GitHub repo to automatically update the daily monitor.
+        </p>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="cfgTargetArrival">Target Arrival City in Italy</label>
+            <input type="text" id="cfgTargetArrival" placeholder="e.g., Rome" />
+          </div>
+          <div class="form-field">
+            <label for="cfgTargetDepart">Target Departure City from Italy</label>
+            <input type="text" id="cfgTargetDepart" placeholder="e.g., Venice or Rome" />
+          </div>
+          <div class="form-field">
+            <label for="cfgTargetBudget">Target Total Budget (4 travelers, USD)</label>
+            <input type="number" id="cfgTargetBudget" step="100" />
+          </div>
+          <div class="form-field">
+            <label for="cfgAlertBudget">Strong Buy Alert Threshold (USD)</label>
+            <input type="number" id="cfgAlertBudget" step="100" />
+          </div>
+          <div class="form-field">
+            <label for="cfgDepart1">Primary Depart Date</label>
+            <input type="date" id="cfgDepart1" />
+          </div>
+          <div class="form-field">
+            <label for="cfgReturn1">Primary Return Date</label>
+            <input type="date" id="cfgReturn1" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="cta-btn" id="btnDownloadConfig">Download updated trip.json</button>
+          <button class="cta-btn secondary" id="btnCopyConfig">Copy JSON to Clipboard</button>
+        </div>
+
+        <h3 style="margin-top:20px;font-size:0.95rem;">Live Preview of <code>config/trip.json</code></h3>
+        <pre class="json-preview" id="configPreview"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Italy Family Travel Agent • Door-to-door estimates include flights for 4, Lancaster PA ground transport/parking, Italy airport rail, and estimated checked bags.
+  </footer>
+
+  <script>
+    let dealsData = null;
+    let tripConfig = null;
+
+    const fmtMoney = (n) => "$" + Math.round(n).toLocaleString("en-US");
+    const fmtDur = (m) => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`;
+
+    function recClass(rec) {
+      if (rec === "STRONG BUY") return "rec-strong";
+      if (rec === "BUY") return "rec-buy";
+      if (rec === "WATCH") return "rec-watch";
+      return "rec-wait";
+    }
+
+    async function loadData() {
+      // Support embedded fallback for standalone artifact preview
+      if (window.__EMBEDDED_DEALS__) {
+        dealsData = window.__EMBEDDED_DEALS__;
+        tripConfig = window.__EMBEDDED_TRIP__ || null;
+      } else {
+        const res = await fetch("./data/deals.json");
+        dealsData = await res.json();
+        try {
+          const cfgRes = await fetch("./data/trip.json");
+          tripConfig = await cfgRes.json();
+        } catch (_) {}
+      }
+      renderAll();
+    }
+
+    function renderAll() {
+      const trip = dealsData.trip;
+      const ages = (trip.travelers.child_ages || []).join(" & ");
+      document.getElementById("tripTitle").textContent = trip.trip_name;
+      document.getElementById("tripSubtitle").textContent =
+        `Origin: ${trip.origin_city} • ${trip.travelers.adults} Adults + ${trip.travelers.children} Kids (ages ${ages}) • Updated ${dealsData.generated_at}`;
+
+      const dot = document.getElementById("modeDot");
+      const label = document.getElementById("modeLabel");
+      const banner = document.getElementById("modeBanner");
+
+      if (dealsData.is_simulated) {
+        dot.classList.remove("live");
+        label.textContent = "Baseline Demo Mode";
+        banner.style.display = "flex";
+        banner.innerHTML =
+          `<span><strong>Baseline Demo Mode:</strong> Showing realistic June 2027 estimates for PHL, MDT, BWI &amp; EWR while awaiting your exact Italy dates/cities and a free Amadeus or SerpApi key.</span>`;
+      } else {
+        dot.classList.add("live");
+        label.textContent = `Live Pricing (${dealsData.provider})`;
+        banner.style.display = "none";
+      }
+
+      populateDateFilter();
+      renderKPIs();
+      renderHubs();
+      renderDeals();
+      initConfigEditor();
+    }
+
+    function populateDateFilter() {
+      const sel = document.getElementById("filterDate");
+      const labels = [...new Set(dealsData.itineraries.map((i) => i.offer.date_label))];
+      sel.innerHTML = '<option value="ALL">All June Windows</option>';
+      labels.forEach((l) => {
+        const opt = document.createElement("option");
+        opt.value = l;
+        opt.textContent = l;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderKPIs() {
+      const itins = dealsData.itineraries;
+      if (!itins.length) return;
+      const best = itins[0];
+      const cheapest = [...itins].sort((a, b) => a.door_to_door_total_usd - b.door_to_door_total_usd)[0];
+      const easiest = [...itins].sort((a, b) => b.family_comfort_score - a.family_comfort_score)[0];
+      const target = dealsData.trip.target_door_to_door_usd;
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Best Overall Family Value</div>
+          <div class="kpi-value">${fmtMoney(best.door_to_door_total_usd)}</div>
+          <div class="kpi-sub">${best.offer.origin_airport}→${best.offer.arrive_italy_airport} • ${best.offer.airline} (${best.recommendation})</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Lowest Door-to-Door Cost</div>
+          <div class="kpi-value">${fmtMoney(cheapest.door_to_door_total_usd)}</div>
+          <div class="kpi-sub">${fmtMoney(cheapest.per_person_avg_usd)}/person • ${cheapest.offer.origin_airport}→${cheapest.offer.arrive_italy_airport}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Easiest with Kids (6 &amp; 9)</div>
+          <div class="kpi-value">${easiest.family_comfort_score}/100</div>
+          <div class="kpi-sub">${easiest.offer.origin_airport} (${easiest.us_ground_mode === "train" ? "Amtrak" : "Drive"}) • ${fmtMoney(easiest.door_to_door_total_usd)}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Family Budget Target</div>
+          <div class="kpi-value">${fmtMoney(target)}</div>
+          <div class="kpi-sub">Alert under ${fmtMoney(dealsData.trip.alert_door_to_door_usd)} • ${itins.length} combos scored</div>
+        </div>
+      `;
+    }
+
+    function renderHubs() {
+      const hubs = ["PHL", "MDT", "BWI", "EWR"];
+      const hubNames = {
+        PHL: "Philadelphia (Amtrak/Drive)",
+        MDT: "Harrisburg (45m Drive)",
+        BWI: "Baltimore (90m Drive)",
+        EWR: "Newark (Higher Effort)",
+      };
+      const selectedHub = document.getElementById("filterHub").value;
+      const container = document.getElementById("hubGrid");
+      container.innerHTML = "";
+
+      hubs.forEach((code) => {
+        const matches = dealsData.itineraries.filter((i) => i.offer.origin_airport === code);
+        if (!matches.length) return;
+        const best = matches[0];
+        const cheapest = [...matches].sort((a, b) => a.door_to_door_total_usd - b.door_to_door_total_usd)[0];
+        const card = document.createElement("div");
+        card.className = "hub-card" + (selectedHub === code ? " selected" : "");
+        card.innerHTML = `
+          <div class="hub-head">
+            <span class="hub-code">${code}</span>
+            <span class="hub-price">from ${fmtMoney(cheapest.door_to_door_total_usd)}</span>
+          </div>
+          <div class="hub-meta">${hubNames[code]}</div>
+          <div class="hub-meta" style="margin-top:4px;">Best score: <strong>${best.overall_score}/100</strong> • Ground: ${fmtMoney(best.us_ground_cost_usd)}</div>
+        `;
+        card.addEventListener("click", () => {
+          const sel = document.getElementById("filterHub");
+          sel.value = sel.value === code ? "ALL" : code;
+          renderHubs();
+          renderDeals();
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function renderDeals() {
+      const hub = document.getElementById("filterHub").value;
+      const stops = document.getElementById("filterStops").value;
+      const dateLbl = document.getElementById("filterDate").value;
+      const type = document.getElementById("filterType").value;
+      const sortBy = document.getElementById("sortBy").value;
+
+      let list = [...dealsData.itineraries];
+      if (hub !== "ALL") list = list.filter((i) => i.offer.origin_airport === hub);
+      if (stops === "0") list = list.filter((i) => i.offer.outbound_stops === 0 && i.offer.return_stops === 0);
+      if (dateLbl !== "ALL") list = list.filter((i) => i.offer.date_label === dateLbl);
+      if (type === "OPEN_JAW") list = list.filter((i) => i.offer.is_open_jaw);
+      if (type === "ROUND_TRIP") list = list.filter((i) => !i.offer.is_open_jaw);
+
+      if (sortBy === "price") list.sort((a, b) => a.door_to_door_total_usd - b.door_to_door_total_usd);
+      else if (sortBy === "comfort") list.sort((a, b) => b.family_comfort_score - a.family_comfort_score);
+      else if (sortBy === "duration") list.sort((a, b) => a.outbound_door_to_door_min - b.outbound_door_to_door_min);
+      else list.sort((a, b) => b.overall_score - a.overall_score);
+
+      const container = document.getElementById("dealList");
+      if (!list.length) {
+        container.innerHTML = `<div class="kpi-card">No itineraries match those filters. Try widening your hub or stop filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = list
+        .map((i) => {
+          const o = i.offer;
+          const routeStr = o.is_open_jaw
+            ? `${o.origin_airport} → ${o.arrive_italy_airport} &nbsp;/&nbsp; ${o.depart_italy_airport} → ${o.return_airport}`
+            : `${o.origin_airport} ↔ ${o.arrive_italy_airport}`;
+          const stopsStr =
+            o.outbound_stops === 0 && o.return_stops === 0
+              ? "Nonstop both ways"
+              : `${o.outbound_stops} stop out / ${o.return_stops} stop back`;
+          const badgesHtml = [
+            `<span class="badge ${recClass(i.recommendation)}">${i.recommendation}</span>`,
+            ...i.badges.map((b) => `<span class="badge">${b}</span>`),
+          ].join("");
+
+          return `
+            <article class="deal-card">
+              <div>
+                <div class="deal-route">
+                  <span class="rank-badge">#${i.rank}</span>
+                  <span>${routeStr}</span>
+                  <span style="font-weight:500;font-size:0.92rem;color:var(--text-muted);">• ${o.airline}</span>
+                </div>
+                <div style="font-size:0.86rem;color:var(--text-muted);margin-top:3px;">
+                  ${o.depart_date} to ${o.return_date} (${i.trip_days} days • ${o.date_label}) &nbsp;|&nbsp; ${stopsStr} &nbsp;|&nbsp; Door-to-door: ${fmtDur(i.outbound_door_to_door_min)} out / ${fmtDur(i.return_door_to_door_min)} back
+                </div>
+                <div class="badge-row">${badgesHtml}</div>
+                <div style="font-size:0.85rem;color:var(--text);">${i.recommendation_reason} ${o.notes ? "— " + o.notes : ""}</div>
+                <div class="breakdown">
+                  <div><strong>Airfare (4 pax)</strong><span>${fmtMoney(o.airfare_total_usd)}</span></div>
+                  <div><strong>Lancaster Ground</strong><span>${fmtMoney(i.us_ground_cost_usd)} (${i.us_ground_mode === "train" ? "Amtrak" : "Drive+Park"})</span></div>
+                  <div><strong>Italy Rail Transfer</strong><span>${fmtMoney(i.italy_rail_cost_usd)}</span></div>
+                  <div><strong>Est. Checked Bags</strong><span>${i.estimated_bag_fee_usd === 0 ? "Included ($0)" : fmtMoney(i.estimated_bag_fee_usd)}</span></div>
+                </div>
+              </div>
+              <div class="deal-right">
+                <div>
+                  <div class="total-price">${fmtMoney(i.door_to_door_total_usd)}</div>
+                  <div class="per-person">${fmtMoney(i.per_person_avg_usd)} / person door-to-door</div>
+                </div>
+                <div class="score-pills">
+                  <span class="score-pill">Value ${i.overall_score}</span>
+                  <span class="score-pill">Comfort ${i.family_comfort_score}</span>
+                </div>
+                <a class="cta-btn" href="${o.booking_url}" target="_blank" rel="noopener noreferrer">
+                  Check on Google Flights ↗
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function initConfigEditor() {
+      if (!tripConfig) return;
+      document.getElementById("cfgTargetArrival").value = tripConfig.destinations.target_arrival_city || "";
+      document.getElementById("cfgTargetDepart").value = tripConfig.destinations.target_departure_city || "";
+      document.getElementById("cfgTargetBudget").value = tripConfig.preferences.target_door_to_door_usd || 4500;
+      document.getElementById("cfgAlertBudget").value = tripConfig.preferences.alert_door_to_door_usd || 3900;
+      if (tripConfig.dates.candidate_date_pairs && tripConfig.dates.candidate_date_pairs[0]) {
+        document.getElementById("cfgDepart1").value = tripConfig.dates.candidate_date_pairs[0].depart;
+        document.getElementById("cfgReturn1").value = tripConfig.dates.candidate_date_pairs[0].return;
+      }
+      refreshConfigPreview();
+    }
+
+    function getUpdatedConfig() {
+      if (!tripConfig) return {};
+      const copy = JSON.parse(JSON.stringify(tripConfig));
+      copy.destinations.target_arrival_city = document.getElementById("cfgTargetArrival").value;
+      copy.destinations.target_departure_city = document.getElementById("cfgTargetDepart").value;
+      copy.preferences.target_door_to_door_usd = Number(document.getElementById("cfgTargetBudget").value);
+      copy.preferences.alert_door_to_door_usd = Number(document.getElementById("cfgAlertBudget").value);
+      const d1 = document.getElementById("cfgDepart1").value;
+      const r1 = document.getElementById("cfgReturn1").value;
+      if (d1 && r1 && copy.dates.candidate_date_pairs.length) {
+        copy.dates.candidate_date_pairs[0].depart = d1;
+        copy.dates.candidate_date_pairs[0].return = r1;
+      }
+      return copy;
+    }
+
+    function refreshConfigPreview() {
+      document.getElementById("configPreview").textContent = JSON.stringify(getUpdatedConfig(), null, 2);
+    }
+
+    // Event bindings
+    ["filterHub", "filterStops", "filterDate", "filterType", "sortBy"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", () => {
+        renderHubs();
+        renderDeals();
+      });
+    });
+
+    ["cfgTargetArrival", "cfgTargetDepart", "cfgTargetBudget", "cfgAlertBudget", "cfgDepart1", "cfgReturn1"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", refreshConfigPreview);
+    });
+
+    document.getElementById("btnDownloadConfig").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(getUpdatedConfig(), null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "trip.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btnCopyConfig").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(JSON.stringify(getUpdatedConfig(), null, 2));
+      const btn = document.getElementById("btnCopyConfig");
+      btn.textContent = "Copied!";
+      setTimeout(() => (btn.textContent = "Copy JSON to Clipboard"), 1500);
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    loadData();
+  </script>
+</body>
+</html>

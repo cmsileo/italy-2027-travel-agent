@@ -1,0 +1,275 @@
+"""Main monitoring CLI: fetches offers, scores door-to-door itineraries, updates JSON/Markdown, and optionally syncs to Google Docs."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from agent.models import EvaluatedItinerary
+from agent.providers import get_provider
+from agent.scorer import evaluate_offers
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DEFAULT_CONFIG_PATH = ROOT_DIR / "config" / "trip.json"
+DATA_DIR = ROOT_DIR / "data"
+DASHBOARD_DATA_DIR = ROOT_DIR / "dashboard" / "data"
+
+
+def _fmt_duration(minutes: int) -> str:
+    h, m = divmod(int(minutes), 60)
+    return f"{h}h {m:02d}m"
+
+
+def generate_markdown_report(
+    config: dict[str, Any],
+    itineraries: list[EvaluatedItinerary],
+    provider_name: str,
+    is_simulated: bool,
+    run_timestamp: str,
+) -> str:
+    """Render a clean family-friendly Markdown digest for Google Docs or email."""
+    travelers = config["travelers"]
+    adults = travelers["adults"]
+    children = travelers["children"]
+    ages = ", ".join(str(a) for a in travelers.get("child_ages", []))
+    target_usd = config["preferences"]["target_door_to_door_usd"]
+    alert_usd = config["preferences"]["alert_door_to_door_usd"]
+
+    mode_banner = (
+        "> **Mode: Baseline Simulator (Demo Data)** — Add a free Amadeus or SerpApi key "
+        "to switch to live daily airline pricing.\n"
+        if is_simulated
+        else f"> **Mode: Live Pricing ({provider_name})**\n"
+    )
+
+    lines: list[str] = [
+        f"# {config['trip_name']} — Flight & Transport Monitor",
+        "",
+        f"**Last Updated:** {run_timestamp}  ",
+        f"**Origin:** {config['origin']['city']} (comparing PHL, MDT, BWI, EWR)  ",
+        f"**Travelers:** {adults} Adults + {children} Kids (ages {ages})  ",
+        f"**Budget Target:** ${target_usd:,.0f} total door-to-door (Alert under ${alert_usd:,.0f})",
+        "",
+        mode_banner,
+    ]
+
+    if not itineraries:
+        lines.append("No matching itineraries found for the current filters.")
+        return "\n".join(lines)
+
+    best_overall = itineraries[0]
+    cheapest = min(itineraries, key=lambda x: x.door_to_door_total_usd)
+    most_comfortable = max(itineraries, key=lambda x: x.family_comfort_score)
+
+    lines.extend(
+        [
+            "## Quick Summary for the Family",
+            "",
+            f"- **Best Overall Value:** `{best_overall.offer.origin_airport} → {best_overall.offer.arrive_italy_airport}`"
+            + (
+                f" / `{best_overall.offer.depart_italy_airport} → {best_overall.offer.return_airport}`"
+                if best_overall.offer.is_open_jaw
+                else ""
+            )
+            + f" on **{best_overall.offer.airline}** ({best_overall.offer.depart_date} to {best_overall.offer.return_date}) — "
+            f"**${best_overall.door_to_door_total_usd:,.0f}** door-to-door "
+            f"(Score: {best_overall.overall_score}/100 — **{best_overall.recommendation}**)",
+            f"- **Lowest Door-to-Door Cost:** `{cheapest.offer.origin_airport} → {cheapest.offer.arrive_italy_airport}` "
+            f"on **{cheapest.offer.airline}** ({cheapest.offer.date_label}) — "
+            f"**${cheapest.door_to_door_total_usd:,.0f}** (${cheapest.per_person_avg_usd:,.0f}/person)",
+            f"- **Easiest with Kids (Ages {ages}):** `{most_comfortable.offer.origin_airport} → {most_comfortable.offer.arrive_italy_airport}` "
+            f"via {most_comfortable.us_ground_label} — Comfort **{most_comfortable.family_comfort_score}/100** "
+            f"(${most_comfortable.door_to_door_total_usd:,.0f})",
+            "",
+            "## Top 10 Door-to-Door Options (Ranked by Value + Family Comfort)",
+            "",
+            "| Rank | Route | Dates | Airline | Stops | Lancaster Ground | Airfare (4) | Total Door-to-Door | Comfort | Status |",
+            "|---:|---|---|---|---|---|---:|---:|---:|---|",
+        ]
+    )
+
+    for itin in itineraries[:10]:
+        o = itin.offer
+        route = (
+            f"{o.origin_airport}→{o.arrive_italy_airport} / {o.depart_italy_airport}→{o.return_airport}"
+            if o.is_open_jaw
+            else f"{o.origin_airport}↔{o.arrive_italy_airport}"
+        )
+        stops = "Nonstop" if (o.outbound_stops == 0 and o.return_stops == 0) else f"{o.outbound_stops} stop"
+        ground_short = "Amtrak" if itin.us_ground_mode == "train" else "Drive+Park"
+        lines.append(
+            f"| #{itin.rank} | **{route}** | {o.depart_date} – {o.return_date} | {o.airline} | "
+            f"{stops} | {ground_short} (${itin.us_ground_cost_usd:,.0f}) | "
+            f"${o.airfare_total_usd:,.0f} | **${itin.door_to_door_total_usd:,.0f}** | "
+            f"{itin.family_comfort_score:.0f}/100 | **{itin.recommendation}** |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Best Option by Departure Hub (from Lancaster, PA)",
+            "",
+        ]
+    )
+
+    seen_hubs: set[str] = set()
+    for hub_cfg in config["origin"]["hubs"]:
+        code = hub_cfg["code"]
+        hub_matches = [i for i in itineraries if i.offer.origin_airport == code]
+        if not hub_matches or code in seen_hubs:
+            continue
+        seen_hubs.add(code)
+        top = hub_matches[0]
+        o = top.offer
+        lines.extend(
+            [
+                f"### {hub_cfg['name']}",
+                f"- **Best Pick:** {o.airline} ({o.origin_airport} → {o.arrive_italy_airport}"
+                + (f", return {o.depart_italy_airport}" if o.is_open_jaw else "")
+                + f") | {o.depart_date} to {o.return_date}",
+                f"- **Door-to-Door Breakdown:** Airfare ${o.airfare_total_usd:,.0f} + "
+                f"Lancaster Ground ${top.us_ground_cost_usd:,.0f} ({top.us_ground_label}) + "
+                f"Italy Rail ${top.italy_rail_cost_usd:,.0f} + "
+                f"Est. Bags ${top.estimated_bag_fee_usd:,.0f} = **${top.door_to_door_total_usd:,.0f}**",
+                f"- **Travel Time (Door-to-Door):** Outbound {_fmt_duration(top.outbound_door_to_door_min)} | "
+                f"Return {_fmt_duration(top.return_door_to_door_min)}",
+                f"- **Guidance:** {top.recommendation} — {top.recommendation_reason}",
+                "",
+            ]
+        )
+
+    return "\n".join(lines)
+
+
+def update_history(
+    history_path: Path,
+    itineraries: list[EvaluatedItinerary],
+    run_date: str,
+    is_simulated: bool,
+) -> list[dict[str, Any]]:
+    """Append daily best door-to-door price per hub to history.json."""
+    history: list[dict[str, Any]] = []
+    if history_path.exists():
+        try:
+            history = json.loads(history_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            history = []
+
+    if not itineraries:
+        return history
+
+    by_hub: dict[str, float] = {}
+    for itin in itineraries:
+        hub = itin.offer.origin_airport
+        if hub not in by_hub or itin.door_to_door_total_usd < by_hub[hub]:
+            by_hub[hub] = itin.door_to_door_total_usd
+
+    entry = {
+        "date": run_date,
+        "is_simulated": is_simulated,
+        "best_overall_usd": itineraries[0].door_to_door_total_usd,
+        "lowest_total_usd": min(i.door_to_door_total_usd for i in itineraries),
+        "by_hub": by_hub,
+    }
+
+    # Replace existing entry for the same date if re-run on the same day
+    history = [h for h in history if h.get("date") != run_date]
+    history.append(entry)
+    history.sort(key=lambda h: h["date"])
+    # Keep last 180 days
+    history = history[-180:]
+    history_path.write_text(json.dumps(history, indent=2), encoding="utf-8")
+    return history
+
+
+from agent.gdocs_sync import push_to_google_doc
+
+
+def run_monitor(config_path: Path = DEFAULT_CONFIG_PATH) -> dict[str, Any]:
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    provider = get_provider(config)
+    now = datetime.now(timezone.utc)
+    run_timestamp = now.strftime("%Y-%m-%d %H:%M UTC")
+    run_date = now.strftime("%Y-%m-%d")
+
+    print(f"[monitor] Running with provider: {provider.name}")
+    offers = provider.search(config)
+    itineraries = evaluate_offers(offers, config)
+    is_simulated = all(i.offer.is_simulated for i in itineraries) if itineraries else True
+
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    DASHBOARD_DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+    history = update_history(DATA_DIR / "history.json", itineraries, run_date, is_simulated)
+    report_md = generate_markdown_report(config, itineraries, provider.name, is_simulated, run_timestamp)
+
+    deals_payload = {
+        "generated_at": run_timestamp,
+        "provider": provider.name,
+        "is_simulated": is_simulated,
+        "trip": {
+            "trip_name": config["trip_name"],
+            "status": config.get("status", "active"),
+            "origin_city": config["origin"]["city"],
+            "travelers": config["travelers"],
+            "target_door_to_door_usd": config["preferences"]["target_door_to_door_usd"],
+            "alert_door_to_door_usd": config["preferences"]["alert_door_to_door_usd"],
+            "dates": config["dates"],
+            "destinations": config["destinations"],
+        },
+        "summary": {
+            "total_options_evaluated": len(itineraries),
+            "best_overall_usd": itineraries[0].door_to_door_total_usd if itineraries else None,
+            "lowest_total_usd": (
+                min(i.door_to_door_total_usd for i in itineraries) if itineraries else None
+            ),
+            "best_recommendation": itineraries[0].recommendation if itineraries else "NONE",
+            "alert_triggered": bool(
+                itineraries
+                and min(i.door_to_door_total_usd for i in itineraries)
+                <= config["preferences"]["alert_door_to_door_usd"]
+            ),
+        },
+        "itineraries": [i.to_dict() for i in itineraries],
+        "history": history,
+    }
+
+    # Write outputs to both data/ and dashboard/data/ (for GitHub Pages static hosting)
+    (DATA_DIR / "deals.json").write_text(json.dumps(deals_payload, indent=2), encoding="utf-8")
+    (DATA_DIR / "latest_report.md").write_text(report_md, encoding="utf-8")
+    (DASHBOARD_DATA_DIR / "deals.json").write_text(json.dumps(deals_payload, indent=2), encoding="utf-8")
+    (DASHBOARD_DATA_DIR / "trip.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
+
+    # Optional styled Google Doc sync
+    doc_id = os.environ.get("GOOGLE_DOC_ID") or config.get("integrations", {}).get("google_doc_id", "")
+    itinerary_url = os.environ.get("ITINERARY_DOC_URL", "")
+    if doc_id:
+        push_to_google_doc(doc_id, deals_payload, itinerary_doc_url=itinerary_url)
+
+    print(
+        f"[monitor] Done! Evaluated {len(itineraries)} door-to-door itineraries. "
+        f"Best overall: ${deals_payload['summary']['best_overall_usd']:,.0f}"
+    )
+    return deals_payload
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Italy Family Travel Agent Monitor")
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=DEFAULT_CONFIG_PATH,
+        help="Path to trip.json configuration file",
+    )
+    args = parser.parse_args()
+    run_monitor(args.config)
+
+
+if __name__ == "__main__":
+    main()

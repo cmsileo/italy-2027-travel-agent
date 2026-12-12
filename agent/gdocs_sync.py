@@ -1,0 +1,374 @@
+"""Generate a styled Google Docs batch payload from deals.json and push it via `gdocs mutate batch`."""
+
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+from typing import Any
+
+
+def _fmt_money(amount: float) -> str:
+    return f"${round(amount):,}"
+
+
+def _fmt_dur(minutes: int) -> str:
+    h, m = divmod(int(minutes), 60)
+    return f"{h}h {m:02d}m"
+
+
+def _status_bg(rec: str) -> str:
+    if rec == "STRONG BUY":
+        return "#d9ead3"
+    if rec == "BUY":
+        return "#e6f4ea"
+    if rec == "WATCH":
+        return "#fff2cc"
+    return "#f4cccc"
+
+
+def build_batch_ops(deals: dict[str, Any], itinerary_doc_url: str = "") -> list[dict[str, Any]]:
+    """Build a polished gdocs batch JSON following styling best practices."""
+    trip = deals["trip"]
+    itins = deals.get("itineraries", [])
+    is_sim = bool(deals.get("is_simulated", True))
+    ages = " & ".join(str(a) for a in trip["travelers"].get("child_ages", []))
+
+    ops: list[dict[str, Any]] = [
+        {
+            "op": "set-default-style",
+            "font_family": "Roboto",
+            "font_size": 11,
+            "text_color": "#202124",
+            "line_spacing": 115,
+        },
+        {
+            "op": "heading",
+            "text": "Italy 2027 — Flight & Deal Tracker",
+            "level": "1",
+            "font_family": "Roboto",
+            "font_size": 26,
+            "text_color": "#1f3b5c",
+        },
+    ]
+
+    meta_runs: list[dict[str, Any]] = [
+        {"text": "Origin: ", "bold": True},
+        {"text": f"{trip['origin_city']} (PHL, MDT, BWI, EWR)  •  "},
+        {"text": "Dates: ", "bold": True},
+        {"text": "Sun Jun 6 – Thu Jun 17, 2027  •  "},
+        {"text": "Travelers: ", "bold": True},
+        {
+            "text": f"{trip['travelers']['adults']} Adults + {trip['travelers']['children']} Kids (ages {ages})  •  "
+        },
+        {"text": "Updated: ", "bold": True},
+        {"text": deals["generated_at"]},
+    ]
+    if itinerary_doc_url:
+        meta_runs.extend(
+            [
+                {"text": "  •  "},
+                {"text": "Italy 2027 Itinerary Doc", "url": itinerary_doc_url, "text_color": "#1a73e8"},
+            ]
+        )
+
+    ops.append({"op": "rich-text", "font_size": 10, "text_color": "#5f6368", "runs": meta_runs})
+    ops.append({"op": "horizontal-rule"})
+
+    # Mode callout box
+    if is_sim:
+        ops.append(
+            {
+                "op": "rich-text",
+                "paragraph_bg_color": "#fef7e0",
+                "font_size": 10,
+                "text_color": "#202124",
+                "runs": [
+                    {"text": "Baseline Demo Mode: ", "bold": True, "text_color": "#b37317"},
+                    {
+                        "text": "Showing realistic June 2027 door-to-door estimates (including Allison's PHL→VCE / FCO→PHL American Airlines nonstop benchmark). Add your SerpApi Google Flights key to switch this tracker to live daily airline pricing."
+                    },
+                ],
+            }
+        )
+    else:
+        ops.append(
+            {
+                "op": "rich-text",
+                "paragraph_bg_color": "#e6f4ea",
+                "font_size": 10,
+                "text_color": "#137333",
+                "runs": [
+                    {"text": "Live Google Flights Monitoring Active: ", "bold": True},
+                    {
+                        "text": f"Prices below reflect live Google Flights fares for 2 adults + 2 kids ({deals['provider']})."
+                    },
+                ],
+            }
+        )
+
+    # Executive summary prose
+    ops.append(
+        {
+            "op": "heading",
+            "text": "Family Summary & Current Recommendation",
+            "level": "2",
+            "font_family": "Roboto",
+            "font_size": 16,
+            "text_color": "#1f3b5c",
+            "space_above": 16,
+            "space_below": 6,
+        }
+    )
+
+    if itins:
+        best = itins[0]
+        cheapest = min(itins, key=lambda x: x["door_to_door_total_usd"])
+        easiest = max(itins, key=lambda x: x["family_comfort_score"])
+        target_usd = trip["target_door_to_door_usd"]
+        alert_usd = trip["alert_door_to_door_usd"]
+
+        ops.append(
+            {
+                "op": "append",
+                "text": (
+                    f"This tracker compares every practical flight and ground-transport combination from "
+                    f"Lancaster, PA into Venice (arriving Monday, June 7) and home from Rome (departing Thursday, June 17). "
+                    f"Every total below reflects true door-to-door family cost for all four travelers — combining airfare, "
+                    f"Lancaster Amtrak or drive-and-park expenses, Italian airport/high-speed rail transfers, and estimated "
+                    f"checked bags — against your {_fmt_money(target_usd)} target budget (Strong Buy alert under {_fmt_money(alert_usd)})."
+                ),
+            }
+        )
+
+        ops.append(
+            {
+                "op": "rich-text",
+                "runs": [
+                    {"text": "Best Overall Value: ", "bold": True, "text_color": "#137333"},
+                    {
+                        "text": (
+                            f"{best['offer']['origin_airport']}→{best['offer']['arrive_italy_airport']} / "
+                            f"{best['offer']['depart_italy_airport']}→{best['offer']['return_airport']} on "
+                            f"{best['offer']['airline']} ({best['offer']['depart_date']} to {best['offer']['return_date']}) — "
+                            f"{_fmt_money(best['door_to_door_total_usd'])} door-to-door "
+                            f"(Score {best['overall_score']}/100, {best['recommendation']})."
+                        )
+                    },
+                ],
+                "bullet_preset": "BULLET_DISC_CIRCLE_SQUARE",
+                "space_above": 6,
+                "space_below": 2,
+            }
+        )
+        ops.append(
+            {
+                "op": "rich-text",
+                "runs": [
+                    {"text": "Lowest Door-to-Door Cost: ", "bold": True, "text_color": "#1f3b5c"},
+                    {
+                        "text": (
+                            f"{cheapest['offer']['origin_airport']}→{cheapest['offer']['arrive_italy_airport']} / "
+                            f"{cheapest['offer']['depart_italy_airport']}→{cheapest['offer']['return_airport']} on "
+                            f"{cheapest['offer']['airline']} — {_fmt_money(cheapest['door_to_door_total_usd'])} "
+                            f"({_fmt_money(cheapest['per_person_avg_usd'])}/person)."
+                        )
+                    },
+                ],
+                "bullet_preset": "BULLET_DISC_CIRCLE_SQUARE",
+                "space_above": 2,
+                "space_below": 2,
+            }
+        )
+        ops.append(
+            {
+                "op": "rich-text",
+                "runs": [
+                    {"text": "Easiest with Kids (Ages 6 & 9): ", "bold": True, "text_color": "#b85337"},
+                    {
+                        "text": (
+                            f"{easiest['offer']['origin_airport']}→{easiest['offer']['arrive_italy_airport']} / "
+                            f"{easiest['offer']['depart_italy_airport']}→{easiest['offer']['return_airport']} via "
+                            f"{easiest['us_ground_label']} — Comfort {easiest['family_comfort_score']}/100 "
+                            f"({_fmt_money(easiest['door_to_door_total_usd'])} total)."
+                        )
+                    },
+                ],
+                "bullet_preset": "BULLET_DISC_CIRCLE_SQUARE",
+                "space_above": 2,
+                "space_below": 8,
+            }
+        )
+
+    # Top 10 table
+    ops.append(
+        {
+            "op": "heading",
+            "text": "Top 10 Door-to-Door Combinations",
+            "level": "2",
+            "font_family": "Roboto",
+            "font_size": 16,
+            "text_color": "#1f3b5c",
+            "space_above": 16,
+            "space_below": 6,
+        }
+    )
+    ops.append(
+        {
+            "op": "append",
+            "text": (
+                "Itineraries are ranked by a weighted blend of door-to-door price (55%) and family comfort (45%), "
+                "which rewards nonstop flights, easy Amtrak or short drives from Lancaster, and exact Venice-in / Rome-out "
+                "gateways that avoid long train rides with jet-lagged kids."
+            ),
+        }
+    )
+
+    table_rows = [
+        ["#", "Route", "Dates", "Airline", "Stops", "Lancaster Ground", "Airfare (4)", "Total D2D", "Comfort", "Status"]
+    ]
+    cell_colors: list[list[str]] = [[""] * 10]
+    for item in itins[:10]:
+        o = item["offer"]
+        route = (
+            f"{o['origin_airport']}→{o['arrive_italy_airport']} / {o['depart_italy_airport']}→{o['return_airport']}"
+            if o["is_open_jaw"]
+            else f"{o['origin_airport']}↔{o['arrive_italy_airport']}"
+        )
+        stops = "Nonstop" if (o["outbound_stops"] == 0 and o["return_stops"] == 0) else f"{o['outbound_stops']} stop"
+        ground = f"{'Amtrak' if item['us_ground_mode'] == 'train' else 'Drive'} ({_fmt_money(item['us_ground_cost_usd'])})"
+        dates_short = f"{o['depart_date'][5:]} – {o['return_date'][5:]}"
+        table_rows.append(
+            [
+                f"#{item['rank']}",
+                route,
+                dates_short,
+                o["airline"],
+                stops,
+                ground,
+                _fmt_money(o["airfare_total_usd"]),
+                _fmt_money(item["door_to_door_total_usd"]),
+                f"{item['family_comfort_score']:.0f}/100",
+                item["recommendation"],
+            ]
+        )
+        row_colors = [""] * 9 + [_status_bg(item["recommendation"])]
+        cell_colors.append(row_colors)
+
+    ops.append(
+        {
+            "op": "insert-table",
+            "table_data": table_rows,
+            "table_header_bg_color": "#1f3b5c",
+            "table_header_text_color": "#ffffff",
+            "table_header_bold": True,
+            "table_font_family": "Roboto",
+            "table_font_size": 9,
+            "table_cell_colors": cell_colors,
+            "table_border_color": "#dadce0",
+            "table_border_width": 0.5,
+        }
+    )
+
+    # Departure hub breakdown
+    ops.append(
+        {
+            "op": "heading",
+            "text": "Departure Hub Breakdown (from Lancaster, PA)",
+            "level": "2",
+            "font_family": "Roboto",
+            "font_size": 16,
+            "text_color": "#1f3b5c",
+            "space_above": 18,
+            "space_below": 6,
+        }
+    )
+    ops.append(
+        {
+            "op": "append",
+            "text": (
+                "Each hub below shows the strongest current itinerary along with the exact ground-transport "
+                "assumption from Lancaster, PA and Italian rail transfer costs."
+            ),
+        }
+    )
+
+    hub_labels = {
+        "PHL": "Philadelphia (PHL) — Amtrak Keystone + SEPTA or Drive",
+        "MDT": "Harrisburg (MDT) — 45-Min Drive + Long-Term Parking",
+        "BWI": "Baltimore (BWI) — 90-Min Drive + $12/day Parking",
+        "EWR": "Newark (EWR) — Higher Effort Hub (Most Nonstops)",
+    }
+    for code, title in hub_labels.items():
+        matches = [i for i in itins if i["offer"]["origin_airport"] == code]
+        if not matches:
+            continue
+        top = matches[0]
+        o = top["offer"]
+        ops.append(
+            {
+                "op": "rich-text",
+                "runs": [
+                    {"text": f"{title}: ", "bold": True, "text_color": "#1f3b5c"},
+                    {
+                        "text": (
+                            f"{o['airline']} ({o['origin_airport']}→{o['arrive_italy_airport']} / "
+                            f"{o['depart_italy_airport']}→{o['return_airport']}, {o['depart_date']} to {o['return_date']}) — "
+                            f"Airfare {_fmt_money(o['airfare_total_usd'])} + Ground {_fmt_money(top['us_ground_cost_usd'])} + "
+                            f"Italy Rail {_fmt_money(top['italy_rail_cost_usd'])} + Bags {_fmt_money(top['estimated_bag_fee_usd'])} = "
+                            f"{_fmt_money(top['door_to_door_total_usd'])} total "
+                            f"(Door-to-door: {_fmt_dur(top['outbound_door_to_door_min'])} out / {_fmt_dur(top['return_door_to_door_min'])} back). "
+                        )
+                    },
+                    {"text": "Check Google Flights", "url": o["booking_url"], "text_color": "#1a73e8"},
+                ],
+                "bullet_preset": "BULLET_DISC_CIRCLE_SQUARE",
+                "space_above": 4,
+                "space_below": 4,
+            }
+        )
+
+    ops.append({"op": "horizontal-rule"})
+    ops.append(
+        {
+            "op": "append",
+            "text": "Italy 2027 Family Travel Agent • Automated Door-to-Door Flight & Transport Monitor",
+            "alignment": "CENTER",
+            "font_size": 8,
+            "text_color": "#9aa0a6",
+            "italic": True,
+        }
+    )
+    return ops
+
+
+def push_to_google_doc(doc_id: str, deals: dict[str, Any], itinerary_doc_url: str = "") -> bool:
+    """Replace the tracker Google Doc body with the freshly styled batch payload."""
+    if not doc_id:
+        return False
+    gdocs_bin = shutil.which("gdocs")
+    if not gdocs_bin:
+        print("[gdocs] `gdocs` CLI not found in PATH; skipping Google Doc sync.")
+        return False
+
+    ops = build_batch_ops(deals, itinerary_doc_url=itinerary_doc_url)
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as tmp:
+        json.dump(ops, tmp, indent=2)
+        tmp_path = Path(tmp.name)
+
+    try:
+        subprocess.run(
+            [gdocs_bin, "mutate", "batch", doc_id, "--replace-all", "-f", str(tmp_path)],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        print(f"[gdocs] Updated Google Doc {doc_id} with styled report.")
+        return True
+    except subprocess.CalledProcessError as exc:
+        print(f"[gdocs] Warning: failed to update Google Doc ({exc.stderr.strip()}).")
+        return False
+    finally:
+        tmp_path.unlink(missing_ok=True)

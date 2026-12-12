@@ -1,0 +1,69 @@
+name: Daily Italy Flight & Transport Monitor
+
+on:
+  schedule:
+    # Runs daily at 11:00 UTC (7:00 AM EDT / 6:00 AM EST)
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "config/trip.json"
+      - "dashboard/index.html"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "italy-travel-monitor"
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run door-to-door flight & transport monitor
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+          AMADEUS_CLIENT_ID: ${{ secrets.AMADEUS_CLIENT_ID }}
+          AMADEUS_CLIENT_SECRET: ${{ secrets.AMADEUS_CLIENT_SECRET }}
+          AMADEUS_ENV: ${{ secrets.AMADEUS_ENV }}
+          GOOGLE_DOC_ID: ${{ secrets.GOOGLE_DOC_ID }}
+        run: python3 -m agent.monitor
+
+      - name: Commit updated deals, history, and Markdown digest
+        run: |
+          git config user.name "italy-travel-agent[bot]"
+          git config user.email "italy-travel-agent[bot]@users.noreply.github.com"
+          git add data/ dashboard/data/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update daily Italy flight & transport deals"
+            git push
+          else
+            echo "No changes to commit."
+          fi
+
+      - name: Upload GitHub Pages dashboard artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dashboard/
+
+  deploy-dashboard:
+    needs: monitor
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy shared family dashboard to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
