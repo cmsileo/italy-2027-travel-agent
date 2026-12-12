@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12 23:26 UTC",
+  "generated_at": "2026-12-12 23:28 UTC",
   "provider": "python_fast_flights",
   "scraper_stats": {
     "queries_attempted": 8,
@@ -7,14 +7,14 @@
     "queries_failed": 8,
     "success_rate_pct": 0.0,
     "errors": [
-      "PHL->VCE/FCO (2027-06-06): IndexError: list index out of range",
-      "MDT->VCE/FCO (2027-06-06): AttributeError: 'NoneType' object has no attribute 'text'",
-      "BWI->VCE/FCO (2027-06-06): IndexError: list index out of range",
-      "EWR->VCE/FCO (2027-06-06): IndexError: list index out of range",
-      "PHL->MXP/FCO (2027-06-06): FlightsNotFound: no flights found; received error",
-      "MDT->MXP/FCO (2027-06-06): AttributeError: 'NoneType' object has no attribute 'text'",
-      "BWI->MXP/FCO (2027-06-06): IndexError: list index out of range",
-      "EWR->MXP/FCO (2027-06-06): IndexError: list index out of range"
+      "PHL->VCE/FCO (2027-06-06): 0 results returned",
+      "MDT->VCE/FCO (2027-06-06): 0 results returned",
+      "BWI->VCE/FCO (2027-06-06): 0 results returned",
+      "EWR->VCE/FCO (2027-06-06): 0 results returned",
+      "PHL->MXP/FCO (2027-06-06): 0 results returned",
+      "MDT->MXP/FCO (2027-06-06): 0 results returned",
+      "BWI->MXP/FCO (2027-06-06): 0 results returned",
+      "EWR->MXP/FCO (2027-06-06): 0 results returned"
     ]
   },
   "summary": {
