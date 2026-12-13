@@ -1,0 +1,154 @@
+"""Daily AI Fare Analyst powered by Gemini 4 Hydrogen with Google Search grounding.
+
+Reads live door-to-door deals + multi-day route history, checks for current US→Italy
+airline sales/news via Google Search, and produces a plain-English Family Buy/Wait Briefing.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from datetime import date, datetime, timezone
+from pathlib import Path
+from typing import Any
+
+ANALYST_MODEL = "gemini-4-hydrogen"
+
+BRIEFING_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "headline_verdict": {
+            "type": "string",
+            "enum": ["STRONG BUY", "BUY NOW", "WAIT & WATCH", "WAIT"],
+            "description": "Overall family action verdict for today.",
+        },
+        "executive_summary": {
+            "type": "string",
+            "description": "3-4 plain-English sentences for the parents summarizing whether to buy now or wait, why, and what price level to watch.",
+        },
+        "top_pick_rationale": {
+            "type": "string",
+            "description": "1-2 sentences on the best current hub/route trade-off for a family of 4 from Lancaster, PA (kids ages 6 & 9).",
+        },
+        "target_buy_window_note": {
+            "type": "string",
+            "description": "Concrete timing guidance based on days until June 6, 2027, historical US-to-Italy June fare curves, and 4-seat inventory.",
+        },
+        "market_signals": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "2-3 short bullets on current US-East-Coast to Italy airline sales, seasonal routes (PHL/EWR/BWI), or fare trends.",
+        },
+        "family_gotchas": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "2-3 practical family gotchas on the current leading options (e.g., Basic Economy seat fees for kids, TAP 8kg carry-on limit, tight layovers).",
+        },
+    },
+    "required": [
+        "headline_verdict",
+        "executive_summary",
+        "top_pick_rationale",
+        "target_buy_window_note",
+        "market_signals",
+        "family_gotchas",
+    ],
+}
+
+
+def run_ai_fare_analyst(
+    deals: dict[str, Any],
+    route_history: dict[str, list[dict[str, Any]]],
+    output_paths: list[Path] | None = None,
+) -> dict[str, Any] | None:
+    """Call Gemini 4 Hydrogen with Google Search grounding to generate a Family Buy/Wait Briefing."""
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        print("[analyst] GEMINI_API_KEY not set; skipping AI Fare Analyst briefing.")
+        return None
+
+    try:
+        from google import genai
+    except ImportError:
+        print("[analyst] google-genai SDK not installed; skipping AI Fare Analyst briefing.")
+        return None
+
+    itins = deals.get("itineraries", [])
+    if not itins:
+        return None
+
+    today_str = date.today().isoformat()
+    top_summary = []
+    for item in itins[:10]:
+        o = item["offer"]
+        bt = item.get("buy_timing") or {}
+        pt = item.get("price_trend") or {}
+        top_summary.append(
+            {
+                "rank": item["rank"],
+                "route": f"{o['origin_airport']}->{o['arrive_italy_airport']} / {o['depart_italy_airport']}->{o['return_airport']}",
+                "dates": f"{o['depart_date']} to {o['return_date']}",
+                "airline": o["airline"],
+                "stops": f"{o['outbound_stops']} out / {o['return_stops']} back",
+                "layover_min": f"{o.get('min_layover_min', 0)}-{o.get('max_layover_min', 0)}m",
+                "airfare_4pax_usd": o["airfare_total_usd"],
+                "us_ground": f"{item['us_ground_mode']} (${item['us_ground_cost_usd']})",
+                "italy_rail_usd": item["italy_rail_cost_usd"],
+                "door_to_door_total_usd": item["door_to_door_total_usd"],
+                "comfort_score": item["family_comfort_score"],
+                "rule_verdict": item["recommendation"],
+                "vs_past_junes": bt.get("vs_historical_label", ""),
+                "tracked_history": pt.get("summary", ""),
+            }
+        )
+
+    # Compact recent route history (up to last 7 points per route)
+    compact_hist = {k: v[-7:] for k, v in list(route_history.items())[:12]}
+
+    prompt = (
+        f"Today is {today_str}. You are a dedicated Family Travel Fare Analyst advising two parents "
+        f"living in Lancaster, PA traveling with two kids (ages 6 and 9) to Italy:\n"
+        f"- Exact dates: Depart Sun Jun 6, 2027 (overnight) -> Arrive Venice Mon Jun 7 -> Florence Jun 10-15 -> Rome Jun 15-17 -> Fly home Thu Jun 17, 2027.\n"
+        f"- Departure hubs compared: PHL (Amtrak Keystone + SEPTA or drive), MDT (45m drive), BWI (90m drive), EWR (higher effort, Amtrak or drive).\n"
+        f"- Target door-to-door budget for all 4 travelers: ${deals['trip']['target_door_to_door_usd']:,} "
+        f"(Strong Buy alert under ${deals['trip']['alert_door_to_door_usd']:,}).\n\n"
+        f"Here are today's top live door-to-door itineraries:\n{json.dumps(top_summary, indent=2)}\n\n"
+        f"Here is our tracked multi-day price history per route:\n{json.dumps(compact_hist, indent=2)}\n\n"
+        f"Use Google Search to check for any current US-East-Coast (PHL/EWR/BWI) to Italy (Venice/Rome/Milan) "
+        f"airline sales, seasonal June 2027 route announcements (e.g. American PHL-VCE/FCO, United EWR-VCE/FCO), "
+        f"or notable fare trends right now. Then produce a crisp, honest, actionable JSON briefing telling the parents "
+        f"whether to BUY NOW or WAIT, what price/window to target, and any family gotchas (baggage limits, seat selection for kids, tight layovers)."
+    )
+
+    try:
+        client = genai.Client(api_key=api_key)
+        interaction = client.interactions.create(
+            model=ANALYST_MODEL,
+            input=prompt,
+            tools=[{"type": "google_search"}],
+            response_format={
+                "type": "text",
+                "mime_type": "application/json",
+                "schema": BRIEFING_SCHEMA,
+            },
+        )
+        parsed = json.loads(interaction.output_text)
+    except Exception as exc:
+        print(f"[analyst] Warning: AI Fare Analyst call failed ({type(exc).__name__}: {exc})")
+        return None
+
+    briefing = {
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "model": ANALYST_MODEL,
+        "grounded_with_search": True,
+        **parsed,
+    }
+
+    for path in output_paths or []:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(briefing, indent=2), encoding="utf-8")
+
+    print(
+        f"[analyst] Generated AI Family Briefing ({briefing['headline_verdict']}) via {ANALYST_MODEL}."
+    )
+    return briefing

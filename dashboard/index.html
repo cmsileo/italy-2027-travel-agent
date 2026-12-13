@@ -461,6 +461,7 @@
 
     <!-- DEALS TAB -->
     <section id="tab-deals" class="tab-panel active">
+      <div id="aiBriefingCard" class="config-card" style="display:none;margin-bottom:18px;border-left:5px solid var(--navy);"></div>
       <div class="kpi-grid" id="kpiGrid"></div>
 
       <div class="section-title">
@@ -695,11 +696,64 @@
       }
 
       populateDateFilter();
+      renderAiBriefing();
       renderKPIs();
       renderHubs();
       renderDeals();
       renderReliability();
       initConfigEditor();
+    }
+
+    function renderAiBriefing() {
+      const box = document.getElementById("aiBriefingCard");
+      const ai = dealsData.ai_briefing;
+      if (!ai) {
+        box.style.display = "block";
+        box.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <strong style="color:var(--navy);">Daily AI Fare Analyst (Gemini 4 + Google Search)</strong>
+              <div style="font-size:0.84rem;color:var(--text-muted);margin-top:3px;">
+                Ready to activate: add a free <code>GEMINI_API_KEY</code> (from Google AI Studio) to your GitHub Actions Secrets so tomorrow's 7:00 AM run writes your plain-English Family Buy/Wait Briefing here.
+              </div>
+            </div>
+            <span class="badge">Awaiting GEMINI_API_KEY</span>
+          </div>
+        `;
+        return;
+      }
+      box.style.display = "block";
+      const signalsHtml = (ai.market_signals || [])
+        .map((s) => `<li>${s}</li>`)
+        .join("");
+      const gotchasHtml = (ai.family_gotchas || [])
+        .map((g) => `<li>${g}</li>`)
+        .join("");
+      box.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong style="font-size:1.05rem;color:var(--navy);">AI Fare Analyst — Family Buy/Wait Briefing</strong>
+            <span class="badge ${recClass(ai.headline_verdict)}">${ai.headline_verdict}</span>
+          </div>
+          <span style="font-size:0.78rem;color:var(--text-muted);">Powered by ${ai.model || "gemini-4-hydrogen"} + Google Search • ${ai.generated_at || ""}</span>
+        </div>
+        <p style="margin:6px 0 10px;font-size:0.92rem;color:var(--text);">${ai.executive_summary}</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;font-size:0.84rem;">
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+            <strong style="color:var(--navy);display:block;margin-bottom:4px;">Best Current Trade-Off &amp; Timing</strong>
+            <div style="margin-bottom:6px;">${ai.top_pick_rationale || ""}</div>
+            <div style="color:var(--text-muted);">${ai.target_buy_window_note || ""}</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+            <strong style="color:var(--olive);display:block;margin-bottom:4px;">Live Market Signals (Google Search)</strong>
+            <ul style="margin:0;padding-left:16px;">${signalsHtml}</ul>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+            <strong style="color:var(--terracotta);display:block;margin-bottom:4px;">Family Gotchas to Watch</strong>
+            <ul style="margin:0;padding-left:16px;">${gotchasHtml}</ul>
+          </div>
+        </div>
+      `;
     }
 
     function renderReliability() {

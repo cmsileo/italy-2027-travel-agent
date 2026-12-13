@@ -34,11 +34,16 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install Gemini SDK for Daily AI Fare Analyst
+        if: github.event_name != 'push'
+        run: python3 -m pip install --upgrade "google-genai>=3.8.0"
+
       - name: Run door-to-door flight & transport monitor (scheduled or manual only)
         if: github.event_name != 'push'
         env:
           SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
           SERPAPI_MAX_QUERIES: ${{ vars.SERPAPI_MAX_QUERIES || '8' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           AMADEUS_CLIENT_ID: ${{ secrets.AMADEUS_CLIENT_ID }}
           AMADEUS_CLIENT_SECRET: ${{ secrets.AMADEUS_CLIENT_SECRET }}
           AMADEUS_ENV: ${{ secrets.AMADEUS_ENV }}

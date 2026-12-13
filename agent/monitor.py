@@ -338,6 +338,20 @@ def run_monitor(
             f"routes matched ({s['coverage_pct']}%), avg diff: {s['avg_abs_diff_usd']}"
         )
 
+    # Run Daily AI Fare Analyst (Gemini 4 Hydrogen + Google Search grounding) if GEMINI_API_KEY is set
+    if not is_simulated:
+        from agent.analyst import run_ai_fare_analyst
+
+        ai_briefing = run_ai_fare_analyst(
+            deals_payload,
+            route_history,
+            output_paths=[DATA_DIR / "ai_briefing.json", DASHBOARD_DATA_DIR / "ai_briefing.json"],
+        )
+        if ai_briefing:
+            deals_payload["ai_briefing"] = ai_briefing
+            (DATA_DIR / "deals.json").write_text(json.dumps(deals_payload, indent=2), encoding="utf-8")
+            (DASHBOARD_DATA_DIR / "deals.json").write_text(json.dumps(deals_payload, indent=2), encoding="utf-8")
+
     # Optional styled Google Doc sync
     doc_id = os.environ.get("GOOGLE_DOC_ID") or config.get("integrations", {}).get("google_doc_id", "")
     itinerary_url = os.environ.get("ITINERARY_DOC_URL", "")

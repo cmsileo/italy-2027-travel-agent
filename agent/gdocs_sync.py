@@ -107,6 +107,78 @@ def build_batch_ops(deals: dict[str, Any], itinerary_doc_url: str = "") -> list[
             }
         )
 
+    # AI Fare Analyst Family Briefing (when generated via Gemini 4 Hydrogen)
+    ai = deals.get("ai_briefing")
+    if ai:
+        ops.append(
+            {
+                "op": "heading",
+                "text": f"AI Fare Analyst — Family Buy/Wait Briefing ({ai.get('headline_verdict', 'WATCH')})",
+                "level": "2",
+                "font_family": "Roboto",
+                "font_size": 16,
+                "text_color": "#1f3b5c",
+                "space_above": 14,
+                "space_below": 6,
+            }
+        )
+        ops.append(
+            {
+                "op": "rich-text",
+                "paragraph_bg_color": "#e6f4ea" if "BUY" in ai.get("headline_verdict", "") else "#fef7e0",
+                "font_size": 10,
+                "text_color": "#202124",
+                "runs": [
+                    {"text": f"Bottom Line ({ai.get('headline_verdict', '')}): ", "bold": True},
+                    {"text": ai.get("executive_summary", "")},
+                ],
+            }
+        )
+        if ai.get("top_pick_rationale"):
+            ops.append(
+                {
+                    "op": "rich-text",
+                    "runs": [
+                        {"text": "Best Current Trade-Off: ", "bold": True, "text_color": "#1f3b5c"},
+                        {"text": ai["top_pick_rationale"]},
+                    ],
+                    "space_above": 4,
+                    "space_below": 2,
+                }
+            )
+        if ai.get("target_buy_window_note"):
+            ops.append(
+                {
+                    "op": "rich-text",
+                    "runs": [
+                        {"text": "Target Purchase Timing: ", "bold": True, "text_color": "#1f3b5c"},
+                        {"text": ai["target_buy_window_note"]},
+                    ],
+                    "space_above": 2,
+                    "space_below": 4,
+                }
+            )
+        for sig in (ai.get("market_signals") or [])[:3]:
+            ops.append(
+                {
+                    "op": "rich-text",
+                    "runs": [{"text": "Market Signal: ", "bold": True, "text_color": "#137333"}, {"text": sig}],
+                    "bullet_preset": "BULLET_DISC_CIRCLE_SQUARE",
+                    "space_above": 2,
+                    "space_below": 2,
+                }
+            )
+        for gotcha in (ai.get("family_gotchas") or [])[:3]:
+            ops.append(
+                {
+                    "op": "rich-text",
+                    "runs": [{"text": "Family Gotcha: ", "bold": True, "text_color": "#b85337"}, {"text": gotcha}],
+                    "bullet_preset": "BULLET_DISC_CIRCLE_SQUARE",
+                    "space_above": 2,
+                    "space_below": 2,
+                }
+            )
+
     # Executive summary prose
     ops.append(
         {
