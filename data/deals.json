@@ -2328,5 +2328,24 @@
         "BWI": 6304.0
       }
     }
-  ]
+  ],
+  "ai_briefing": {
+    "generated_at": "2026-12-13 05:04 UTC",
+    "model": "gemini-4-hydrogen",
+    "grounded_with_search": false,
+    "headline_verdict": "WAIT & WATCH",
+    "executive_summary": "Hold off on booking today and stay in Wait & Watch mode. While TAP Air Portugal out of Newark (EWR) currently sits under your $4,600 door-to-door budget\u2014ranging from $3,672 into Milan (MXP) to $4,191 into Venice (VCE)\u2014those low comfort scores reflect long airport-to-Venice rail transfers, tight connections, and likely add-on bag and seat fees for a family of four. Meanwhile, every PHL, BWI, MDT, and nonstop EWR legacy-carrier option is priced 24% to 79% above historical June averages ($5,676 to $7,180 door-to-door). Watch for post-holiday legacy sales in January-March, targeting under $4,600 door-to-door for EWR nonstop or convenient PHL/MDT/BWI 1-stop routes (or under $4,000 all-in including bags and seats to trigger a Strong Buy).",
+    "top_pick_rationale": "Among today's budget-compliant options, Rank 1 (TAP EWR->VCE / FCO->EWR at $4,191 door-to-door) is the cleanest trade-off because flying straight into Venice saves your 6- and 9-year-old from an exhausting extra 2-to-3.5-hour train slog from Bologna or Milan after an overnight flight. However, United's nonstop EWR->VCE / FCO->EWR (comfort score 79.9) or a 1-stop out of MDT/PHL remains far better for family logistics if winter sales bring those $5,676-$5,980 totals down toward $4,600.",
+    "target_buy_window_note": "At 175 days out from June 6, 2027 (and only Day 1-2 of baseline tracking), you are still ahead of the primary January-through-March booking sweet spot (roughly 90-150 days prior) when US and European legacy carriers typically release competitive early-summer transatlantic fares. Aim to lock in tickets between mid-January and late March if a low-stress PHL, MDT, BWI, or nonstop EWR itinerary drops to $4,600 or less door-to-door, and avoid waiting past April when 4-seat contiguous inventory for early June tightens sharply.",
+    "market_signals": [
+      "Live Google Search could not be queried in this session (no web search tool available), so these signals reflect today's tracked fare feed rather than real-time airline announcements.",
+      "TAP Air Portugal is aggressively undercutting the market out of EWR ($2,816-$3,472 airfare for 4, or -13% to +7% vs. historical June averages), making EWR the only hub currently meeting your $4,600 door-to-door ceiling.",
+      "Legacy carriers across PHL, BWI, MDT, and EWR (United, American, SWISS) remain at elevated early-release pricing (+24% to +79% above typical June norms, $5,676-$7,180 door-to-door), though United's seasonal EWR->VCE / FCO->EWR nonstop is already loaded on your exact dates at $5,813 door-to-door."
+    ],
+    "family_gotchas": [
+      "Hidden TAP fee trap for 4 travelers: TAP's lowest Discount/Basic fares enforce a strict 8kg (17.6 lb) carry-on weight limit and exclude checked bags and advance seat selection\u2014paying to check bags and keep ages 6 and 9 seated next to parents round-trip can easily add $400-$600+ on top of the $3,672-$4,191 quote.",
+      "Tight 90-minute Lisbon (LIS) layovers on Rank 1 (EWR->VCE): Both outbound and return flights require clearing Schengen passport control in Lisbon with a 6- and 9-year-old, leaving very little margin if an inbound transatlantic or Italian leg is slightly delayed.",
+      "Post-red-eye train fatigue and hub friction: Ranks 2-4 (BLQ and MXP) look cheaper upfront ($3,672-$3,988) but require hauling luggage and tired kids onto airport shuttles and multi-hour Italian trains to reach Venice, on top of the Amtrak/ground trek from Lancaster to Newark."
+    ]
+  }
 }
