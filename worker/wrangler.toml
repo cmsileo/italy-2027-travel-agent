@@ -4,10 +4,11 @@ compatibility_date = "2026-12-01"
 workers_dev = true
 preview_urls = false
 
-[vars]
-DAILY_CHAT_LIMIT = "25"
+# CRITICAL: preserve dashboard-configured Variables & Secrets across automated GitHub deploys!
+keep_vars = true
 
-# Secrets to set via Cloudflare Dashboard (Settings -> Variables and Secrets):
+# Configure these in Cloudflare Dashboard (Settings -> Variables and Secrets, Type: Secret):
 # - FAMILY_PASSCODE  (shared passcode you & Allison enter once on your phone/laptop)
 # - GEMINI_API_KEY   (your free Google AI Studio key)
-# - GITHUB_TOKEN     (optional: fine-grained PAT with Contents Read/Write ONLY on cmsileo/italy-2027-travel-agent)
+# - GITHUB_TOKEN     (fine-grained PAT with Contents Read/Write ONLY on cmsileo/italy-2027-travel-agent)
+# - DAILY_CHAT_LIMIT (optional Text variable, defaults to 25 in worker/src/index.js)
