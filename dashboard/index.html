@@ -430,6 +430,176 @@
       font-size: 0.82rem;
       padding: 18px 0 36px;
     }
+
+    /* Travel Agent Chat Drawer & Preview Banner */
+    .preview-banner {
+      margin: 14px auto 0;
+      background: var(--navy-soft);
+      border: 1px solid #b6cde6;
+      color: var(--navy);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.87rem;
+      display: none;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .preview-banner .btn-sm {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    .preview-banner .btn-save { background: var(--olive); color: #fff; }
+    .preview-banner .btn-reset { background: #fff; color: var(--navy); border: 1px solid #b6cde6; }
+
+    .chat-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 900;
+      background: linear-gradient(135deg, #1f3b5c, #3e6b4c);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 24px rgba(31, 59, 92, 0.32);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chat-fab:hover { transform: translateY(-1px); }
+
+    .chat-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 430px;
+      max-width: 100vw;
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.14);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+    }
+    .chat-drawer.open { transform: translateX(0); }
+
+    .chat-header {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chat-close {
+      background: rgba(255,255,255,0.16);
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .chat-auth-bar {
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      font-size: 0.8rem;
+    }
+    .chat-auth-bar input {
+      width: 100%;
+      margin-top: 4px;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      padding: 6px 8px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg);
+    }
+
+    .chat-msg {
+      max-width: 90%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+    .chat-msg.user {
+      align-self: flex-end;
+      background: var(--navy);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .chat-msg.agent {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+    .chat-msg.system {
+      align-self: center;
+      background: var(--amber-soft);
+      color: #6b460b;
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    .chat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .chat-chip {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .chat-chip:hover { background: var(--navy-soft); }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .chat-input-row input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
   </style>
 </head>
 <body>
@@ -452,6 +622,13 @@
 
   <main class="container">
     <div class="banner" id="modeBanner" style="display:none;"></div>
+    <div class="preview-banner" id="previewBanner">
+      <div id="previewBannerText"><strong>Previewing custom chat settings</strong></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-sm btn-save" id="btnSaveChatChanges">Save Changes for Everyone</button>
+        <button class="btn-sm btn-reset" id="btnResetChatChanges">Reset</button>
+      </div>
+    </div>
 
     <div class="tabs">
       <button class="tab-btn active" data-tab="deals">Flight &amp; Transport Deals</button>
@@ -1134,7 +1311,325 @@
       });
     });
 
+    // =========================================================================
+    // Travel Agent Chat Drawer + Instant Client-Side Re-Scoring (0 SerpApi cost)
+    // =========================================================================
+    let originalDealsSnapshot = null;
+    let originalTripSnapshot = null;
+    let pendingChangeSummaries = [];
+    const chatHistory = [];
+
+    const LS_WORKER_URL = "italy2027_worker_url";
+    const LS_PASSCODE = "italy2027_family_passcode";
+
+    function loadSavedChatCreds() {
+      const urlEl = document.getElementById("chatWorkerUrl");
+      const passEl = document.getElementById("chatPasscode");
+      const savedUrl = localStorage.getItem(LS_WORKER_URL) || "";
+      const savedPass = localStorage.getItem(LS_PASSCODE) || "";
+      if (urlEl) urlEl.value = savedUrl;
+      if (passEl) passEl.value = savedPass;
+      updateChatAuthSummary();
+    }
+
+    function updateChatAuthSummary() {
+      const savedUrl = (localStorage.getItem(LS_WORKER_URL) || "").trim();
+      const savedPass = (localStorage.getItem(LS_PASSCODE) || "").trim();
+      const setupBox = document.getElementById("chatAuthSetup");
+      const connectedBar = document.getElementById("chatAuthConnected");
+      if (savedUrl && savedPass) {
+        setupBox.style.display = "none";
+        connectedBar.style.display = "flex";
+      } else {
+        setupBox.style.display = "block";
+        connectedBar.style.display = "none";
+      }
+    }
+
+    function appendChatMessage(role, text, extraHtml = "") {
+      const box = document.getElementById("chatMessages");
+      const div = document.createElement("div");
+      div.className = "chat-msg " + role;
+      div.textContent = text;
+      if (extraHtml) {
+        const extra = document.createElement("div");
+        extra.style.marginTop = "6px";
+        extra.innerHTML = extraHtml;
+        div.appendChild(extra);
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function applyChatPatchAndRescore(patch, summaries) {
+      if (!originalDealsSnapshot) {
+        originalDealsSnapshot = JSON.parse(JSON.stringify(dealsData));
+      }
+      if (!originalTripSnapshot && tripConfig) {
+        originalTripSnapshot = JSON.parse(JSON.stringify(tripConfig));
+      }
+
+      const nextTrip = JSON.parse(JSON.stringify(tripConfig || originalTripSnapshot || {}));
+      const allHubs = (originalTripSnapshot && originalTripSnapshot.origin && originalTripSnapshot.origin.hubs) ||
+        (nextTrip.origin && nextTrip.origin.hubs) || [];
+
+      if (patch.enabled_hubs && Array.isArray(patch.enabled_hubs) && patch.enabled_hubs.length) {
+        const allowed = new Set(patch.enabled_hubs.map((c) => c.toUpperCase()));
+        nextTrip.origin.hubs = allHubs.filter((h) => allowed.has(h.code));
+      }
+      if (patch.max_stops != null) nextTrip.preferences.max_stops = Number(patch.max_stops);
+      if (patch.max_layover_minutes != null) nextTrip.preferences.max_layover_minutes = Number(patch.max_layover_minutes);
+      if (patch.min_layover_minutes != null) nextTrip.preferences.min_layover_minutes = Number(patch.min_layover_minutes);
+      if (patch.target_door_to_door_usd != null) nextTrip.preferences.target_door_to_door_usd = Number(patch.target_door_to_door_usd);
+      if (patch.alert_door_to_door_usd != null) nextTrip.preferences.alert_door_to_door_usd = Number(patch.alert_door_to_door_usd);
+      if (patch.allow_open_jaw != null) nextTrip.destinations.allow_open_jaw = Boolean(patch.allow_open_jaw);
+      if (patch.prefer_nonstop_with_kids != null) nextTrip.preferences.prefer_nonstop_with_kids = Boolean(patch.prefer_nonstop_with_kids);
+
+      tripConfig = nextTrip;
+
+      // Instant in-browser re-filtering & re-ranking on already-fetched live deals (0 SerpApi credits!)
+      const allowedHubs = new Set((nextTrip.origin.hubs || []).map((h) => h.code));
+      const maxStops = nextTrip.preferences.max_stops ?? 1;
+      const maxLay = nextTrip.preferences.max_layover_minutes ?? 240;
+      const allowOJ = nextTrip.destinations.allow_open_jaw ?? true;
+      const targetUsd = nextTrip.preferences.target_door_to_door_usd ?? 4600;
+      const alertUsd = nextTrip.preferences.alert_door_to_door_usd ?? 4000;
+
+      const baseItins = JSON.parse(JSON.stringify(originalDealsSnapshot.itineraries || []));
+      const filtered = baseItins.filter((i) => {
+        const o = i.offer;
+        if (allowedHubs.size && !allowedHubs.has(o.origin_airport)) return false;
+        if (o.outbound_stops > maxStops || o.return_stops > maxStops) return false;
+        if ((o.outbound_stops > 0 || o.return_stops > 0) && o.max_layover_min > maxLay) return false;
+        if (!allowOJ && o.is_open_jaw) return false;
+        return true;
+      });
+
+      filtered.forEach((i) => {
+        if (i.door_to_door_total_usd <= alertUsd && i.family_comfort_score >= 60) {
+          i.recommendation = "STRONG BUY";
+        } else if (i.door_to_door_total_usd <= targetUsd && i.family_comfort_score >= 55) {
+          i.recommendation = "BUY NOW";
+        } else if (i.door_to_door_total_usd <= targetUsd * 1.1) {
+          i.recommendation = "WATCH (WAIT)";
+        } else {
+          i.recommendation = "WAIT";
+        }
+      });
+
+      filtered.sort((a, b) => b.overall_score - a.overall_score || a.door_to_door_total_usd - b.door_to_door_total_usd);
+      filtered.forEach((i, idx) => (i.rank = idx + 1));
+
+      dealsData.trip.target_door_to_door_usd = targetUsd;
+      dealsData.trip.alert_door_to_door_usd = alertUsd;
+      dealsData.itineraries = filtered;
+
+      pendingChangeSummaries = [...new Set([...pendingChangeSummaries, ...(summaries || [])])];
+      const banner = document.getElementById("previewBanner");
+      document.getElementById("previewBannerText").innerHTML =
+        `<strong>Previewing custom settings</strong> (${pendingChangeSummaries.join(" • ") || "Updated via chat"}) — showing <strong>${filtered.length}</strong> matching options (0 SerpApi credits used).`;
+      banner.style.display = "flex";
+
+      renderAll();
+    }
+
+    async function sendChatMessage(text) {
+      const msg = (text || "").trim();
+      if (!msg) return;
+
+      const workerUrl = (localStorage.getItem(LS_WORKER_URL) || "").trim().replace(/\/+$/, "");
+      const passcode = (localStorage.getItem(LS_PASSCODE) || "").trim();
+      if (!workerUrl || !passcode) {
+        appendChatMessage("system", "Enter your Cloudflare Worker URL and Family Passcode above to unlock live chat.");
+        return;
+      }
+
+      appendChatMessage("user", msg);
+      chatHistory.push({ role: "user", text: msg });
+
+      const inputEl = document.getElementById("chatInput");
+      const sendBtn = document.getElementById("btnSendChat");
+      inputEl.value = "";
+      sendBtn.disabled = true;
+      sendBtn.textContent = "...";
+
+      try {
+        const res = await fetch(`${workerUrl}/api/chat`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Family-Passcode": passcode,
+          },
+          body: JSON.stringify({
+            message: msg,
+            history: chatHistory.slice(-6),
+            trip_config: tripConfig || {},
+            top_itineraries: (dealsData && dealsData.itineraries ? dealsData.itineraries.slice(0, 12) : []).map((i) => ({
+              rank: i.rank,
+              route: `${i.offer.origin_airport}->${i.offer.arrive_italy_airport}/${i.offer.depart_italy_airport}->${i.offer.return_airport}`,
+              airline: i.offer.airline,
+              stops: i.offer.outbound_stops,
+              layover_min: i.offer.max_layover_min,
+              airfare_4pax: i.offer.airfare_total_usd,
+              door_to_door: i.door_to_door_total_usd,
+              comfort: i.family_comfort_score,
+              verdict: i.recommendation,
+            })),
+          }),
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          appendChatMessage("system", data.error || `Error HTTP ${res.status}`);
+          return;
+        }
+
+        let badgeHtml = `<span style="font-size:0.72rem;color:var(--text-muted);">${data.model_used || "gemini-4"} • ${data.remaining_today ?? "?"}/${data.daily_limit ?? 25} chats left today</span>`;
+        if (data.apply_patch && data.config_patch && Object.keys(data.config_patch).length) {
+          applyChatPatchAndRescore(data.config_patch, data.summary_of_changes || []);
+          const pills = (data.summary_of_changes || [])
+            .map((c) => `<span class="badge rec-strong" style="margin-right:4px;">✓ ${c}</span>`)
+            .join("");
+          badgeHtml = `<div style="margin-bottom:4px;">${pills}</div>` + badgeHtml;
+        }
+
+        appendChatMessage("agent", data.reply || "Updated!", badgeHtml);
+        chatHistory.push({ role: "agent", text: data.reply || "" });
+      } catch (err) {
+        appendChatMessage("system", `Could not reach Worker: ${err.message}`);
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Send";
+      }
+    }
+
+    // Bind Chat UI controls after DOM is ready
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("chatFab").addEventListener("click", () => {
+        document.getElementById("chatDrawer").classList.add("open");
+      });
+      document.getElementById("chatClose").addEventListener("click", () => {
+        document.getElementById("chatDrawer").classList.remove("open");
+      });
+      document.getElementById("btnSaveChatCreds").addEventListener("click", () => {
+        const u = document.getElementById("chatWorkerUrl").value.trim().replace(/\/+$/, "");
+        const p = document.getElementById("chatPasscode").value.trim();
+        if (!u || !p) return;
+        localStorage.setItem(LS_WORKER_URL, u);
+        localStorage.setItem(LS_PASSCODE, p);
+        updateChatAuthSummary();
+        appendChatMessage("system", "Family passcode saved on this device. Ask anything about your Italy 2027 trip!");
+      });
+      document.getElementById("btnLockChat").addEventListener("click", () => {
+        localStorage.removeItem(LS_PASSCODE);
+        document.getElementById("chatPasscode").value = "";
+        updateChatAuthSummary();
+      });
+      document.getElementById("btnSendChat").addEventListener("click", () => {
+        sendChatMessage(document.getElementById("chatInput").value);
+      });
+      document.getElementById("chatInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") sendChatMessage(e.target.value);
+      });
+      document.querySelectorAll(".chat-chip").forEach((chip) => {
+        chip.addEventListener("click", () => sendChatMessage(chip.dataset.prompt));
+      });
+
+      document.getElementById("btnResetChatChanges").addEventListener("click", () => {
+        if (originalDealsSnapshot) dealsData = JSON.parse(JSON.stringify(originalDealsSnapshot));
+        if (originalTripSnapshot) tripConfig = JSON.parse(JSON.stringify(originalTripSnapshot));
+        pendingChangeSummaries = [];
+        document.getElementById("previewBanner").style.display = "none";
+        renderAll();
+      });
+
+      document.getElementById("btnSaveChatChanges").addEventListener("click", async () => {
+        const workerUrl = (localStorage.getItem(LS_WORKER_URL) || "").trim().replace(/\/+$/, "");
+        const passcode = (localStorage.getItem(LS_PASSCODE) || "").trim();
+        const btn = document.getElementById("btnSaveChatChanges");
+        if (!workerUrl || !passcode) {
+          alert("Open the Travel Agent Chat and enter your Worker URL + Family Passcode first.");
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = "Saving...";
+        try {
+          const res = await fetch(`${workerUrl}/api/save-config`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Family-Passcode": passcode,
+            },
+            body: JSON.stringify({
+              trip_config: tripConfig,
+              commit_message: `chore: update trip settings via family chat (${pendingChangeSummaries.join(", ")})`,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+          originalTripSnapshot = JSON.parse(JSON.stringify(tripConfig));
+          appendChatMessage("system", data.note || "Saved to GitHub! Tomorrow's 7 AM run will use your new settings.");
+          btn.textContent = "Saved ✓";
+          setTimeout(() => {
+            btn.disabled = false;
+            btn.textContent = "Save Changes for Everyone";
+          }, 2500);
+        } catch (err) {
+          alert("Could not save to GitHub: " + err.message);
+          btn.disabled = false;
+          btn.textContent = "Save Changes for Everyone";
+        }
+      });
+
+      loadSavedChatCreds();
+    });
     loadData();
   </script>
+
+  <!-- Floating Chat Button & Slide-Over Travel Agent Drawer -->
+  <button class="chat-fab" id="chatFab" aria-label="Open Travel Agent Chat">
+    💬 Chat with Travel Agent
+  </button>
+
+  <aside class="chat-drawer" id="chatDrawer" aria-label="Travel Agent Chat">
+    <div class="chat-header">
+      <div>
+        <strong style="font-size:0.98rem;">Italy 2027 Travel Agent</strong>
+        <div style="font-size:0.74rem;opacity:0.85;">Gemini 4 • Family Passcode Protected • 0 SerpApi cost</div>
+      </div>
+      <button class="chat-close" id="chatClose" aria-label="Close chat">×</button>
+    </div>
+
+    <div class="chat-auth-bar">
+      <div id="chatAuthSetup">
+        <strong>Family Unlock (saved on this device)</strong>
+        <input type="text" id="chatWorkerUrl" placeholder="Cloudflare Worker URL (https://...workers.dev)" />
+        <input type="password" id="chatPasscode" placeholder="Family Passcode" />
+        <button class="cta-btn secondary" id="btnSaveChatCreds" style="padding:6px 12px;font-size:0.8rem;">Unlock Chat</button>
+      </div>
+      <div id="chatAuthConnected" style="display:none;justify-content:space-between;align-items:center;">
+        <span style="color:var(--olive);font-weight:600;">🔓 Family Chat Unlocked</span>
+        <button id="btnLockChat" style="background:none;border:none;color:var(--navy);font-size:0.78rem;cursor:pointer;text-decoration:underline;">Lock / Change</button>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg agent">
+        Hi! Ask me to adjust airports, max layover times, or budget—I'll immediately re-rank today's live Italy 2027 options and explain our best family move.
+      </div>
+    </div>
+
+    <div class="chat-chips">
+      <button class="chat-chip" data-prompt="Remove Newark (EWR) and show our best PHL, BWI, and MDT options.">Exclude Newark (EWR)</button>
+      <button class="chat-chip" data-prompt="Only show nonstop flights or layovers under 2 hours for the kids.">Max 2h Layover</button>
+      <button class="chat-chip" data-prompt="Raise our door-to-door budget target to $5,000 and re-evaluate Buy vs Wait.">Budget → $5,000</button>
+      <button class="chat-chip" data-prompt="Which option is the best balance of cost and low stress for kids ages 6 and 9 right now?">Best for Kids?</button>
+    </div>
+
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="e.g., Drop EWR and cap layovers at 2h..." />
+      <button class="cta-btn" id="btnSendChat" style="padding:8px 14px;">Send</button>
+    </div>
+  </aside>
 </body>
 </html>
