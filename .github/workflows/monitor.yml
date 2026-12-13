@@ -5,6 +5,15 @@ on:
     # Runs once daily at 12:00 UTC (~7:00 AM EST / 8:00 AM EDT) — 30 runs/mo × 8 queries = 240/mo (fits SerpApi 250/mo free tier)
     - cron: "0 12 * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Run mode: auto (SerpApi + AI Analyst) or analyst (AI Analyst only, 0 SerpApi credits)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - analyst
   push:
     branches:
       - main
@@ -48,7 +57,7 @@ jobs:
           AMADEUS_CLIENT_SECRET: ${{ secrets.AMADEUS_CLIENT_SECRET }}
           AMADEUS_ENV: ${{ secrets.AMADEUS_ENV }}
           GOOGLE_DOC_ID: ${{ secrets.GOOGLE_DOC_ID }}
-        run: python3 -m agent.monitor
+        run: python3 -m agent.monitor --mode "${{ inputs.mode || 'auto' }}"
 
       - name: Commit updated deals, history, and Markdown digest
         if: github.event_name != 'push'

@@ -200,13 +200,41 @@ def run_monitor(
     run_timestamp = now.strftime("%Y-%m-%d %H:%M UTC")
     run_date = now.strftime("%Y-%m-%d")
 
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    DASHBOARD_DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Analyst-only mode: run Gemini 4 AI Fare Analyst on existing deals.json (0 SerpApi credits!)
+    if mode == "analyst":
+        from agent.analyst import run_ai_fare_analyst
+
+        deals_file = DATA_DIR / "deals.json"
+        if not deals_file.exists():
+            print("[analyst] No deals.json found; nothing to analyze.")
+            return {}
+        deals_payload = json.loads(deals_file.read_text(encoding="utf-8"))
+        rh_path = DATA_DIR / "route_history.json"
+        rh = json.loads(rh_path.read_text(encoding="utf-8")) if rh_path.exists() else {}
+        ai_briefing = run_ai_fare_analyst(
+            deals_payload,
+            rh,
+            output_paths=[DATA_DIR / "ai_briefing.json", DASHBOARD_DATA_DIR / "ai_briefing.json"],
+        )
+        if ai_briefing:
+            deals_payload["ai_briefing"] = ai_briefing
+            deals_file.write_text(json.dumps(deals_payload, indent=2), encoding="utf-8")
+            (DASHBOARD_DATA_DIR / "deals.json").write_text(
+                json.dumps(deals_payload, indent=2), encoding="utf-8"
+            )
+            doc_id = os.environ.get("GOOGLE_DOC_ID") or config.get("integrations", {}).get("google_doc_id", "")
+            itinerary_url = os.environ.get("ITINERARY_DOC_URL", "")
+            if doc_id:
+                push_to_google_doc(doc_id, deals_payload, itinerary_doc_url=itinerary_url)
+        return deals_payload
+
     print(f"[monitor] Running with provider: {provider.name}")
     offers = provider.search(config)
     itineraries = evaluate_offers(offers, config)
     is_simulated = all(i.offer.is_simulated for i in itineraries) if itineraries else True
-
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    DASHBOARD_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
     # Load per-route price history
     route_hist_path = DATA_DIR / "route_history.json"
@@ -379,7 +407,7 @@ def main() -> None:
         "--mode",
         type=str,
         default=None,
-        choices=["auto", "serpapi", "amadeus", "scraper", "simulated"],
+        choices=["auto", "serpapi", "amadeus", "scraper", "simulated", "analyst"],
         help="Override flight search provider mode",
     )
     args = parser.parse_args()
