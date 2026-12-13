@@ -286,6 +286,19 @@ export default {
       return new Response(null, { status: 204, headers: corsHeaders(origin) });
     }
 
+    if (request.method === "GET" && url.pathname === "/api/health") {
+      return jsonResp(
+        {
+          ok: true,
+          has_passcode: Boolean((env.FAMILY_PASSCODE || "").trim()),
+          has_gemini_key: Boolean((env.GEMINI_API_KEY || "").trim()),
+          has_github_token: Boolean((env.GITHUB_TOKEN || "").trim()),
+        },
+        200,
+        origin
+      );
+    }
+
     if (request.method !== "POST") {
       return jsonResp({ error: "Method not allowed" }, 405, origin);
     }
@@ -293,7 +306,17 @@ export default {
     // Verify Family Passcode on every POST request
     const expectedPasscode = (env.FAMILY_PASSCODE || "").trim();
     const suppliedPasscode = (request.headers.get("X-Family-Passcode") || "").trim();
-    if (!expectedPasscode || !timingSafeEqual(suppliedPasscode, expectedPasscode)) {
+    if (!expectedPasscode) {
+      return jsonResp(
+        {
+          error:
+            "FAMILY_PASSCODE is not set in Worker Runtime Secrets yet (Cloudflare -> Settings -> Variables and Secrets -> Deploy).",
+        },
+        500,
+        origin
+      );
+    }
+    if (!timingSafeEqual(suppliedPasscode, expectedPasscode)) {
       return jsonResp({ error: "Invalid family passcode." }, 401, origin);
     }
 
