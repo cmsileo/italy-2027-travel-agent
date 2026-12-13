@@ -600,6 +600,64 @@
       border: 1px solid var(--border);
       font-size: 0.88rem;
     }
+
+    /* Quick Toggle Pills & Flagged Scenarios */
+    .quick-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .toggle-pill:hover { border-color: var(--navy); }
+    .toggle-pill.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .toggle-pill.active-star {
+      background: #d98218;
+      color: #fff;
+      border-color: #d98218;
+    }
+
+    .flag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .flag-btn:hover { border-color: #d98218; color: #9c5b0b; }
+    .flag-btn.flagged {
+      background: var(--amber-soft);
+      border-color: #e6b35c;
+      color: #8a5108;
+    }
+    .deal-card.is-flagged {
+      border-left: 5px solid #d98218;
+      background: #fffdf9;
+    }
   </style>
 </head>
 <body>
@@ -646,6 +704,12 @@
         <span style="font-size:0.8rem;font-weight:500;color:var(--text-muted);">Click a hub to filter</span>
       </div>
       <div class="hub-grid" id="hubGrid"></div>
+
+      <div class="quick-toggles">
+        <button class="toggle-pill" id="btnToggleNonstop" type="button">✈️ Nonstop Only</button>
+        <button class="toggle-pill" id="btnToggleFlagged" type="button">⭐ Flagged Scenarios (0)</button>
+        <button class="toggle-pill" id="btnSaveFlagsQuick" type="button" style="display:none;background:var(--olive);color:#fff;border-color:var(--olive);">💾 Save Flagged to Daily Monitor</button>
+      </div>
 
       <div class="filters">
         <div class="filter-group">
@@ -906,16 +970,32 @@
       const gotchasHtml = (ai.family_gotchas || [])
         .map((g) => `<li>${g}</li>`)
         .join("");
+      const flaggedAssessHtml = (ai.flagged_assessments || []).length
+        ? `<div style="margin-top:12px;background:var(--amber-soft);border:1px solid #efd39c;border-radius:10px;padding:10px 13px;font-size:0.84rem;">
+            <strong style="color:#8a5108;display:block;margin-bottom:6px;">⭐ Your Flagged Scenarios — Daily Buy/Wait Assessment</strong>
+            <ul style="margin:0;padding-left:18px;">
+              ${(ai.flagged_assessments || [])
+                .map(
+                  (fa) =>
+                    `<li style="margin-bottom:5px;"><strong>${fa.scenario_label}</strong>${
+                      fa.current_door_to_door_usd ? " (" + fmtMoney(fa.current_door_to_door_usd) + " D2D)" : ""
+                    } <span class="badge ${recClass(fa.verdict)}" style="margin:0 4px;">${fa.verdict}</span> — ${fa.when_to_buy_advice}</li>`
+                )
+                .join("")}
+            </ul>
+          </div>`
+        : "";
       box.innerHTML = `
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <strong style="font-size:1.05rem;color:var(--navy);">AI Fare Analyst — Family Buy/Wait Briefing</strong>
             <span class="badge ${recClass(ai.headline_verdict)}">${ai.headline_verdict}</span>
           </div>
-          <span style="font-size:0.78rem;color:var(--text-muted);">Powered by ${ai.model || "gemini-4-hydrogen"} + Google Search • ${ai.generated_at || ""}</span>
+          <span style="font-size:0.78rem;color:var(--text-muted);">Powered by ${ai.model || "gemini-4-hydrogen"} • ${ai.generated_at || ""}</span>
         </div>
         <p style="margin:6px 0 10px;font-size:0.92rem;color:var(--text);">${ai.executive_summary}</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;font-size:0.84rem;">
+        ${flaggedAssessHtml}
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;font-size:0.84rem;margin-top:10px;">
           <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
             <strong style="color:var(--navy);display:block;margin-bottom:4px;">Best Current Trade-Off &amp; Timing</strong>
             <div style="margin-bottom:6px;">${ai.top_pick_rationale || ""}</div>
@@ -1120,6 +1200,94 @@
       });
     }
 
+    let onlyFlaggedFilter = false;
+    let flagsDirty = false;
+    const LS_FLAGGED = "italy2027_flagged_scenarios";
+
+    function getScenarioKey(i) {
+      if (i.scenario_key) return i.scenario_key;
+      const o = i.offer;
+      return `${o.origin_airport}->${o.arrive_italy_airport}/${o.depart_italy_airport}->${o.return_airport}|${o.depart_date}|${o.return_date}|${o.airline}`;
+    }
+
+    function getFlaggedScenariosList() {
+      const fromConfig = (tripConfig && Array.isArray(tripConfig.flagged_scenarios)) ? tripConfig.flagged_scenarios : [];
+      if (flagsDirty) {
+        try {
+          const local = JSON.parse(localStorage.getItem(LS_FLAGGED) || "[]");
+          if (Array.isArray(local)) return local;
+        } catch (_) {}
+      }
+      if (fromConfig.length) return fromConfig;
+      try {
+        const local = JSON.parse(localStorage.getItem(LS_FLAGGED) || "[]");
+        if (Array.isArray(local)) return local;
+      } catch (_) {}
+      return [];
+    }
+
+    function isItineraryFlagged(i) {
+      const key = getScenarioKey(i);
+      const list = getFlaggedScenariosList();
+      return Boolean(i.is_flagged) || list.some((f) => f && f.key === key);
+    }
+
+    function toggleFlagScenario(itineraryId) {
+      const item = (dealsData.itineraries || []).find((x) => x.itinerary_id === itineraryId);
+      if (!item) return;
+      const key = getScenarioKey(item);
+      const o = item.offer;
+      let list = [...getFlaggedScenariosList()];
+      const existsIdx = list.findIndex((f) => f && f.key === key);
+      if (existsIdx >= 0) {
+        list.splice(existsIdx, 1);
+        item.is_flagged = false;
+      } else {
+        list.push({
+          key,
+          origin: o.origin_airport,
+          arrive_italy: o.arrive_italy_airport,
+          depart_italy: o.depart_italy_airport,
+          depart_date: o.depart_date,
+          return_date: o.return_date,
+          date_label: o.date_label,
+          airline: o.airline,
+          nonstop_only: o.outbound_stops === 0 && o.return_stops === 0,
+          label: `${o.origin_airport}→${o.arrive_italy_airport}/${o.depart_italy_airport}→${o.return_airport} (${o.airline})`,
+        });
+        item.is_flagged = true;
+      }
+      localStorage.setItem(LS_FLAGGED, JSON.stringify(list));
+      if (tripConfig) tripConfig.flagged_scenarios = list;
+      flagsDirty = true;
+      updateQuickTogglesUI();
+      renderDeals();
+      refreshConfigPreview();
+    }
+
+    function updateQuickTogglesUI() {
+      const allItins = (dealsData && dealsData.itineraries) || [];
+      const nonstopCount = allItins.filter((i) => i.offer.outbound_stops === 0 && i.offer.return_stops === 0).length;
+      const flaggedCount = allItins.filter((i) => isItineraryFlagged(i)).length;
+
+      const btnNs = document.getElementById("btnToggleNonstop");
+      const btnFl = document.getElementById("btnToggleFlagged");
+      const btnSaveFl = document.getElementById("btnSaveFlagsQuick");
+      const stopsSel = document.getElementById("filterStops");
+
+      if (btnNs) {
+        btnNs.textContent = `✈️ Nonstop Only (${nonstopCount})`;
+        btnNs.classList.toggle("active", stopsSel && stopsSel.value === "0");
+      }
+      if (btnFl) {
+        btnFl.textContent = `⭐ Flagged Scenarios (${flaggedCount})`;
+        btnFl.classList.toggle("active-star", onlyFlaggedFilter);
+      }
+      if (btnSaveFl) {
+        btnSaveFl.style.display = flagsDirty ? "inline-flex" : "none";
+      }
+    }
+
     function renderDeals() {
       const hub = document.getElementById("filterHub").value;
       const stops = document.getElementById("filterStops").value;
@@ -1127,9 +1295,12 @@
       const type = document.getElementById("filterType").value;
       const sortBy = document.getElementById("sortBy").value;
 
+      updateQuickTogglesUI();
+
       let list = [...dealsData.itineraries];
       if (hub !== "ALL") list = list.filter((i) => i.offer.origin_airport === hub);
       if (stops === "0") list = list.filter((i) => i.offer.outbound_stops === 0 && i.offer.return_stops === 0);
+      if (onlyFlaggedFilter) list = list.filter((i) => isItineraryFlagged(i));
       if (dateLbl !== "ALL") list = list.filter((i) => i.offer.date_label === dateLbl);
       if (type === "OPEN_JAW") list = list.filter((i) => i.offer.is_open_jaw);
       if (type === "ROUND_TRIP") list = list.filter((i) => !i.offer.is_open_jaw);
@@ -1141,13 +1312,18 @@
 
       const container = document.getElementById("dealList");
       if (!list.length) {
-        container.innerHTML = `<div class="kpi-card">No itineraries match those filters. Try widening your hub or stop filter.</div>`;
+        container.innerHTML = `<div class="kpi-card">${
+          onlyFlaggedFilter
+            ? "No flagged scenarios yet. Click <strong>☆ Flag to Watch</strong> on any flight card below to monitor it closely!"
+            : "No itineraries match those filters. Try widening your hub or stop filter."
+        }</div>`;
         return;
       }
 
       container.innerHTML = list
         .map((i) => {
           const o = i.offer;
+          const flagged = isItineraryFlagged(i);
           const routeStr = o.is_open_jaw
             ? `${o.origin_airport} → ${o.arrive_italy_airport} &nbsp;/&nbsp; ${o.depart_italy_airport} → ${o.return_airport}`
             : `${o.origin_airport} ↔ ${o.arrive_italy_airport}`;
@@ -1168,7 +1344,7 @@
           const badgesHtml = [
             `<span class="badge ${recClass(i.recommendation)}">${i.recommendation}</span>`,
             ...(hasLayover && layoverLabel ? [`<span class="badge" style="background:var(--amber-soft);color:var(--amber);">${layoverLabel}</span>`] : []),
-            ...i.badges.map((b) => `<span class="badge">${b}</span>`),
+            ...i.badges.filter((b) => b !== "⭐ Flagged").map((b) => `<span class="badge">${b}</span>`),
           ].join("");
 
           const pt = i.price_trend || {};
@@ -1192,12 +1368,17 @@
             : "";
 
           return `
-            <article class="deal-card">
+            <article class="deal-card ${flagged ? "is-flagged" : ""}">
               <div>
-                <div class="deal-route">
-                  <span class="rank-badge">#${i.rank}</span>
-                  <span>${routeStr}</span>
-                  <span style="font-weight:500;font-size:0.92rem;color:var(--text-muted);">• ${o.airline}</span>
+                <div class="deal-route" style="justify-content:space-between;">
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                    <span class="rank-badge">#${i.rank}</span>
+                    <span>${routeStr}</span>
+                    <span style="font-weight:500;font-size:0.92rem;color:var(--text-muted);">• ${o.airline}</span>
+                  </div>
+                  <button type="button" class="flag-btn ${flagged ? "flagged" : ""}" onclick="toggleFlagScenario('${i.itinerary_id}')">
+                    ${flagged ? "⭐ Flagged — Watching Closely" : "☆ Flag to Watch"}
+                  </button>
                 </div>
                 <div style="font-size:0.86rem;color:var(--text-muted);margin-top:3px;">
                   ${o.depart_date} to ${o.return_date} (${i.trip_days} days • ${o.date_label}) &nbsp;|&nbsp; ${stopsStr} &nbsp;|&nbsp; Door-to-door: ${fmtDur(i.outbound_door_to_door_min)} out / ${fmtDur(i.return_door_to_door_min)} back
@@ -1583,6 +1764,60 @@
           alert("Could not save to GitHub: " + err.message);
           btn.disabled = false;
           btn.textContent = "Save Changes for Everyone";
+        }
+      });
+
+      document.getElementById("btnToggleNonstop").addEventListener("click", () => {
+        const sel = document.getElementById("filterStops");
+        sel.value = sel.value === "0" ? "ALL" : "0";
+        renderDeals();
+      });
+
+      document.getElementById("btnToggleFlagged").addEventListener("click", () => {
+        onlyFlaggedFilter = !onlyFlaggedFilter;
+        renderDeals();
+      });
+
+      document.getElementById("btnSaveFlagsQuick").addEventListener("click", async () => {
+        const workerUrl = getActiveWorkerUrl();
+        const passcode = (localStorage.getItem(LS_PASSCODE) || "").trim();
+        const btn = document.getElementById("btnSaveFlagsQuick");
+        if (!workerUrl || !passcode) {
+          document.getElementById("chatDrawer").classList.add("open");
+          appendChatMessage("system", "Enter your Family Passcode above, then click 'Save Flagged to Daily Monitor' to sync your flagged scenarios to GitHub.");
+          return;
+        }
+        const flaggedList = getFlaggedScenariosList();
+        const nextCfg = JSON.parse(JSON.stringify(tripConfig || {}));
+        nextCfg.flagged_scenarios = flaggedList;
+        btn.disabled = true;
+        btn.textContent = "Saving...";
+        try {
+          const res = await fetch(`${workerUrl}/api/save-config`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Family-Passcode": passcode,
+            },
+            body: JSON.stringify({
+              trip_config: nextCfg,
+              commit_message: `chore: update flagged scenarios (${flaggedList.length} closely watched)`,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+          tripConfig = nextCfg;
+          flagsDirty = false;
+          btn.textContent = "Saved to Daily Monitor ✓";
+          setTimeout(() => {
+            btn.disabled = false;
+            btn.textContent = "💾 Save Flagged to Daily Monitor";
+            updateQuickTogglesUI();
+          }, 2200);
+        } catch (err) {
+          alert("Could not save flagged scenarios: " + err.message);
+          btn.disabled = false;
+          btn.textContent = "💾 Save Flagged to Daily Monitor";
         }
       });
 

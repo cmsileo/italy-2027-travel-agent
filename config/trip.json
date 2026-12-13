@@ -219,6 +219,7 @@
       "family_comfort": 0.45
     }
   },
+  "flagged_scenarios": [],
   "integrations": {
     "provider": "auto",
     "google_doc_id": "",

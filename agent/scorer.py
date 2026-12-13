@@ -193,7 +193,27 @@ def evaluate_offers(
             alert_usd=alert_usd,
         )
 
+        s_key = (
+            f"{offer.origin_airport}->{offer.arrive_italy_airport}/"
+            f"{offer.depart_italy_airport}->{offer.return_airport}|"
+            f"{offer.depart_date}|{offer.return_date}|{offer.airline}"
+        )
+        flagged_list = config.get("flagged_scenarios") or []
+        is_flagged = any(
+            (f.get("key") == s_key)
+            or (
+                f.get("origin") == offer.origin_airport
+                and f.get("arrive_italy") == offer.arrive_italy_airport
+                and f.get("depart_italy") == offer.depart_italy_airport
+                and (not f.get("airline") or f.get("airline").lower() in offer.airline.lower())
+            )
+            for f in flagged_list
+            if isinstance(f, dict)
+        )
+
         badges: list[str] = []
+        if is_flagged:
+            badges.append("⭐ Flagged")
         if item["is_exact_dates"]:
             badges.append("Exact Dates (Jun 6–17)")
         if item["exact_gateways"]:
@@ -237,6 +257,8 @@ def evaluate_offers(
                 recommendation_reason=reason,
                 badges=badges,
                 buy_timing=timing_meta,
+                is_flagged=is_flagged,
+                scenario_key=s_key,
             )
         )
 

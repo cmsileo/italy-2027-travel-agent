@@ -178,6 +178,41 @@ def build_batch_ops(deals: dict[str, Any], itinerary_doc_url: str = "") -> list[
                     "space_below": 2,
                 }
             )
+        flagged_assess = ai.get("flagged_assessments") or []
+        if flagged_assess:
+            ops.append(
+                {
+                    "op": "rich-text",
+                    "runs": [
+                        {"text": "⭐ Flagged Scenarios — Daily Buy/Wait Assessment:", "bold": True, "text_color": "#1f3b5c"}
+                    ],
+                    "space_above": 6,
+                    "space_below": 2,
+                }
+            )
+            for fa in flagged_assess:
+                price_part = (
+                    f" ({_fmt_money(fa['current_door_to_door_usd'])} D2D)"
+                    if fa.get("current_door_to_door_usd")
+                    else ""
+                )
+                ops.append(
+                    {
+                        "op": "rich-text",
+                        "runs": [
+                            {"text": f"⭐ {fa.get('scenario_label', 'Flagged Option')}{price_part} — ", "bold": True},
+                            {
+                                "text": f"{fa.get('verdict', 'WATCH')}: ",
+                                "bold": True,
+                                "text_color": "#137333" if "BUY" in (fa.get("verdict") or "") else "#b85337",
+                            },
+                            {"text": fa.get("when_to_buy_advice", "")},
+                        ],
+                        "bullet_preset": "BULLET_DISC_CIRCLE_SQUARE",
+                        "space_above": 2,
+                        "space_below": 3,
+                    }
+                )
 
     # Executive summary prose
     ops.append(

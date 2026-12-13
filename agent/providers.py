@@ -75,6 +75,71 @@ def _get_route_pairs(config: dict[str, Any]) -> list[tuple[str, str]]:
     return [(g, g) for g in gateways]
 
 
+def _ordered_search_tasks(config: dict[str, Any]) -> list[dict[str, Any]]:
+    """Build deduplicated search tasks with flagged/favorite scenarios prioritized FIRST."""
+    tasks: list[dict[str, Any]] = []
+    seen: set[tuple[str, str, str, str, str]] = set()
+
+    # 1. Flagged / favorite scenarios always go first so they are monitored closely on every run
+    for f in config.get("flagged_scenarios") or []:
+        if not isinstance(f, dict):
+            continue
+        origin = (f.get("origin") or "").upper()
+        dest_in = (f.get("arrive_italy") or "").upper()
+        dest_out = (f.get("depart_italy") or dest_in).upper()
+        depart_date = f.get("depart_date") or config["dates"]["candidate_date_pairs"][0]["depart"]
+        return_date = f.get("return_date") or config["dates"]["candidate_date_pairs"][0]["return"]
+        if not (origin and dest_in and dest_out):
+            continue
+        tup = (origin, dest_in, dest_out, depart_date, return_date)
+        if tup in seen:
+            continue
+        seen.add(tup)
+        tasks.append(
+            {
+                "origin": origin,
+                "dest_in": dest_in,
+                "dest_out": dest_out,
+                "depart_date": depart_date,
+                "return_date": return_date,
+                "label": f.get("date_label") or f"{depart_date} → {return_date}",
+                "is_flagged_route": True,
+                "nonstop_only": bool(f.get("nonstop_only", False)),
+            }
+        )
+
+    # 2. Standard hub × route_pair × date_pair matrix (primary dates first)
+    hubs = [h["code"] for h in config["origin"]["hubs"]]
+    route_pairs = _get_route_pairs(config)
+    date_pairs = sorted(
+        config["dates"]["candidate_date_pairs"],
+        key=lambda d: (0 if d.get("is_primary") else 1),
+    )
+    for dp in date_pairs:
+        depart_date = dp["depart"]
+        return_date = dp["return"]
+        label = dp.get("label", f"{depart_date} → {return_date}")
+        for dest_in, dest_out in route_pairs:
+            for origin in hubs:
+                tup = (origin, dest_in, dest_out, depart_date, return_date)
+                if tup in seen:
+                    continue
+                seen.add(tup)
+                tasks.append(
+                    {
+                        "origin": origin,
+                        "dest_in": dest_in,
+                        "dest_out": dest_out,
+                        "depart_date": depart_date,
+                        "return_date": return_date,
+                        "label": label,
+                        "is_flagged_route": False,
+                        "nonstop_only": False,
+                    }
+                )
+    return tasks
+
+
 class SerpApiProvider:
     """Live Google Flights search via SerpApi (supports round-trip & multi-city open-jaw)."""
 
@@ -88,12 +153,6 @@ class SerpApiProvider:
         travelers = config["travelers"]
         adults = int(travelers["adults"])
         children = int(travelers["children"])
-        hubs = [h["code"] for h in config["origin"]["hubs"]]
-        route_pairs = _get_route_pairs(config)
-        date_pairs = sorted(
-            config["dates"]["candidate_date_pairs"],
-            key=lambda d: (0 if d.get("is_primary") else 1),
-        )
         max_stops = int(config["preferences"].get("max_stops", 1))
         stops_param = min(max_stops + 1, 3)
         max_queries = int(
@@ -102,109 +161,116 @@ class SerpApiProvider:
         )
         queries_used = 0
 
-        for dp in date_pairs:
-            depart_date = dp["depart"]
-            return_date = dp["return"]
-            label = dp.get("label", f"{depart_date} → {return_date}")
+        for task in _ordered_search_tasks(config):
+            if queries_used >= max_queries:
+                print(
+                    f"[serpapi] Reached per-run query cap ({queries_used}/{max_queries}); "
+                    "stopping to protect API limits."
+                )
+                return offers
+            queries_used += 1
+            origin = task["origin"]
+            dest_in = task["dest_in"]
+            dest_out = task["dest_out"]
+            depart_date = task["depart_date"]
+            return_date = task["return_date"]
+            label = task["label"]
+            is_oj = dest_in != dest_out
+            is_flagged_route = task["is_flagged_route"]
+            # Flagged nonstop routes query nonstop-specific results if requested; otherwise standard max_stops
+            task_stops = 1 if task.get("nonstop_only") else stops_param
 
-            for dest_in, dest_out in route_pairs:
-                for origin in hubs:
-                    if queries_used >= max_queries:
-                        print(
-                            f"[serpapi] Reached per-run query cap ({queries_used}/{max_queries}); "
-                            "stopping to protect API limits."
-                        )
-                        return offers
-                    queries_used += 1
-                    is_oj = dest_in != dest_out
-                    if is_oj:
-                        multi_city = [
-                            {"departure_id": origin, "arrival_id": dest_in, "date": depart_date},
-                            {"departure_id": dest_out, "arrival_id": origin, "date": return_date},
-                        ]
-                        params = {
-                            "engine": "google_flights",
-                            "type": "3",  # Multi-city / open-jaw
-                            "multi_city_json": json.dumps(multi_city),
-                            "adults": adults,
-                            "children": children,
-                            "currency": "USD",
-                            "hl": "en",
-                            "stops": stops_param,
-                            "api_key": self.api_key,
-                        }
-                    else:
-                        params = {
-                            "engine": "google_flights",
-                            "type": "1",  # Round-trip
-                            "departure_id": origin,
-                            "arrival_id": dest_in,
-                            "outbound_date": depart_date,
-                            "return_date": return_date,
-                            "adults": adults,
-                            "children": children,
-                            "currency": "USD",
-                            "hl": "en",
-                            "stops": stops_param,
-                            "api_key": self.api_key,
-                        }
+            if is_oj:
+                multi_city = [
+                    {"departure_id": origin, "arrival_id": dest_in, "date": depart_date},
+                    {"departure_id": dest_out, "arrival_id": origin, "date": return_date},
+                ]
+                params = {
+                    "engine": "google_flights",
+                    "type": "3",  # Multi-city / open-jaw
+                    "multi_city_json": json.dumps(multi_city),
+                    "adults": adults,
+                    "children": children,
+                    "currency": "USD",
+                    "hl": "en",
+                    "stops": task_stops,
+                    "api_key": self.api_key,
+                }
+            else:
+                params = {
+                    "engine": "google_flights",
+                    "type": "1",  # Round-trip
+                    "departure_id": origin,
+                    "arrival_id": dest_in,
+                    "outbound_date": depart_date,
+                    "return_date": return_date,
+                    "adults": adults,
+                    "children": children,
+                    "currency": "USD",
+                    "hl": "en",
+                    "stops": task_stops,
+                    "api_key": self.api_key,
+                }
 
-                    url = "https://serpapi.com/search.json?" + urllib.parse.urlencode(params)
-                    try:
-                        payload = _http_json(url)
-                    except urllib.error.HTTPError as exc:
-                        print(f"[serpapi] Skipping {origin}->{dest_in}/{dest_out} ({depart_date}): {exc}")
-                        if exc.code in (401, 403):
-                            print("[serpapi] Auth/quota error (HTTP 401/403); aborting remaining queries.")
-                            return offers
-                        continue
-                    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-                        print(f"[serpapi] Skipping {origin}->{dest_in}/{dest_out} ({depart_date}): {exc}")
-                        continue
+            url = "https://serpapi.com/search.json?" + urllib.parse.urlencode(params)
+            try:
+                payload = _http_json(url)
+            except urllib.error.HTTPError as exc:
+                print(f"[serpapi] Skipping {origin}->{dest_in}/{dest_out} ({depart_date}): {exc}")
+                if exc.code in (401, 403):
+                    print("[serpapi] Auth/quota error (HTTP 401/403); aborting remaining queries.")
+                    return offers
+                continue
+            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+                print(f"[serpapi] Skipping {origin}->{dest_in}/{dest_out} ({depart_date}): {exc}")
+                continue
 
-                    candidates = (payload.get("best_flights") or []) + (
-                        payload.get("other_flights") or []
-                    )[:2]
-                    for idx, item in enumerate(candidates[:3]):
-                        price = item.get("price")
-                        if not price:
-                            continue
-                        flights = item.get("flights") or []
-                        airlines = sorted({f.get("airline", "Multiple") for f in flights})
-                        layovers = item.get("layovers") or []
-                        layover_mins = [int(l.get("duration", 0)) for l in layovers if l.get("duration")]
-                        out_dur = int(item.get("total_duration", 560))
-                        out_stops = max(0, len(flights) - 1)
+            # Capture deeper candidate pool (up to 5) on flagged routes for closer monitoring
+            limit = 5 if is_flagged_route else 3
+            candidates = (payload.get("best_flights") or []) + (
+                payload.get("other_flights") or []
+            )[:limit]
+            for idx, item in enumerate(candidates[:limit]):
+                price = item.get("price")
+                if not price:
+                    continue
+                flights = item.get("flights") or []
+                airlines = sorted({f.get("airline", "Multiple") for f in flights})
+                layovers = item.get("layovers") or []
+                layover_mins = [int(l.get("duration", 0)) for l in layovers if l.get("duration")]
+                out_dur = int(item.get("total_duration", 560))
+                out_stops = max(0, len(flights) - 1)
 
-                        offers.append(
-                            FlightOffer(
-                                offer_id=f"serp_{origin}_{dest_in}_{dest_out}_{depart_date}_{idx}",
-                                provider=self.name,
-                                is_simulated=False,
-                                origin_airport=origin,
-                                arrive_italy_airport=dest_in,
-                                depart_italy_airport=dest_out,
-                                return_airport=origin,
-                                depart_date=depart_date,
-                                return_date=return_date,
-                                date_label=label,
-                                airline=" / ".join(airlines[:2]) or "Airline",
-                                is_open_jaw=is_oj,
-                                outbound_stops=out_stops,
-                                return_stops=out_stops,
-                                outbound_duration_min=out_dur,
-                                return_duration_min=int(out_dur * 1.12),
-                                max_layover_min=max(layover_mins) if layover_mins else 0,
-                                min_layover_min=min(layover_mins) if layover_mins else 0,
-                                airfare_total_usd=round(float(price), 2),
-                                fare_class=config["preferences"].get("cabin_class", "ECONOMY"),
-                                bags_included=False,
-                                booking_url=_google_flights_deeplink(
-                                    origin, dest_in, depart_date, return_date, adults, children, dest_out
-                                ),
-                                notes="Live Google Flights price via SerpApi.",
-                            )
-                        )
+                offers.append(
+                    FlightOffer(
+                        offer_id=f"serp_{origin}_{dest_in}_{dest_out}_{depart_date}_{idx}",
+                        provider=self.name,
+                        is_simulated=False,
+                        origin_airport=origin,
+                        arrive_italy_airport=dest_in,
+                        depart_italy_airport=dest_out,
+                        return_airport=origin,
+                        depart_date=depart_date,
+                        return_date=return_date,
+                        date_label=label,
+                        airline=" / ".join(airlines[:2]) or "Airline",
+                        is_open_jaw=is_oj,
+                        outbound_stops=out_stops,
+                        return_stops=out_stops,
+                        outbound_duration_min=out_dur,
+                        return_duration_min=int(out_dur * 1.12),
+                        max_layover_min=max(layover_mins) if layover_mins else 0,
+                        min_layover_min=min(layover_mins) if layover_mins else 0,
+                        airfare_total_usd=round(float(price), 2),
+                        fare_class=config["preferences"].get("cabin_class", "ECONOMY"),
+                        bags_included=False,
+                        booking_url=_google_flights_deeplink(
+                            origin, dest_in, depart_date, return_date, adults, children, dest_out
+                        ),
+                        notes="Live Google Flights price via SerpApi."
+                        + (" (Closely monitored flagged route)" if is_flagged_route else ""),
+                    )
+                )
         return offers
 
 
@@ -628,12 +694,6 @@ class FastFlightsScraperProvider:
         travelers = config["travelers"]
         adults = int(travelers["adults"])
         children = int(travelers["children"])
-        hubs = [h["code"] for h in config["origin"]["hubs"]]
-        route_pairs = _get_route_pairs(config)
-        date_pairs = sorted(
-            config["dates"]["candidate_date_pairs"],
-            key=lambda d: (0 if d.get("is_primary") else 1),
-        )
         max_stops = int(config["preferences"].get("max_stops", 1))
         max_queries = int(
             os.environ.get("SCRAPER_MAX_QUERIES")
@@ -655,117 +715,121 @@ class FastFlightsScraperProvider:
             page = context.new_page()
 
             try:
-                for dp in date_pairs:
-                    depart_date = dp["depart"]
-                    return_date = dp["return"]
-                    label = dp.get("label", f"{depart_date} → {return_date}")
+                for task in _ordered_search_tasks(config):
+                    if self.stats["queries_attempted"] >= max_queries:
+                        break
+                    self.stats["queries_attempted"] += 1
+                    origin = task["origin"]
+                    dest_in = task["dest_in"]
+                    dest_out = task["dest_out"]
+                    depart_date = task["depart_date"]
+                    return_date = task["return_date"]
+                    label = task["label"]
+                    is_oj = dest_in != dest_out
+                    is_flagged_route = task["is_flagged_route"]
+                    task_max_stops = 0 if task.get("nonstop_only") else max_stops
 
-                    for dest_in, dest_out in route_pairs:
-                        for origin in hubs:
-                            if self.stats["queries_attempted"] >= max_queries:
+                    q = fast_flights.create_query(
+                        flights=[
+                            fast_flights.FlightQuery(
+                                date=depart_date,
+                                from_airport=origin,
+                                to_airport=dest_in,
+                                max_stops=task_max_stops,
+                            ),
+                            fast_flights.FlightQuery(
+                                date=return_date,
+                                from_airport=dest_out,
+                                to_airport=origin,
+                                max_stops=task_max_stops,
+                            ),
+                        ],
+                        seat=config["preferences"].get("cabin_class", "economy").lower(),
+                        trip="multi-city" if is_oj else "round-trip",
+                        passengers=fast_flights.Passengers(adults=adults, children=children),
+                        language="en-US",
+                        currency="USD",
+                        max_stops=task_max_stops,
+                    )
+                    url = q.url()
+
+                    try:
+                        page.goto(url, wait_until="domcontentloaded", timeout=25000)
+                        # Handle EU/US Google consent screen if shown
+                        for btn_label in ("Reject all", "Accept all"):
+                            consent_btn = page.locator(f"button:has-text('{btn_label}')").first
+                            if consent_btn.is_visible(timeout=1200):
+                                consent_btn.click()
+                                page.wait_for_load_state("domcontentloaded", timeout=10000)
                                 break
-                            self.stats["queries_attempted"] += 1
-                            is_oj = dest_in != dest_out
 
-                            q = fast_flights.create_query(
-                                flights=[
-                                    fast_flights.FlightQuery(
-                                        date=depart_date,
-                                        from_airport=origin,
-                                        to_airport=dest_in,
-                                        max_stops=max_stops,
-                                    ),
-                                    fast_flights.FlightQuery(
-                                        date=return_date,
-                                        from_airport=dest_out,
-                                        to_airport=origin,
-                                        max_stops=max_stops,
-                                    ),
-                                ],
-                                seat=config["preferences"].get("cabin_class", "economy").lower(),
-                                trip="multi-city" if is_oj else "round-trip",
-                                passengers=fast_flights.Passengers(adults=adults, children=children),
-                                language="en-US",
-                                currency="USD",
-                                max_stops=max_stops,
+                        # Respect anti-bot/CAPTCHA gates — never attempt to bypass
+                        page_url = page.url.lower()
+                        title_lower = (page.title() or "").lower()
+                        if "sorry" in page_url or "captcha" in title_lower or "unusual traffic" in title_lower:
+                            err = f"{origin}->{dest_in}/{dest_out}: Blocked by Google anti-bot check"
+                            print(f"[scraper] {err}")
+                            self.stats["queries_failed"] += 1
+                            self.stats["errors"].append(err)
+                            return offers
+
+                        # Wait for rendered flight cards
+                        try:
+                            page.wait_for_selector("li.pIav2d, [role='listitem'] [aria-label*='US dollars']", timeout=14000)
+                        except Exception:
+                            page.wait_for_timeout(3000)
+
+                        parsed_items = self._extract_flights_from_page(page, re)
+                    except Exception as exc:
+                        err = f"{origin}->{dest_in}/{dest_out} ({depart_date}): {type(exc).__name__}: {exc}"
+                        print(f"[scraper] Error on {err}")
+                        self.stats["queries_failed"] += 1
+                        self.stats["errors"].append(err[:180])
+                        time.sleep(2.0)
+                        continue
+
+                    if not parsed_items:
+                        self.stats["queries_failed"] += 1
+                        self.stats["errors"].append(
+                            f"{origin}->{dest_in}/{dest_out} ({depart_date}): 0 flight cards parsed"
+                        )
+                        time.sleep(1.5)
+                        continue
+
+                    self.stats["queries_succeeded"] += 1
+                    limit = 5 if is_flagged_route else 3
+                    for idx, item in enumerate(parsed_items[:limit]):
+                        offers.append(
+                            FlightOffer(
+                                offer_id=f"pw_{origin}_{dest_in}_{dest_out}_{depart_date}_{idx}",
+                                provider=self.name,
+                                is_simulated=False,
+                                origin_airport=origin,
+                                arrive_italy_airport=dest_in,
+                                depart_italy_airport=dest_out,
+                                return_airport=origin,
+                                depart_date=depart_date,
+                                return_date=return_date,
+                                date_label=label,
+                                airline=item["airline"],
+                                is_open_jaw=is_oj,
+                                outbound_stops=item["stops"],
+                                return_stops=item["stops"],
+                                outbound_duration_min=item["duration_min"],
+                                return_duration_min=int(item["duration_min"] * 1.12),
+                                max_layover_min=item["max_layover_min"],
+                                min_layover_min=item["min_layover_min"],
+                                airfare_total_usd=round(float(item["price"]), 2),
+                                fare_class=config["preferences"].get("cabin_class", "ECONOMY"),
+                                bags_included=False,
+                                booking_url=_google_flights_deeplink(
+                                    origin, dest_in, depart_date, return_date, adults, children, dest_out
+                                ),
+                                notes="Live price via free Playwright Google Flights scraper."
+                                + (" (Closely monitored flagged route)" if is_flagged_route else ""),
                             )
-                            url = q.url()
-
-                            try:
-                                page.goto(url, wait_until="domcontentloaded", timeout=25000)
-                                # Handle EU/US Google consent screen if shown
-                                for btn_label in ("Reject all", "Accept all"):
-                                    consent_btn = page.locator(f"button:has-text('{btn_label}')").first
-                                    if consent_btn.is_visible(timeout=1200):
-                                        consent_btn.click()
-                                        page.wait_for_load_state("domcontentloaded", timeout=10000)
-                                        break
-
-                                # Respect anti-bot/CAPTCHA gates — never attempt to bypass
-                                page_url = page.url.lower()
-                                title_lower = (page.title() or "").lower()
-                                if "sorry" in page_url or "captcha" in title_lower or "unusual traffic" in title_lower:
-                                    err = f"{origin}->{dest_in}/{dest_out}: Blocked by Google anti-bot check"
-                                    print(f"[scraper] {err}")
-                                    self.stats["queries_failed"] += 1
-                                    self.stats["errors"].append(err)
-                                    return offers
-
-                                # Wait for rendered flight cards
-                                try:
-                                    page.wait_for_selector("li.pIav2d, [role='listitem'] [aria-label*='US dollars']", timeout=14000)
-                                except Exception:
-                                    page.wait_for_timeout(3000)
-
-                                parsed_items = self._extract_flights_from_page(page, re)
-                            except Exception as exc:
-                                err = f"{origin}->{dest_in}/{dest_out} ({depart_date}): {type(exc).__name__}: {exc}"
-                                print(f"[scraper] Error on {err}")
-                                self.stats["queries_failed"] += 1
-                                self.stats["errors"].append(err[:180])
-                                time.sleep(2.0)
-                                continue
-
-                            if not parsed_items:
-                                self.stats["queries_failed"] += 1
-                                self.stats["errors"].append(
-                                    f"{origin}->{dest_in}/{dest_out} ({depart_date}): 0 flight cards parsed"
-                                )
-                                time.sleep(1.5)
-                                continue
-
-                            self.stats["queries_succeeded"] += 1
-                            for idx, item in enumerate(parsed_items[:3]):
-                                offers.append(
-                                    FlightOffer(
-                                        offer_id=f"pw_{origin}_{dest_in}_{dest_out}_{depart_date}_{idx}",
-                                        provider=self.name,
-                                        is_simulated=False,
-                                        origin_airport=origin,
-                                        arrive_italy_airport=dest_in,
-                                        depart_italy_airport=dest_out,
-                                        return_airport=origin,
-                                        depart_date=depart_date,
-                                        return_date=return_date,
-                                        date_label=label,
-                                        airline=item["airline"],
-                                        is_open_jaw=is_oj,
-                                        outbound_stops=item["stops"],
-                                        return_stops=item["stops"],
-                                        outbound_duration_min=item["duration_min"],
-                                        return_duration_min=int(item["duration_min"] * 1.12),
-                                        max_layover_min=item["max_layover_min"],
-                                        min_layover_min=item["min_layover_min"],
-                                        airfare_total_usd=round(float(item["price"]), 2),
-                                        fare_class=config["preferences"].get("cabin_class", "ECONOMY"),
-                                        bags_included=False,
-                                        booking_url=_google_flights_deeplink(
-                                            origin, dest_in, depart_date, return_date, adults, children, dest_out
-                                        ),
-                                        notes="Live price via free Playwright Google Flights scraper.",
-                                    )
-                                )
-                            time.sleep(2.0)
+                        )
+                    time.sleep(2.0)
             finally:
                 browser.close()
 
