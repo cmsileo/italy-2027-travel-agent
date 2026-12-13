@@ -99,10 +99,29 @@ def test_dashboard_html_integrity() -> None:
         "aiBriefingCard",
         "toggleFlagScenario",
         "https://italy-2027-travel-agent.cmsileo.workers.dev",
+        "interactive-widget=resizes-content",
+        "100dvh",
+        "visualViewport",
+        "openChatDrawer",
+        "closeChatDrawer",
+        "chat-open-mobile",
     ]
     for token in required_ids:
         assert token in html, f"Dashboard HTML missing required element/hook: {token}"
-    print("✓ Dashboard HTML integrity & required hooks verified")
+
+    # Verify inline JavaScript parses cleanly with Node
+    import re, tempfile
+    scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, flags=re.S)
+    assert scripts, "Expected inline <script> block in dashboard/index.html"
+    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as tf:
+        tf.write("\n".join(scripts))
+        tmp_js = tf.name
+    try:
+        res = subprocess.run(["node", "--check", tmp_js], capture_output=True, text=True)
+        assert res.returncode == 0, f"Dashboard inline JS syntax error: {res.stderr}"
+    finally:
+        Path(tmp_js).unlink(missing_ok=True)
+    print("✓ Dashboard HTML integrity, mobile chat hooks & inline JS syntax verified")
 
 
 if __name__ == "__main__":
