@@ -1370,15 +1370,15 @@
           return `
             <article class="deal-card ${flagged ? "is-flagged" : ""}">
               <div>
-                <div class="deal-route" style="justify-content:space-between;">
-                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
-                    <span class="rank-badge">#${i.rank}</span>
-                    <span>${routeStr}</span>
-                    <span style="font-weight:500;font-size:0.92rem;color:var(--text-muted);">• ${o.airline}</span>
-                  </div>
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
                   <button type="button" class="flag-btn ${flagged ? "flagged" : ""}" onclick="toggleFlagScenario('${i.itinerary_id}')">
                     ${flagged ? "⭐ Flagged — Watching Closely" : "☆ Flag to Watch"}
                   </button>
+                </div>
+                <div class="deal-route">
+                  <span class="rank-badge">#${i.rank}</span>
+                  <span>${routeStr}</span>
+                  <span style="font-weight:500;font-size:0.92rem;color:var(--text-muted);">• ${o.airline}</span>
                 </div>
                 <div style="font-size:0.86rem;color:var(--text-muted);margin-top:3px;">
                   ${o.depart_date} to ${o.return_date} (${i.trip_days} days • ${o.date_label}) &nbsp;|&nbsp; ${stopsStr} &nbsp;|&nbsp; Door-to-door: ${fmtDur(i.outbound_door_to_door_min)} out / ${fmtDur(i.return_door_to_door_min)} back
