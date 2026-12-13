@@ -20,11 +20,9 @@ def _fmt_dur(minutes: int) -> str:
 
 
 def _status_bg(rec: str) -> str:
-    if rec == "STRONG BUY":
+    if rec in ("STRONG BUY", "BUY NOW", "BUY"):
         return "#d9ead3"
-    if rec == "BUY":
-        return "#e6f4ea"
-    if rec == "WATCH":
+    if "WATCH" in rec:
         return "#fff2cc"
     return "#f4cccc"
 
@@ -143,6 +141,10 @@ def build_batch_ops(deals: dict[str, Any], itinerary_doc_url: str = "") -> list[
             }
         )
 
+        def _hist_text(it: dict[str, Any]) -> str:
+            pt = it.get("price_trend") or {}
+            return pt.get("summary") or f"Day 1 baseline ({_fmt_money(it['door_to_door_total_usd'])})"
+
         ops.append(
             {
                 "op": "rich-text",
@@ -153,10 +155,11 @@ def build_batch_ops(deals: dict[str, Any], itinerary_doc_url: str = "") -> list[
                             f"{best['offer']['origin_airport']}→{best['offer']['arrive_italy_airport']} / "
                             f"{best['offer']['depart_italy_airport']}→{best['offer']['return_airport']} on "
                             f"{best['offer']['airline']} ({best['offer']['depart_date']} to {best['offer']['return_date']}) — "
-                            f"{_fmt_money(best['door_to_door_total_usd'])} door-to-door "
-                            f"(Score {best['overall_score']}/100, {best['recommendation']})."
+                            f"{_fmt_money(best['door_to_door_total_usd'])} door-to-door | "
+                            f"History: {_hist_text(best)} | Action: {best['recommendation']} — "
                         )
                     },
+                    {"text": "View Flights ↗", "url": best["offer"]["booking_url"], "text_color": "#1a73e8"},
                 ],
                 "bullet_preset": "BULLET_DISC_CIRCLE_SQUARE",
                 "space_above": 6,
@@ -173,9 +176,11 @@ def build_batch_ops(deals: dict[str, Any], itinerary_doc_url: str = "") -> list[
                             f"{cheapest['offer']['origin_airport']}→{cheapest['offer']['arrive_italy_airport']} / "
                             f"{cheapest['offer']['depart_italy_airport']}→{cheapest['offer']['return_airport']} on "
                             f"{cheapest['offer']['airline']} — {_fmt_money(cheapest['door_to_door_total_usd'])} "
-                            f"({_fmt_money(cheapest['per_person_avg_usd'])}/person)."
+                            f"({_fmt_money(cheapest['per_person_avg_usd'])}/person) | "
+                            f"History: {_hist_text(cheapest)} | Action: {cheapest['recommendation']} — "
                         )
                     },
+                    {"text": "View Flights ↗", "url": cheapest["offer"]["booking_url"], "text_color": "#1a73e8"},
                 ],
                 "bullet_preset": "BULLET_DISC_CIRCLE_SQUARE",
                 "space_above": 2,
@@ -192,9 +197,11 @@ def build_batch_ops(deals: dict[str, Any], itinerary_doc_url: str = "") -> list[
                             f"{easiest['offer']['origin_airport']}→{easiest['offer']['arrive_italy_airport']} / "
                             f"{easiest['offer']['depart_italy_airport']}→{easiest['offer']['return_airport']} via "
                             f"{easiest['us_ground_label']} — Comfort {easiest['family_comfort_score']}/100 "
-                            f"({_fmt_money(easiest['door_to_door_total_usd'])} total)."
+                            f"({_fmt_money(easiest['door_to_door_total_usd'])} total) | "
+                            f"History: {_hist_text(easiest)} | Action: {easiest['recommendation']} — "
                         )
                     },
+                    {"text": "View Flights ↗", "url": easiest["offer"]["booking_url"], "text_color": "#1a73e8"},
                 ],
                 "bullet_preset": "BULLET_DISC_CIRCLE_SQUARE",
                 "space_above": 2,
@@ -206,7 +213,7 @@ def build_batch_ops(deals: dict[str, Any], itinerary_doc_url: str = "") -> list[
     ops.append(
         {
             "op": "heading",
-            "text": "Top 10 Door-to-Door Combinations",
+            "text": "Top 10 Door-to-Door Combinations (Click Any Flight Link to Inspect)",
             "level": "2",
             "font_family": "Roboto",
             "font_size": 16,
@@ -219,17 +226,18 @@ def build_batch_ops(deals: dict[str, Any], itinerary_doc_url: str = "") -> list[
         {
             "op": "append",
             "text": (
-                "Itineraries are ranked by a weighted blend of door-to-door price (55%) and family comfort (45%), "
-                "which rewards nonstop flights, easy Amtrak or short drives from Lancaster, and exact Venice-in / Rome-out "
-                "gateways that avoid long train rides with jet-lagged kids."
+                "Every scenario below includes a direct Google Flights link, its tracked price history, "
+                "and a clear Buy Now vs. Wait recommendation based on your $4,600 family budget target "
+                "(Strong Buy alert under $4,000) and family comfort score."
             ),
         }
     )
 
     table_rows = [
-        ["#", "Route", "Dates", "Airline", "Stops", "Lancaster Ground", "Airfare (4)", "Total D2D", "Comfort", "Status"]
+        ["#", "Route", "Airline", "Stops & Layover", "Total D2D", "Price History", "Buy / Wait", "Flights"]
     ]
-    cell_colors: list[list[str]] = [[""] * 10]
+    cell_colors: list[list[str]] = [[""] * 8]
+    cell_urls: list[list[str]] = [[""] * 8]
     for item in itins[:10]:
         o = item["offer"]
         route = (
@@ -237,25 +245,35 @@ def build_batch_ops(deals: dict[str, Any], itinerary_doc_url: str = "") -> list[
             if o["is_open_jaw"]
             else f"{o['origin_airport']}↔{o['arrive_italy_airport']}"
         )
-        stops = "Nonstop" if (o["outbound_stops"] == 0 and o["return_stops"] == 0) else f"{o['outbound_stops']} stop"
-        ground = f"{'Amtrak' if item['us_ground_mode'] == 'train' else 'Drive'} ({_fmt_money(item['us_ground_cost_usd'])})"
-        dates_short = f"{o['depart_date'][5:]} – {o['return_date'][5:]}"
+        if o["outbound_stops"] == 0 and o["return_stops"] == 0:
+            stops_lbl = "Nonstop"
+        else:
+            min_l = int(o.get("min_layover_min") or 0)
+            max_l = int(o.get("max_layover_min") or 0)
+            if min_l > 0 and max_l > 0 and min_l != max_l:
+                stops_lbl = f"{o['outbound_stops']} stop ({_fmt_dur(min_l)}–{_fmt_dur(max_l)})"
+            elif max_l or min_l:
+                stops_lbl = f"{o['outbound_stops']} stop ({_fmt_dur(max_l or min_l)})"
+            else:
+                stops_lbl = f"{o['outbound_stops']} stop"
+
+        pt = item.get("price_trend") or {}
+        hist_lbl = pt.get("summary") or f"Day 1 baseline ({_fmt_money(item['door_to_door_total_usd'])})"
+
         table_rows.append(
             [
                 f"#{item['rank']}",
                 route,
-                dates_short,
                 o["airline"],
-                stops,
-                ground,
-                _fmt_money(o["airfare_total_usd"]),
+                stops_lbl,
                 _fmt_money(item["door_to_door_total_usd"]),
-                f"{item['family_comfort_score']:.0f}/100",
+                hist_lbl,
                 item["recommendation"],
+                "View Flights ↗",
             ]
         )
-        row_colors = [""] * 9 + [_status_bg(item["recommendation"])]
-        cell_colors.append(row_colors)
+        cell_colors.append([""] * 6 + [_status_bg(item["recommendation"]), ""])
+        cell_urls.append(["", o["booking_url"], "", "", "", "", "", o["booking_url"]])
 
     ops.append(
         {
@@ -267,6 +285,7 @@ def build_batch_ops(deals: dict[str, Any], itinerary_doc_url: str = "") -> list[
             "table_font_family": "Roboto",
             "table_font_size": 9,
             "table_cell_colors": cell_colors,
+            "table_cell_urls": cell_urls,
             "table_border_color": "#dadce0",
             "table_border_width": 0.5,
         }
@@ -289,8 +308,8 @@ def build_batch_ops(deals: dict[str, Any], itinerary_doc_url: str = "") -> list[
         {
             "op": "append",
             "text": (
-                "Each hub below shows the strongest current itinerary along with the exact ground-transport "
-                "assumption from Lancaster, PA and Italian rail transfer costs."
+                "Each hub below shows the top current scenario with full door-to-door breakdown, "
+                "price history, Buy/Wait guidance, and a direct Google Flights link."
             ),
         }
     )
@@ -307,6 +326,8 @@ def build_batch_ops(deals: dict[str, Any], itinerary_doc_url: str = "") -> list[
             continue
         top = matches[0]
         o = top["offer"]
+        pt = top.get("price_trend") or {}
+        hist_lbl = pt.get("summary") or f"Day 1 baseline ({_fmt_money(top['door_to_door_total_usd'])})"
         ops.append(
             {
                 "op": "rich-text",
@@ -318,11 +339,17 @@ def build_batch_ops(deals: dict[str, Any], itinerary_doc_url: str = "") -> list[
                             f"{o['depart_italy_airport']}→{o['return_airport']}, {o['depart_date']} to {o['return_date']}) — "
                             f"Airfare {_fmt_money(o['airfare_total_usd'])} + Ground {_fmt_money(top['us_ground_cost_usd'])} + "
                             f"Italy Rail {_fmt_money(top['italy_rail_cost_usd'])} + Bags {_fmt_money(top['estimated_bag_fee_usd'])} = "
-                            f"{_fmt_money(top['door_to_door_total_usd'])} total "
-                            f"(Door-to-door: {_fmt_dur(top['outbound_door_to_door_min'])} out / {_fmt_dur(top['return_door_to_door_min'])} back). "
+                            f"{_fmt_money(top['door_to_door_total_usd'])} total | "
+                            f"Price History: {hist_lbl} | "
                         )
                     },
-                    {"text": "Check Google Flights", "url": o["booking_url"], "text_color": "#1a73e8"},
+                    {
+                        "text": f"Recommendation: {top['recommendation']} ",
+                        "bold": True,
+                        "text_color": "#137333" if "BUY" in top["recommendation"] else "#b85337",
+                    },
+                    {"text": f"({top['recommendation_reason']}) — "},
+                    {"text": "Check Flights on Google Flights ↗", "url": o["booking_url"], "text_color": "#1a73e8"},
                 ],
                 "bullet_preset": "BULLET_DISC_CIRCLE_SQUARE",
                 "space_above": 4,

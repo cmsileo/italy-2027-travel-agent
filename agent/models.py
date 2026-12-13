@@ -62,9 +62,10 @@ class EvaluatedItinerary:
     price_score: float
     family_comfort_score: float
     overall_score: float
-    recommendation: str  # "STRONG BUY" | "BUY" | "WATCH" | "WAIT"
+    recommendation: str  # "STRONG BUY" | "BUY NOW" | "WATCH (WAIT)" | "WAIT"
     recommendation_reason: str
     badges: list[str] = field(default_factory=list)
+    price_trend: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)

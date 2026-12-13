@@ -13,7 +13,7 @@ from typing import Any
 
 from agent.models import EvaluatedItinerary
 from agent.providers import get_provider
-from agent.scorer import evaluate_offers
+from agent.scorer import attach_price_history, evaluate_offers
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG_PATH = ROOT_DIR / "config" / "trip.json"
@@ -71,26 +71,25 @@ def generate_markdown_report(
         [
             "## Quick Summary for the Family",
             "",
-            f"- **Best Overall Value:** `{best_overall.offer.origin_airport} → {best_overall.offer.arrive_italy_airport}`"
+            f"- **Best Overall Value:** [{best_overall.offer.origin_airport} → {best_overall.offer.arrive_italy_airport}"
             + (
-                f" / `{best_overall.offer.depart_italy_airport} → {best_overall.offer.return_airport}`"
+                f" / {best_overall.offer.depart_italy_airport} → {best_overall.offer.return_airport}"
                 if best_overall.offer.is_open_jaw
                 else ""
             )
-            + f" on **{best_overall.offer.airline}** ({best_overall.offer.depart_date} to {best_overall.offer.return_date}) — "
+            + f"]({best_overall.offer.booking_url}) on **{best_overall.offer.airline}** ({best_overall.offer.depart_date} to {best_overall.offer.return_date}) — "
             f"**${best_overall.door_to_door_total_usd:,.0f}** door-to-door "
-            f"(Score: {best_overall.overall_score}/100 — **{best_overall.recommendation}**)",
-            f"- **Lowest Door-to-Door Cost:** `{cheapest.offer.origin_airport} → {cheapest.offer.arrive_italy_airport}` "
-            f"on **{cheapest.offer.airline}** ({cheapest.offer.date_label}) — "
-            f"**${cheapest.door_to_door_total_usd:,.0f}** (${cheapest.per_person_avg_usd:,.0f}/person)",
-            f"- **Easiest with Kids (Ages {ages}):** `{most_comfortable.offer.origin_airport} → {most_comfortable.offer.arrive_italy_airport}` "
+            f"({best_overall.price_trend.get('summary', 'Day 1 baseline')}) — **{best_overall.recommendation}**",
+            f"- **Lowest Door-to-Door Cost:** [{cheapest.offer.origin_airport} → {cheapest.offer.arrive_italy_airport}]({cheapest.offer.booking_url}) "
+            f"on **{cheapest.offer.airline}** — **${cheapest.door_to_door_total_usd:,.0f}** (${cheapest.per_person_avg_usd:,.0f}/person) — **{cheapest.recommendation}**",
+            f"- **Easiest with Kids (Ages {ages}):** [{most_comfortable.offer.origin_airport} → {most_comfortable.offer.arrive_italy_airport}]({most_comfortable.offer.booking_url}) "
             f"via {most_comfortable.us_ground_label} — Comfort **{most_comfortable.family_comfort_score}/100** "
-            f"(${most_comfortable.door_to_door_total_usd:,.0f})",
+            f"(${most_comfortable.door_to_door_total_usd:,.0f}) — **{most_comfortable.recommendation}**",
             "",
             "## Top 10 Door-to-Door Options (Ranked by Value + Family Comfort)",
             "",
-            "| Rank | Route | Dates | Airline | Stops | Lancaster Ground | Airfare (4) | Total Door-to-Door | Comfort | Status |",
-            "|---:|---|---|---|---|---|---:|---:|---:|---|",
+            "| Rank | Route (Flights Link) | Dates | Airline | Stops | Total Door-to-Door | Price History | Buy / Wait |",
+            "|---:|---|---|---|---|---:|---|---|",
         ]
     )
 
@@ -102,12 +101,11 @@ def generate_markdown_report(
             else f"{o.origin_airport}↔{o.arrive_italy_airport}"
         )
         stops = "Nonstop" if (o.outbound_stops == 0 and o.return_stops == 0) else f"{o.outbound_stops} stop"
-        ground_short = "Amtrak" if itin.us_ground_mode == "train" else "Drive+Park"
+        hist_summary = itin.price_trend.get("summary", "Day 1 baseline")
         lines.append(
-            f"| #{itin.rank} | **{route}** | {o.depart_date} – {o.return_date} | {o.airline} | "
-            f"{stops} | {ground_short} (${itin.us_ground_cost_usd:,.0f}) | "
-            f"${o.airfare_total_usd:,.0f} | **${itin.door_to_door_total_usd:,.0f}** | "
-            f"{itin.family_comfort_score:.0f}/100 | **{itin.recommendation}** |"
+            f"| #{itin.rank} | [**{route}**]({o.booking_url}) | {o.depart_date} – {o.return_date} | {o.airline} | "
+            f"{stops} | **${itin.door_to_door_total_usd:,.0f}** | "
+            f"{hist_summary} | **{itin.recommendation}** |"
         )
 
     lines.extend(
@@ -209,6 +207,22 @@ def run_monitor(
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     DASHBOARD_DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Load per-route price history
+    route_hist_path = DATA_DIR / "route_history.json"
+    route_history: dict[str, list[dict[str, Any]]] = {}
+    if route_hist_path.exists():
+        try:
+            route_history = json.loads(route_hist_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            route_history = {}
+
+    if itineraries and not is_simulated:
+        route_history = attach_price_history(itineraries, route_history, run_date)
+        route_hist_path.write_text(json.dumps(route_history, indent=2), encoding="utf-8")
+    elif itineraries:
+        # Attach read-only trend for simulated runs without polluting live route_history.json
+        attach_price_history(itineraries, dict(route_history), run_date)
 
     # Free Python scraper mode: write dedicated scraper_latest.json without overwriting SerpApi deals.json
     if provider.name in ("python_fast_flights", "python_playwright_flights"):

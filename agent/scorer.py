@@ -187,26 +187,26 @@ def evaluate_offers(
         if total <= alert_usd and comfort >= 65:
             rec = "STRONG BUY"
             reason = (
-                f"Door-to-door total (${total:,.0f}) is below your ${alert_usd:,.0f} alert target "
+                f"Buy now: door-to-door total (${total:,.0f}) is below your ${alert_usd:,.0f} alert target "
                 f"with strong family comfort ({comfort:.0f}/100)."
             )
         elif total <= target_usd and comfort >= 60:
-            rec = "BUY"
+            rec = "BUY NOW"
             reason = (
-                f"Below your ${target_usd:,.0f} target budget for 4 travelers; "
-                f"good balance of cost and travel ease."
+                f"Buy now: below your ${target_usd:,.0f} family budget target "
+                f"with solid comfort for kids ages 6 & 9."
             )
         elif total <= target_usd * 1.12:
-            rec = "WATCH"
+            rec = "WATCH (WAIT)"
             reason = (
-                f"Within ~12% of your ${target_usd:,.0f} target — track for a fare drop "
-                f"or compare nearby airports."
+                f"Wait & watch: within ~12% of your ${target_usd:,.0f} target — "
+                f"wait for a fare dip or compare nonstop/nearby-hub drops."
             )
         else:
             rec = "WAIT"
             reason = (
-                f"Currently above target (${total:,.0f} vs ${target_usd:,.0f}); "
-                f"June fares typically dip 3–5 months before departure."
+                f"Wait: currently above target (${total:,.0f} vs ${target_usd:,.0f}); "
+                f"June Europe fares typically dip 3–5 months before departure."
             )
 
         badges: list[str] = []
@@ -260,3 +260,92 @@ def evaluate_offers(
         itin.rank = idx
 
     return evaluated
+
+
+def route_history_key(offer: FlightOffer) -> str:
+    """Stable route key for tracking per-scenario price history across days."""
+    return (
+        f"{offer.origin_airport}->{offer.arrive_italy_airport}/"
+        f"{offer.depart_italy_airport}->{offer.return_airport}|"
+        f"{offer.depart_date}|{offer.return_date}"
+    )
+
+
+def attach_price_history(
+    itineraries: list[EvaluatedItinerary],
+    route_history: dict[str, list[dict[str, Any]]],
+    run_date: str,
+) -> dict[str, list[dict[str, Any]]]:
+    """Update per-route price history and attach price_trend summary to every scenario."""
+    # Record today's lowest door-to-door total per route
+    today_min_by_route: dict[str, tuple[float, float]] = {}
+    for itin in itineraries:
+        key = route_history_key(itin.offer)
+        d2d = float(itin.door_to_door_total_usd)
+        air = float(itin.offer.airfare_total_usd)
+        if key not in today_min_by_route or d2d < today_min_by_route[key][0]:
+            today_min_by_route[key] = (d2d, air)
+
+    for key, (d2d, air) in today_min_by_route.items():
+        pts = [p for p in route_history.get(key, []) if p.get("date") != run_date]
+        pts.append({"date": run_date, "d2d_usd": round(d2d, 2), "airfare_usd": round(air, 2)})
+        pts.sort(key=lambda p: p["date"])
+        route_history[key] = pts[-90:]
+
+    # Attach trend metadata to each scenario
+    for itin in itineraries:
+        key = route_history_key(itin.offer)
+        pts = route_history.get(key, [])
+        d2d = float(itin.door_to_door_total_usd)
+        if not pts:
+            itin.price_trend = {
+                "status": "Baseline (Day 1)",
+                "tracked_days": 1,
+                "min_seen_usd": d2d,
+                "max_seen_usd": d2d,
+                "delta_from_min_usd": 0.0,
+                "delta_from_prev_usd": None,
+                "summary": f"Baseline day 1 (${d2d:,.0f})",
+                "points": [{"date": run_date, "d2d_usd": d2d}],
+            }
+            continue
+
+        min_seen = min(float(p["d2d_usd"]) for p in pts)
+        max_seen = max(float(p["d2d_usd"]) for p in pts)
+        delta_min = round(d2d - min_seen, 2)
+        prev_delta: float | None = None
+        if len(pts) >= 2:
+            prev_delta = round(d2d - float(pts[-2]["d2d_usd"]), 2)
+
+        if len(pts) == 1:
+            status = "Baseline (Day 1)"
+            summary = f"Day 1 baseline (${min_seen:,.0f})"
+        elif delta_min <= 10:
+            if prev_delta is not None and prev_delta <= -25:
+                status = f"New Low (Down ${abs(prev_delta):,.0f})"
+                summary = f"New {len(pts)}d low! Down ${abs(prev_delta):,.0f} (range ${min_seen:,.0f}–${max_seen:,.0f})"
+            else:
+                status = "At Tracked Low"
+                summary = f"At {len(pts)}d low (${min_seen:,.0f}; high ${max_seen:,.0f})"
+        elif prev_delta is not None and prev_delta <= -25:
+            status = f"Down ${abs(prev_delta):,.0f}"
+            summary = f"Down ${abs(prev_delta):,.0f} today (${delta_min:,.0f} above {len(pts)}d low ${min_seen:,.0f})"
+        elif prev_delta is not None and prev_delta >= 25:
+            status = f"Up ${prev_delta:,.0f}"
+            summary = f"Up ${prev_delta:,.0f} today (low ${min_seen:,.0f} / high ${max_seen:,.0f})"
+        else:
+            status = "Steady"
+            summary = f"Steady over {len(pts)}d (low ${min_seen:,.0f} / high ${max_seen:,.0f})"
+
+        itin.price_trend = {
+            "status": status,
+            "tracked_days": len(pts),
+            "min_seen_usd": round(min_seen, 2),
+            "max_seen_usd": round(max_seen, 2),
+            "delta_from_min_usd": delta_min,
+            "delta_from_prev_usd": prev_delta,
+            "summary": summary,
+            "points": pts[-14:],
+        }
+
+    return route_history

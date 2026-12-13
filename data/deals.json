@@ -138,7 +138,7 @@
     "total_options_evaluated": 27,
     "best_overall_usd": 4191.0,
     "lowest_total_usd": 3672.0,
-    "best_recommendation": "WATCH",
+    "best_recommendation": "WATCH (WAIT)",
     "alert_triggered": true
   },
   "itineraries": [
@@ -187,15 +187,31 @@
       "price_score": 100.0,
       "family_comfort_score": 33.3,
       "overall_score": 70.0,
-      "recommendation": "WATCH",
-      "recommendation_reason": "Within ~12% of your $4,600 target \u2014 track for a fare drop or compare nearby airports.",
+      "recommendation": "WATCH (WAIT)",
+      "recommendation_reason": "Wait & watch: within ~12% of your $4,600 target \u2014 wait for a fare dip or compare nonstop/nearby-hub drops.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Exact VCE\u2192FCO Match",
         "Open-Jaw",
         "Amtrak from Lancaster",
         "Higher Effort Hub"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 4191.0,
+        "max_seen_usd": 4191.0,
+        "delta_from_min_usd": 0.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($4,191)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 4191.0,
+            "airfare_usd": 3472.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_EWR_BLQ_FCO_2027-06-06_0",
@@ -242,14 +258,30 @@
       "price_score": 100.0,
       "family_comfort_score": 19.8,
       "overall_score": 63.9,
-      "recommendation": "WATCH",
-      "recommendation_reason": "Within ~12% of your $4,600 target \u2014 track for a fare drop or compare nearby airports.",
+      "recommendation": "WATCH (WAIT)",
+      "recommendation_reason": "Wait & watch: within ~12% of your $4,600 target \u2014 wait for a fare dip or compare nonstop/nearby-hub drops.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw",
         "Amtrak from Lancaster",
         "Higher Effort Hub"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 3988.0,
+        "max_seen_usd": 3988.0,
+        "delta_from_min_usd": 0.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($3,988)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 3988.0,
+            "airfare_usd": 3192.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_EWR_MXP_FCO_2027-06-06_0",
@@ -296,14 +328,30 @@
       "price_score": 100.0,
       "family_comfort_score": 13.7,
       "overall_score": 61.2,
-      "recommendation": "WATCH",
-      "recommendation_reason": "Within ~12% of your $4,600 target \u2014 track for a fare drop or compare nearby airports.",
+      "recommendation": "WATCH (WAIT)",
+      "recommendation_reason": "Wait & watch: within ~12% of your $4,600 target \u2014 wait for a fare dip or compare nonstop/nearby-hub drops.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw",
         "Amtrak from Lancaster",
         "Higher Effort Hub"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 3672.0,
+        "max_seen_usd": 3672.0,
+        "delta_from_min_usd": 0.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($3,672)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 3672.0,
+            "airfare_usd": 2816.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_EWR_MXP_FCO_2027-06-06_1",
@@ -350,14 +398,30 @@
       "price_score": 100.0,
       "family_comfort_score": 13.4,
       "overall_score": 61.0,
-      "recommendation": "WATCH",
-      "recommendation_reason": "Within ~12% of your $4,600 target \u2014 track for a fare drop or compare nearby airports.",
+      "recommendation": "WATCH (WAIT)",
+      "recommendation_reason": "Wait & watch: within ~12% of your $4,600 target \u2014 wait for a fare dip or compare nonstop/nearby-hub drops.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw",
         "Amtrak from Lancaster",
         "Higher Effort Hub"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 3672.0,
+        "max_seen_usd": 3672.0,
+        "delta_from_min_usd": 292.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($3,672)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 3672.0,
+            "airfare_usd": 2816.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_EWR_VCE_FCO_2027-06-06_1",
@@ -405,7 +469,7 @@
       "family_comfort_score": 79.9,
       "overall_score": 58.7,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($5,813 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($5,813 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Exact VCE\u2192FCO Match",
@@ -413,7 +477,23 @@
         "Open-Jaw",
         "Amtrak from Lancaster",
         "Higher Effort Hub"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 4191.0,
+        "max_seen_usd": 4191.0,
+        "delta_from_min_usd": 1622.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($4,191)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 4191.0,
+            "airfare_usd": 3472.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_MDT_VCE_FCO_2027-06-06_0",
@@ -461,13 +541,29 @@
       "family_comfort_score": 75.4,
       "overall_score": 55.2,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($5,976 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($5,976 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Exact VCE\u2192FCO Match",
         "Open-Jaw",
         "45m Drive"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 5676.0,
+        "max_seen_usd": 5676.0,
+        "delta_from_min_usd": 300.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($5,676)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 5676.0,
+            "airfare_usd": 5066.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_MDT_VCE_FCO_2027-06-06_1",
@@ -515,13 +611,29 @@
       "family_comfort_score": 58.6,
       "overall_score": 43.8,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($6,422 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($6,422 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Exact VCE\u2192FCO Match",
         "Open-Jaw",
         "45m Drive"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 5676.0,
+        "max_seen_usd": 5676.0,
+        "delta_from_min_usd": 746.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($5,676)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 5676.0,
+            "airfare_usd": 5066.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_MDT_VCE_FCO_2027-06-06_2",
@@ -569,13 +681,29 @@
       "family_comfort_score": 35.4,
       "overall_score": 39.8,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($5,676 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($5,676 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Exact VCE\u2192FCO Match",
         "Open-Jaw",
         "45m Drive"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 5676.0,
+        "max_seen_usd": 5676.0,
+        "delta_from_min_usd": 0.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($5,676)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 5676.0,
+            "airfare_usd": 5066.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_MDT_MXP_FCO_2027-06-06_0",
@@ -623,12 +751,28 @@
       "family_comfort_score": 48.8,
       "overall_score": 39.7,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($6,387 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($6,387 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw",
         "45m Drive"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 6387.0,
+        "max_seen_usd": 6387.0,
+        "delta_from_min_usd": 0.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($6,387)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 6387.0,
+            "airfare_usd": 5640.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_EWR_VCE_FCO_2027-06-06_2",
@@ -676,14 +820,30 @@
       "family_comfort_score": 38.3,
       "overall_score": 39.3,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($5,878 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($5,878 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Exact VCE\u2192FCO Match",
         "Open-Jaw",
         "Amtrak from Lancaster",
         "Higher Effort Hub"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 4191.0,
+        "max_seen_usd": 4191.0,
+        "delta_from_min_usd": 1687.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($4,191)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 4191.0,
+            "airfare_usd": 3472.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_EWR_BLQ_FCO_2027-06-06_1",
@@ -731,13 +891,29 @@
       "family_comfort_score": 13.4,
       "overall_score": 39.1,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($5,203 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($5,203 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw",
         "Amtrak from Lancaster",
         "Higher Effort Hub"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 3988.0,
+        "max_seen_usd": 3988.0,
+        "delta_from_min_usd": 1215.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($3,988)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 3988.0,
+            "airfare_usd": 3192.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_EWR_MXP_FCO_2027-06-06_2",
@@ -785,13 +961,29 @@
       "family_comfort_score": 19.3,
       "overall_score": 38.9,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($5,327 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($5,327 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw",
         "Amtrak from Lancaster",
         "Higher Effort Hub"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 3672.0,
+        "max_seen_usd": 3672.0,
+        "delta_from_min_usd": 1655.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($3,672)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 3672.0,
+            "airfare_usd": 2816.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_EWR_BLQ_FCO_2027-06-06_2",
@@ -839,13 +1031,29 @@
       "family_comfort_score": 11.6,
       "overall_score": 37.8,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($5,226 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($5,226 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw",
         "Amtrak from Lancaster",
         "Higher Effort Hub"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 3988.0,
+        "max_seen_usd": 3988.0,
+        "delta_from_min_usd": 1238.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($3,988)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 3988.0,
+            "airfare_usd": 3192.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_PHL_MXP_FCO_2027-06-06_2",
@@ -893,12 +1101,28 @@
       "family_comfort_score": 46.6,
       "overall_score": 35.4,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($6,759 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($6,759 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw",
         "Amtrak from Lancaster"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 6668.0,
+        "max_seen_usd": 6668.0,
+        "delta_from_min_usd": 91.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($6,668)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 6668.0,
+            "airfare_usd": 5931.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_BWI_VCE_FCO_2027-06-06_1",
@@ -946,12 +1170,28 @@
       "family_comfort_score": 53.7,
       "overall_score": 35.0,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($7,180 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($7,180 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Exact VCE\u2192FCO Match",
         "Open-Jaw"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 7180.0,
+        "max_seen_usd": 7180.0,
+        "delta_from_min_usd": 0.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($7,180)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 7180.0,
+            "airfare_usd": 6572.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_PHL_BLQ_FCO_2027-06-06_0",
@@ -999,12 +1239,28 @@
       "family_comfort_score": 28.9,
       "overall_score": 34.2,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($5,980 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($5,980 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw",
         "Amtrak from Lancaster"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 5980.0,
+        "max_seen_usd": 5980.0,
+        "delta_from_min_usd": 0.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($5,980)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 5980.0,
+            "airfare_usd": 5303.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_PHL_BLQ_FCO_2027-06-06_2",
@@ -1052,12 +1308,28 @@
       "family_comfort_score": 30.6,
       "overall_score": 34.2,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($6,071 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($6,071 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw",
         "Amtrak from Lancaster"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 5980.0,
+        "max_seen_usd": 5980.0,
+        "delta_from_min_usd": 91.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($5,980)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 5980.0,
+            "airfare_usd": 5303.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_BWI_VCE_FCO_2027-06-06_0",
@@ -1105,12 +1377,28 @@
       "family_comfort_score": 50.5,
       "overall_score": 33.6,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($7,180 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($7,180 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Exact VCE\u2192FCO Match",
         "Open-Jaw"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 7180.0,
+        "max_seen_usd": 7180.0,
+        "delta_from_min_usd": 0.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($7,180)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 7180.0,
+            "airfare_usd": 6572.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_BWI_VCE_FCO_2027-06-06_2",
@@ -1158,12 +1446,28 @@
       "family_comfort_score": 55.8,
       "overall_score": 33.4,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($7,479 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($7,479 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Exact VCE\u2192FCO Match",
         "Open-Jaw"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 7180.0,
+        "max_seen_usd": 7180.0,
+        "delta_from_min_usd": 299.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($7,180)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 7180.0,
+            "airfare_usd": 6572.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_PHL_MXP_FCO_2027-06-06_0",
@@ -1211,12 +1515,28 @@
       "family_comfort_score": 39.8,
       "overall_score": 33.2,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($6,668 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($6,668 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw",
         "Amtrak from Lancaster"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 6668.0,
+        "max_seen_usd": 6668.0,
+        "delta_from_min_usd": 0.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($6,668)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 6668.0,
+            "airfare_usd": 5931.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_PHL_MXP_FCO_2027-06-06_1",
@@ -1264,12 +1584,28 @@
       "family_comfort_score": 38.9,
       "overall_score": 32.6,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($6,690 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($6,690 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw",
         "Amtrak from Lancaster"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 6668.0,
+        "max_seen_usd": 6668.0,
+        "delta_from_min_usd": 22.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($6,668)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 6668.0,
+            "airfare_usd": 5931.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_BWI_MXP_FCO_2027-06-06_0",
@@ -1317,11 +1653,27 @@
       "family_comfort_score": 31.7,
       "overall_score": 31.6,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($6,425 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($6,425 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 6425.0,
+        "max_seen_usd": 6425.0,
+        "delta_from_min_usd": 0.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($6,425)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 6425.0,
+            "airfare_usd": 5680.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_PHL_BLQ_FCO_2027-06-06_1",
@@ -1369,12 +1721,28 @@
       "family_comfort_score": 17.1,
       "overall_score": 28.9,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($5,980 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($5,980 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw",
         "Amtrak from Lancaster"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 5980.0,
+        "max_seen_usd": 5980.0,
+        "delta_from_min_usd": 0.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($5,980)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 5980.0,
+            "airfare_usd": 5303.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_BWI_MXP_FCO_2027-06-06_1",
@@ -1422,11 +1790,27 @@
       "family_comfort_score": 35.0,
       "overall_score": 27.1,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($7,117 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($7,117 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 6425.0,
+        "max_seen_usd": 6425.0,
+        "delta_from_min_usd": 692.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($6,425)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 6425.0,
+            "airfare_usd": 5680.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_MDT_MXP_FCO_2027-06-06_1",
@@ -1474,12 +1858,28 @@
       "family_comfort_score": 25.8,
       "overall_score": 24.2,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($6,975 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($6,975 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw",
         "45m Drive"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 6387.0,
+        "max_seen_usd": 6387.0,
+        "delta_from_min_usd": 588.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($6,387)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 6387.0,
+            "airfare_usd": 5640.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_BWI_BLQ_FCO_2027-06-06_0",
@@ -1527,11 +1927,27 @@
       "family_comfort_score": 9.6,
       "overall_score": 22.7,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($6,304 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($6,304 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 6304.0,
+        "max_seen_usd": 6304.0,
+        "delta_from_min_usd": 0.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($6,304)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 6304.0,
+            "airfare_usd": 5619.0
+          }
+        ]
+      }
     },
     {
       "itinerary_id": "itin_serp_BWI_BLQ_FCO_2027-06-06_1",
@@ -1579,11 +1995,27 @@
       "family_comfort_score": 0.0,
       "overall_score": 15.3,
       "recommendation": "WAIT",
-      "recommendation_reason": "Currently above target ($6,664 vs $4,600); June fares typically dip 3\u20135 months before departure.",
+      "recommendation_reason": "Wait: currently above target ($6,664 vs $4,600); June Europe fares typically dip 3\u20135 months before departure.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw"
-      ]
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 6304.0,
+        "max_seen_usd": 6304.0,
+        "delta_from_min_usd": 360.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($6,304)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 6304.0,
+            "airfare_usd": 5619.0
+          }
+        ]
+      }
     }
   ],
   "history": [

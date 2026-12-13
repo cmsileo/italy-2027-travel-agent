@@ -624,10 +624,27 @@
     const fmtDur = (m) => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`;
 
     function recClass(rec) {
-      if (rec === "STRONG BUY") return "rec-strong";
-      if (rec === "BUY") return "rec-buy";
-      if (rec === "WATCH") return "rec-watch";
+      if (rec === "STRONG BUY" || rec === "BUY NOW" || rec === "BUY") return "rec-strong";
+      if (rec && rec.includes("WATCH")) return "rec-watch";
       return "rec-wait";
+    }
+
+    function renderSparkline(points) {
+      if (!points || points.length < 2) return "";
+      const vals = points.map((p) => Number(p.d2d_usd));
+      const min = Math.min(...vals);
+      const max = Math.max(...vals);
+      const span = Math.max(max - min, 1);
+      const w = 96, h = 24, pad = 3;
+      const coords = vals.map((v, idx) => {
+        const x = pad + (idx / (vals.length - 1)) * (w - pad * 2);
+        const y = h - pad - ((v - min) / span) * (h - pad * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      });
+      const last = coords[coords.length - 1].split(",");
+      const trendUp = vals[vals.length - 1] > vals[0];
+      const stroke = trendUp ? "#b85337" : "#3e6b4c";
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="vertical-align:middle;margin-left:6px;"><polyline fill="none" stroke="${stroke}" stroke-width="2" points="${coords.join(" ")}" /><circle cx="${last[0]}" cy="${last[1]}" r="2.6" fill="${stroke}" /></svg>`;
     }
 
     async function loadData() {
@@ -758,10 +775,11 @@
           `<ul style="margin:0;padding-left:18px;">` +
           scrItins
             .slice(0, 5)
-            .map(
-              (i) =>
-                `<li><strong>${i.offer.origin_airport}→${i.offer.arrive_italy_airport}/${i.offer.depart_italy_airport}→${i.offer.return_airport}</strong> on ${i.offer.airline} — <strong>${fmtMoney(i.door_to_door_total_usd)}</strong> door-to-door (Airfare ${fmtMoney(i.offer.airfare_total_usd)})</li>`
-            )
+            .map((i) => {
+              const pt = i.price_trend || {};
+              const hist = pt.summary || `Day 1 baseline (${fmtMoney(i.door_to_door_total_usd)})`;
+              return `<li style="margin-bottom:6px;"><strong>${i.offer.origin_airport}→${i.offer.arrive_italy_airport}/${i.offer.depart_italy_airport}→${i.offer.return_airport}</strong> on ${i.offer.airline} — <strong>${fmtMoney(i.door_to_door_total_usd)}</strong> door-to-door <span class="badge ${recClass(i.recommendation)}">${i.recommendation}</span> <span style="color:var(--text-muted);font-size:0.82rem;">• ${hist}</span> • <a href="${i.offer.booking_url}" target="_blank" rel="noopener noreferrer" style="color:var(--navy);font-weight:600;">View Flights ↗</a></li>`;
+            })
             .join("") +
           `</ul>`;
       } else {
@@ -922,6 +940,16 @@
             ...i.badges.map((b) => `<span class="badge">${b}</span>`),
           ].join("");
 
+          const pt = i.price_trend || {};
+          const histSummary = pt.summary || `Day 1 baseline (${fmtMoney(i.door_to_door_total_usd)})`;
+          const sparkSvg = renderSparkline(pt.points || []);
+          const buyWaitLabel =
+            i.recommendation === "STRONG BUY" || i.recommendation === "BUY NOW" || i.recommendation === "BUY"
+              ? "BUY NOW"
+              : i.recommendation.includes("WATCH")
+              ? "WAIT & WATCH"
+              : "WAIT";
+
           return `
             <article class="deal-card">
               <div>
@@ -934,6 +962,11 @@
                   ${o.depart_date} to ${o.return_date} (${i.trip_days} days • ${o.date_label}) &nbsp;|&nbsp; ${stopsStr} &nbsp;|&nbsp; Door-to-door: ${fmtDur(i.outbound_door_to_door_min)} out / ${fmtDur(i.return_door_to_door_min)} back
                 </div>
                 <div class="badge-row">${badgesHtml}</div>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--surface-muted);border-radius:8px;padding:7px 11px;margin:8px 0;font-size:0.83rem;">
+                  <span><strong>Price History:</strong> ${histSummary}${sparkSvg}</span>
+                  <span style="color:var(--border);">|</span>
+                  <span><strong>Verdict:</strong> <span class="badge ${recClass(i.recommendation)}" style="margin-left:3px;">${buyWaitLabel}</span></span>
+                </div>
                 <div style="font-size:0.85rem;color:var(--text);">${i.recommendation_reason} ${o.notes ? "— " + o.notes : ""}</div>
                 <div class="breakdown">
                   <div><strong>Airfare (4 pax)</strong><span>${fmtMoney(o.airfare_total_usd)}</span></div>
