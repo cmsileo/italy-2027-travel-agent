@@ -120,27 +120,53 @@ def run_ai_fare_analyst(
         f"whether to BUY NOW or WAIT, what price/window to target, and any family gotchas (baggage limits, seat selection for kids, tight layovers)."
     )
 
-    try:
-        client = genai.Client(api_key=api_key)
-        interaction = client.interactions.create(
-            model=ANALYST_MODEL,
-            input=prompt,
-            tools=[{"type": "google_search"}],
-            response_format={
-                "type": "text",
-                "mime_type": "application/json",
-                "schema": BRIEFING_SCHEMA,
-            },
-        )
-        parsed = json.loads(interaction.output_text)
-    except Exception as exc:
-        print(f"[analyst] Warning: AI Fare Analyst call failed ({type(exc).__name__}: {exc})")
+    client = genai.Client(api_key=api_key)
+    attempts: list[tuple[str, bool]] = [
+        ("gemini-4-hydrogen", True),
+        ("gemini-4-hydrogen", False),
+        ("gemini-3.5-flash-lite", False),
+        ("gemini-3.1-flash-lite", False),
+    ]
+
+    parsed: dict[str, Any] | None = None
+    used_model = ANALYST_MODEL
+    used_search = False
+    last_err: Exception | None = None
+
+    for model_name, use_search in attempts:
+        try:
+            kwargs: dict[str, Any] = {
+                "model": model_name,
+                "input": prompt,
+                "response_format": {
+                    "type": "text",
+                    "mime_type": "application/json",
+                    "schema": BRIEFING_SCHEMA,
+                },
+            }
+            if use_search:
+                kwargs["tools"] = [{"type": "google_search"}]
+            interaction = client.interactions.create(**kwargs)
+            parsed = json.loads(interaction.output_text)
+            used_model = model_name
+            used_search = use_search
+            break
+        except Exception as exc:
+            last_err = exc
+            print(
+                f"[analyst] Attempt {model_name} (search={use_search}) failed: "
+                f"{type(exc).__name__}: {str(exc)[:140]}"
+            )
+            continue
+
+    if parsed is None:
+        print(f"[analyst] All Gemini attempts failed; last error: {last_err}")
         return None
 
     briefing = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-        "model": ANALYST_MODEL,
-        "grounded_with_search": True,
+        "model": used_model,
+        "grounded_with_search": used_search,
         **parsed,
     }
 
@@ -149,6 +175,6 @@ def run_ai_fare_analyst(
         path.write_text(json.dumps(briefing, indent=2), encoding="utf-8")
 
     print(
-        f"[analyst] Generated AI Family Briefing ({briefing['headline_verdict']}) via {ANALYST_MODEL}."
+        f"[analyst] Generated AI Family Briefing ({briefing['headline_verdict']}) via {used_model} (search={used_search})."
     )
     return briefing
