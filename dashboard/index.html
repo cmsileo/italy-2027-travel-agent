@@ -1319,13 +1319,18 @@
     let pendingChangeSummaries = [];
     const chatHistory = [];
 
+    const DEFAULT_WORKER_URL = "https://italy-2027-travel-agent.cmsileo.workers.dev";
     const LS_WORKER_URL = "italy2027_worker_url";
     const LS_PASSCODE = "italy2027_family_passcode";
+
+    function getActiveWorkerUrl() {
+      return (localStorage.getItem(LS_WORKER_URL) || DEFAULT_WORKER_URL).trim().replace(/\/+$/, "");
+    }
 
     function loadSavedChatCreds() {
       const urlEl = document.getElementById("chatWorkerUrl");
       const passEl = document.getElementById("chatPasscode");
-      const savedUrl = localStorage.getItem(LS_WORKER_URL) || "";
+      const savedUrl = getActiveWorkerUrl();
       const savedPass = localStorage.getItem(LS_PASSCODE) || "";
       if (urlEl) urlEl.value = savedUrl;
       if (passEl) passEl.value = savedPass;
@@ -1333,7 +1338,7 @@
     }
 
     function updateChatAuthSummary() {
-      const savedUrl = (localStorage.getItem(LS_WORKER_URL) || "").trim();
+      const savedUrl = getActiveWorkerUrl();
       const savedPass = (localStorage.getItem(LS_PASSCODE) || "").trim();
       const setupBox = document.getElementById("chatAuthSetup");
       const connectedBar = document.getElementById("chatAuthConnected");
@@ -1437,10 +1442,10 @@
       const msg = (text || "").trim();
       if (!msg) return;
 
-      const workerUrl = (localStorage.getItem(LS_WORKER_URL) || "").trim().replace(/\/+$/, "");
+      const workerUrl = getActiveWorkerUrl();
       const passcode = (localStorage.getItem(LS_PASSCODE) || "").trim();
       if (!workerUrl || !passcode) {
-        appendChatMessage("system", "Enter your Cloudflare Worker URL and Family Passcode above to unlock live chat.");
+        appendChatMessage("system", "Enter your Family Passcode above to unlock live chat.");
         return;
       }
 
@@ -1544,11 +1549,11 @@
       });
 
       document.getElementById("btnSaveChatChanges").addEventListener("click", async () => {
-        const workerUrl = (localStorage.getItem(LS_WORKER_URL) || "").trim().replace(/\/+$/, "");
+        const workerUrl = getActiveWorkerUrl();
         const passcode = (localStorage.getItem(LS_PASSCODE) || "").trim();
         const btn = document.getElementById("btnSaveChatChanges");
         if (!workerUrl || !passcode) {
-          alert("Open the Travel Agent Chat and enter your Worker URL + Family Passcode first.");
+          alert("Open the Travel Agent Chat and enter your Family Passcode first.");
           return;
         }
         btn.disabled = true;

@@ -1,11 +1,13 @@
-name = "italy-2027-travel-chat"
+name = "italy-2027-travel-agent"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
 
 [vars]
 DAILY_CHAT_LIMIT = "25"
 
-# Secrets to set via Cloudflare Dashboard (Settings -> Variables and Secrets) or `wrangler secret put`:
+# Secrets to set via Cloudflare Dashboard (Settings -> Variables and Secrets):
 # - FAMILY_PASSCODE  (shared passcode you & Allison enter once on your phone/laptop)
 # - GEMINI_API_KEY   (your free Google AI Studio key)
 # - GITHUB_TOKEN     (optional: fine-grained PAT with Contents Read/Write ONLY on cmsileo/italy-2027-travel-agent)
