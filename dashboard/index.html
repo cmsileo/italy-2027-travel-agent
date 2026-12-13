@@ -941,6 +941,7 @@
           ].join("");
 
           const pt = i.price_trend || {};
+          const bt = i.buy_timing || {};
           const histSummary = pt.summary || `Day 1 baseline (${fmtMoney(i.door_to_door_total_usd)})`;
           const sparkSvg = renderSparkline(pt.points || []);
           const buyWaitLabel =
@@ -949,6 +950,15 @@
               : i.recommendation.includes("WATCH")
               ? "WAIT & WATCH"
               : "WAIT";
+          const vsHistLine = bt.vs_historical_label
+            ? `<span><strong>vs. Past Junes:</strong> ${bt.vs_historical_label}</span>`
+            : "";
+          const buyWinLine = bt.best_buy_window
+            ? `<span><strong>Best Buy Window:</strong> ${bt.best_buy_window}</span>`
+            : "";
+          const seasonLine = bt.flight_date_seasonality
+            ? `<div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;"><strong>Flight Date Timing:</strong> ${bt.flight_date_seasonality}</div>`
+            : "";
 
           return `
             <article class="deal-card">
@@ -962,10 +972,15 @@
                   ${o.depart_date} to ${o.return_date} (${i.trip_days} days • ${o.date_label}) &nbsp;|&nbsp; ${stopsStr} &nbsp;|&nbsp; Door-to-door: ${fmtDur(i.outbound_door_to_door_min)} out / ${fmtDur(i.return_door_to_door_min)} back
                 </div>
                 <div class="badge-row">${badgesHtml}</div>
-                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--surface-muted);border-radius:8px;padding:7px 11px;margin:8px 0;font-size:0.83rem;">
-                  <span><strong>Price History:</strong> ${histSummary}${sparkSvg}</span>
-                  <span style="color:var(--border);">|</span>
-                  <span><strong>Verdict:</strong> <span class="badge ${recClass(i.recommendation)}" style="margin-left:3px;">${buyWaitLabel}</span></span>
+                <div style="background:var(--surface-muted);border-radius:8px;padding:8px 11px;margin:8px 0;font-size:0.82rem;">
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+                    <span><strong>Price History:</strong> ${histSummary}${sparkSvg}</span>
+                    ${vsHistLine ? `<span style="color:var(--border);">|</span>${vsHistLine}` : ""}
+                    ${buyWinLine ? `<span style="color:var(--border);">|</span>${buyWinLine}` : ""}
+                    <span style="color:var(--border);">|</span>
+                    <span><strong>Verdict:</strong> <span class="badge ${recClass(i.recommendation)}" style="margin-left:3px;">${buyWaitLabel}</span></span>
+                  </div>
+                  ${seasonLine}
                 </div>
                 <div style="font-size:0.85rem;color:var(--text);">${i.recommendation_reason} ${o.notes ? "— " + o.notes : ""}</div>
                 <div class="breakdown">

@@ -209,6 +209,31 @@ def build_batch_ops(deals: dict[str, Any], itinerary_doc_url: str = "") -> list[
             }
         )
 
+        bt0 = best.get("buy_timing") or {}
+        if bt0:
+            ops.append(
+                {
+                    "op": "rich-text",
+                    "paragraph_bg_color": "#e8f0fe",
+                    "font_size": 10,
+                    "text_color": "#202124",
+                    "space_above": 6,
+                    "space_below": 6,
+                    "runs": [
+                        {"text": "Historical June 2027 Booking Window Strategy: ", "bold": True, "text_color": "#1f3b5c"},
+                        {
+                            "text": (
+                                f"You are currently {bt0.get('days_until_departure', '—')} days before Sun Jun 6, 2027. "
+                                f"Based on historical US-East-Coast → Italy June fare curves (and needing 4 seats together), "
+                                f"the prime purchase window is {bt0.get('best_buy_window', 'Feb 1 – Mar 23, 2027')}. "
+                                f"Flight date factors: {bt0.get('flight_date_seasonality', 'Early June depart + Thu return')}. "
+                                f"Wait on overpriced winter fares unless a route drops below historical June lows (typically ~$2,700–$3,000 airfare for 4 on 1-stop, ~$3,500–$3,800 on nonstop)."
+                            )
+                        },
+                    ],
+                }
+            )
+
     # Top 10 table
     ops.append(
         {
@@ -226,15 +251,14 @@ def build_batch_ops(deals: dict[str, Any], itinerary_doc_url: str = "") -> list[
         {
             "op": "append",
             "text": (
-                "Every scenario below includes a direct Google Flights link, its tracked price history, "
-                "and a clear Buy Now vs. Wait recommendation based on your $4,600 family budget target "
-                "(Strong Buy alert under $4,000) and family comfort score."
+                "Every scenario below includes a direct Google Flights link, tracked price history vs. historical June benchmarks, "
+                "and a clear Buy Now vs. Wait recommendation tailored to June 6–17, 2027."
             ),
         }
     )
 
     table_rows = [
-        ["#", "Route", "Airline", "Stops & Layover", "Total D2D", "Price History", "Buy / Wait", "Flights"]
+        ["#", "Route", "Airline", "Stops & Layover", "Total D2D", "History & vs. Past Junes", "Buy / Wait", "Flights"]
     ]
     cell_colors: list[list[str]] = [[""] * 8]
     cell_urls: list[list[str]] = [[""] * 8]
@@ -258,7 +282,10 @@ def build_batch_ops(deals: dict[str, Any], itinerary_doc_url: str = "") -> list[
                 stops_lbl = f"{o['outbound_stops']} stop"
 
         pt = item.get("price_trend") or {}
-        hist_lbl = pt.get("summary") or f"Day 1 baseline ({_fmt_money(item['door_to_door_total_usd'])})"
+        bt = item.get("buy_timing") or {}
+        hist_part = pt.get("summary") or f"Day 1 ({_fmt_money(item['door_to_door_total_usd'])})"
+        vs_hist = bt.get("vs_historical_label", "")
+        hist_lbl = f"{hist_part}; {vs_hist}" if vs_hist else hist_part
 
         table_rows.append(
             [

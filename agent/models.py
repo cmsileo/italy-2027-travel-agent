@@ -66,6 +66,7 @@ class EvaluatedItinerary:
     recommendation_reason: str
     badges: list[str] = field(default_factory=list)
     price_trend: dict[str, Any] = field(default_factory=dict)
+    buy_timing: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)

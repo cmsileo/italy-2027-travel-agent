@@ -34,22 +34,22 @@
 - **Best Pick:** Discover Airlines / Lufthansa (PHL → MXP, return FCO) | 2027-06-06 to 2027-06-17
 - **Door-to-Door Breakdown:** Airfare $6,022 + Lancaster Ground $176 (Amtrak Keystone (LNC → 30th St) + SEPTA Airport Line) + Italy Rail $261 + Est. Bags $300 = **$6,759**
 - **Travel Time (Door-to-Door):** Outbound 18h 00m | Return 16h 16m
-- **Guidance:** WAIT — Wait: currently above target ($6,759 vs $4,600); June Europe fares typically dip 3–5 months before departure.
+- **Guidance:** WAIT — Wait: Above Historical Avg (+85% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.
 
 ### Harrisburg International (MDT)
 - **Best Pick:** United (MDT → VCE, return FCO) | 2027-06-06 to 2027-06-17
 - **Door-to-Door Breakdown:** Airfare $5,366 + Lancaster Ground $186 (Drive from Lancaster + MDT Long-Term Parking) + Italy Rail $124 + Est. Bags $300 = **$5,976**
 - **Travel Time (Door-to-Door):** Outbound 15h 10m | Return 16h 24m
-- **Guidance:** WAIT — Wait: currently above target ($5,976 vs $4,600); June Europe fares typically dip 3–5 months before departure.
+- **Guidance:** WAIT — Wait: Above Historical Avg (+65% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.
 
 ### Baltimore/Washington International (BWI)
 - **Best Pick:** Delta (BWI → VCE, return FCO) | 2027-06-06 to 2027-06-17
 - **Door-to-Door Breakdown:** Airfare $6,572 + Lancaster Ground $184 (Drive from Lancaster + BWI Long-Term Parking) + Italy Rail $124 + Est. Bags $300 = **$7,180**
 - **Travel Time (Door-to-Door):** Outbound 16h 15m | Return 17h 31m
-- **Guidance:** WAIT — Wait: currently above target ($7,180 vs $4,600); June Europe fares typically dip 3–5 months before departure.
+- **Guidance:** WAIT — Wait: Above Historical Avg (+102% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.
 
 ### Newark Liberty International (EWR)
 - **Best Pick:** Tap Air Portugal (EWR → VCE, return FCO) | 2027-06-06 to 2027-06-17
 - **Door-to-Door Breakdown:** Airfare $3,472 + Lancaster Ground $295 (Amtrak (LNC → EWR Rail Station) + AirTrain) + Italy Rail $124 + Est. Bags $300 = **$4,191**
 - **Travel Time (Door-to-Door):** Outbound 17h 00m | Return 18h 12m
-- **Guidance:** WATCH (WAIT) — Wait & watch: within ~12% of your $4,600 target — wait for a fare dip or compare nonstop/nearby-hub drops.
+- **Guidance:** WATCH (WAIT) — Wait & watch: Near Historical Avg (+7% vs $3,248 typical). At 175d out, historical US→Italy June fares typically dip during Feb 1–Mar 23, 2027 (best day to book: Sun/Tue sales).

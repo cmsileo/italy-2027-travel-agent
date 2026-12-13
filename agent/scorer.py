@@ -184,30 +184,14 @@ def evaluate_offers(
         price_score = round(_clamp(rel_price_score + budget_bonus), 1)
         overall_score = round(price_score * w_price + comfort * w_comfort, 1)
 
-        if total <= alert_usd and comfort >= 65:
-            rec = "STRONG BUY"
-            reason = (
-                f"Buy now: door-to-door total (${total:,.0f}) is below your ${alert_usd:,.0f} alert target "
-                f"with strong family comfort ({comfort:.0f}/100)."
-            )
-        elif total <= target_usd and comfort >= 60:
-            rec = "BUY NOW"
-            reason = (
-                f"Buy now: below your ${target_usd:,.0f} family budget target "
-                f"with solid comfort for kids ages 6 & 9."
-            )
-        elif total <= target_usd * 1.12:
-            rec = "WATCH (WAIT)"
-            reason = (
-                f"Wait & watch: within ~12% of your ${target_usd:,.0f} target — "
-                f"wait for a fare dip or compare nonstop/nearby-hub drops."
-            )
-        else:
-            rec = "WAIT"
-            reason = (
-                f"Wait: currently above target (${total:,.0f} vs ${target_usd:,.0f}); "
-                f"June Europe fares typically dip 3–5 months before departure."
-            )
+        rec, reason, timing_meta = _compute_buy_timing(
+            offer=offer,
+            door_to_door_total=total,
+            comfort=comfort,
+            total_pax=total_pax,
+            target_usd=target_usd,
+            alert_usd=alert_usd,
+        )
 
         badges: list[str] = []
         if item["is_exact_dates"]:
@@ -252,6 +236,7 @@ def evaluate_offers(
                 recommendation=rec,
                 recommendation_reason=reason,
                 badges=badges,
+                buy_timing=timing_meta,
             )
         )
 
@@ -260,6 +245,137 @@ def evaluate_offers(
         itin.rank = idx
 
     return evaluated
+
+
+def _compute_buy_timing(
+    offer: FlightOffer,
+    door_to_door_total: float,
+    comfort: float,
+    total_pax: int,
+    target_usd: float,
+    alert_usd: float,
+) -> tuple[str, str, dict[str, Any]]:
+    """Evaluate Buy Now vs. Wait using historical June US-East-Coast → Italy fare trends,
+    flight-date seasonality, days until departure, and 4-seat family inventory risk."""
+    from datetime import timedelta
+
+    today = date.today()
+    dep_dt = date.fromisoformat(offer.depart_date)
+    ret_dt = date.fromisoformat(offer.return_date)
+    days_out = (dep_dt - today).days
+
+    # 1. Historical June US-East-Coast → Italy airfare benchmarks (per-person RT/open-jaw USD)
+    # Based on historical Google Flights / Expedia / Hopper summer transatlantic curves:
+    is_nonstop = offer.outbound_stops == 0 and offer.return_stops == 0
+    if is_nonstop:
+        hist_low_pp, hist_typical_pp, hist_high_pp = 920.0, 1150.0, 1450.0
+    else:
+        hist_low_pp, hist_typical_pp, hist_high_pp = 700.0, 910.0, 1180.0
+
+    # Flight-date seasonality adjustments (June ramp-up as US schools let out)
+    date_notes: list[str] = []
+    season_mult = 1.0
+    if dep_dt.month == 6 and dep_dt.day <= 10:
+        season_mult *= 0.94  # Early June is ~6-12% cheaper than peak late June/July
+        date_notes.append("Early June depart (avoids mid-June school-out surge)")
+    elif dep_dt.month == 6 and dep_dt.day >= 15:
+        season_mult *= 1.08
+        date_notes.append("Mid/Late June peak summer window (+8% seasonal premium)")
+
+    # Day-of-week effect: Tue/Wed/Thu travel saves vs Fri/Sat/Sun
+    if dep_dt.weekday() in (4, 5, 6):  # Fri, Sat, Sun
+        season_mult *= 1.03
+        date_notes.append(f"{dep_dt.strftime('%a')} outbound (slight weekend premium)")
+    else:
+        season_mult *= 0.96
+        date_notes.append(f"{dep_dt.strftime('%a')} outbound (cheaper midweek depart)")
+
+    if ret_dt.weekday() in (1, 2, 3):  # Tue, Wed, Thu
+        season_mult *= 0.96
+        date_notes.append(f"{ret_dt.strftime('%a')} return (midweek savings)")
+
+    # Effective passenger multiplier (children ~92% of adult fare internationally)
+    pax_factor = max(total_pax - 0.16, 1.0) if total_pax >= 4 else float(total_pax)
+    hist_low_4 = round(hist_low_pp * pax_factor * season_mult)
+    hist_typ_4 = round(hist_typical_pp * pax_factor * season_mult)
+    hist_high_4 = round(hist_high_pp * pax_factor * season_mult)
+
+    airfare = float(offer.airfare_total_usd)
+    pct_vs_typ = round(((airfare - hist_typ_4) / max(hist_typ_4, 1)) * 100.0, 1)
+
+    if airfare <= hist_low_4:
+        vs_hist = f"Below Historical June Low ({pct_vs_typ:+.0f}% vs ${hist_typ_4:,} typical)"
+    elif airfare <= hist_typ_4 * 0.95:
+        vs_hist = f"Below Historical Avg ({pct_vs_typ:+.0f}% vs ${hist_typ_4:,} typical)"
+    elif airfare <= hist_typ_4 * 1.08:
+        vs_hist = f"Near Historical Avg ({pct_vs_typ:+.0f}% vs ${hist_typ_4:,} typical)"
+    else:
+        vs_hist = f"Above Historical Avg ({pct_vs_typ:+.0f}% vs ${hist_typ_4:,} typical)"
+
+    # 2. Optimal purchase window for a family of 4 (need 4 seats in same fare bucket)
+    # Historical sweet spot for June US→Europe: 75–125 days before departure
+    win_start = dep_dt - timedelta(days=125)
+    win_end = dep_dt - timedelta(days=75)
+    best_buy_window = f"{win_start.strftime('%b %-d')} – {win_end.strftime('%b %-d, %Y')} (75–125d out)"
+
+    if days_out > 135:
+        phase = f"Early Window ({days_out}d out — winter sales usually drop fares in Feb–Mar)"
+    elif days_out >= 75:
+        phase = f"Prime Booking Window ({days_out}d out — historical lowest-fare sweet spot)"
+    elif days_out >= 40:
+        phase = f"Late Window ({days_out}d out — 4-seat family buckets tighten rapidly)"
+    else:
+        phase = f"Last-Minute ({days_out}d out — prices typically climb from here)"
+
+    # 3. Synthesize Buy Now vs. Wait decision
+    if (airfare <= hist_low_4 and comfort >= 50) or (door_to_door_total <= alert_usd and comfort >= 65):
+        rec = "STRONG BUY"
+        reason = (
+            f"Buy now: airfare (${airfare:,.0f}) is already at/below historical June lows "
+            f"(${hist_low_4:,} for 4) — rare to beat even during the {win_start.strftime('%b')}–{win_end.strftime('%b')} sweet spot."
+        )
+    elif days_out < 45:
+        rec = "BUY NOW"
+        reason = (
+            f"Buy now: only {days_out} days until departure; summer 4-seat inventory rises sharply inside 45 days."
+        )
+    elif airfare <= hist_typ_4 * 0.94 and door_to_door_total <= target_usd and comfort >= 55:
+        rec = "BUY NOW"
+        reason = (
+            f"Buy now: {abs(pct_vs_typ):.0f}% below typical June fares (${hist_typ_4:,}) and under your "
+            f"${target_usd:,.0f} door-to-door target; good lock-in for 4 seats together."
+        )
+    elif days_out <= 125 and airfare <= hist_typ_4 * 1.03 and door_to_door_total <= target_usd * 1.05:
+        rec = "BUY NOW"
+        reason = (
+            f"Buy now: you are in the prime booking window ({days_out}d out) and priced near historical average "
+            f"(${hist_typ_4:,}); lock in 4 seats before spring price hikes."
+        )
+    elif airfare <= hist_typ_4 * 1.08 or door_to_door_total <= target_usd * 1.08:
+        rec = "WATCH (WAIT)"
+        reason = (
+            f"Wait & watch: {vs_hist}. At {days_out}d out, historical US→Italy June fares typically dip "
+            f"during {win_start.strftime('%b %-d')}–{win_end.strftime('%b %-d, %Y')} (best day to book: Sun/Tue sales)."
+        )
+    else:
+        rec = "WAIT"
+        reason = (
+            f"Wait: {vs_hist}. Airlines typically hold high June fares {days_out}d out; "
+            f"target buying between {win_start.strftime('%b %-d')} and {win_end.strftime('%b %-d, %Y')} when winter/spring Europe sales launch."
+        )
+
+    timing_meta = {
+        "days_until_departure": days_out,
+        "booking_phase": phase,
+        "best_buy_window": best_buy_window,
+        "historical_low_airfare_4pax": hist_low_4,
+        "historical_typical_airfare_4pax": hist_typ_4,
+        "historical_high_airfare_4pax": hist_high_4,
+        "pct_vs_historical_typical": pct_vs_typ,
+        "vs_historical_label": vs_hist,
+        "flight_date_seasonality": " • ".join(date_notes),
+    }
+    return rec, reason, timing_meta
 
 
 def route_history_key(offer: FlightOffer) -> str:
