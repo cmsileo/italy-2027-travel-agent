@@ -1,15 +1,15 @@
 {
   "summary": {
-    "compared_at": "2026-12-13 11:05 UTC",
-    "scraper_snapshot_at": "2026-12-13 11:02 UTC",
+    "compared_at": "2026-12-14 02:36 UTC",
+    "scraper_snapshot_at": "2026-12-14 02:36 UTC",
     "serpapi_routes": 10,
-    "scraper_routes": 2,
-    "matched_routes": 1,
-    "coverage_pct": 10.0,
+    "scraper_routes": 0,
+    "matched_routes": 0,
+    "coverage_pct": 0.0,
     "within_4pct_accuracy_pct": 0.0,
-    "avg_abs_diff_usd": 294.0,
-    "avg_abs_diff_pct": 5.8,
-    "scraper_fetch_success_rate_pct": 25.0
+    "avg_abs_diff_usd": null,
+    "avg_abs_diff_pct": null,
+    "scraper_fetch_success_rate_pct": 0.0
   },
   "routes": [
     {
@@ -86,11 +86,11 @@
       "route": "MDT\u2192VCE/FCO\u2192MDT (2027-06-06..2027-06-17)",
       "serpapi_airfare_usd": 5066.0,
       "serpapi_airline": "United",
-      "scraper_airfare_usd": 5360.0,
-      "scraper_airline": "American",
-      "diff_usd": 294.0,
-      "diff_pct": 5.8,
-      "verdict": "Price Drift"
+      "scraper_airfare_usd": null,
+      "scraper_airline": null,
+      "diff_usd": null,
+      "diff_pct": null,
+      "verdict": "Scraper Missed"
     },
     {
       "route": "PHL\u2192BLQ/FCO\u2192PHL (2027-06-06..2027-06-17)",
@@ -111,16 +111,6 @@
       "diff_usd": null,
       "diff_pct": null,
       "verdict": "Scraper Missed"
-    },
-    {
-      "route": "PHL\u2192VCE/FCO\u2192PHL (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": null,
-      "serpapi_airline": null,
-      "scraper_airfare_usd": 6175.0,
-      "scraper_airline": "British Airways",
-      "diff_usd": null,
-      "diff_pct": null,
-      "verdict": "Scraper Only"
     }
   ],
   "history": [
@@ -143,6 +133,16 @@
       "within_4pct_accuracy_pct": 0.0,
       "avg_abs_diff_usd": 294.0,
       "avg_abs_diff_pct": 5.8
+    },
+    {
+      "date": "2026-12-14",
+      "compared_at": "2026-12-14 02:36 UTC",
+      "matched_routes": 0,
+      "serpapi_routes": 10,
+      "coverage_pct": 0.0,
+      "within_4pct_accuracy_pct": 0.0,
+      "avg_abs_diff_usd": null,
+      "avg_abs_diff_pct": null
     }
   ]
 }
