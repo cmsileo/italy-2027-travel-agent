@@ -1,5 +1,5 @@
 {
-  "trip_name": "Italy 2027 Family Trip (Venice → Florence → Rome)",
+  "trip_name": "Italy 2027 Family Trip (Venice \u2192 Florence \u2192 Rome)",
   "status": "active",
   "source_doc": {
     "title": "Italy 2027"
@@ -21,12 +21,12 @@
         "name": "Philadelphia International (PHL)",
         "effort_tier": "low",
         "effort_penalty_score": 8,
-        "notes": "Easiest major transatlantic hub from Lancaster; Amtrak Keystone + SEPTA avoids parking & I-76 traffic. Has nonstop AA flights PHL→VCE and FCO→PHL.",
+        "notes": "Easiest major transatlantic hub from Lancaster; Amtrak Keystone + SEPTA avoids parking & I-76 traffic. Has nonstop AA flights PHL\u2192VCE and FCO\u2192PHL.",
         "ground_options": [
           {
             "id": "phl_train",
             "mode": "train",
-            "label": "Amtrak Keystone (LNC → 30th St) + SEPTA Airport Line",
+            "label": "Amtrak Keystone (LNC \u2192 30th St) + SEPTA Airport Line",
             "fixed_cost_usd": 176,
             "daily_parking_usd": 0,
             "one_way_minutes": 105,
@@ -93,7 +93,7 @@
           {
             "id": "ewr_train",
             "mode": "train",
-            "label": "Amtrak (LNC → EWR Rail Station) + AirTrain",
+            "label": "Amtrak (LNC \u2192 EWR Rail Station) + AirTrain",
             "fixed_cost_usd": 295,
             "daily_parking_usd": 0,
             "one_way_minutes": 165,
@@ -127,34 +127,34 @@
       {
         "depart": "2027-06-06",
         "return": "2027-06-17",
-        "label": "Exact Itinerary (Sun Jun 6 – Thu Jun 17)",
+        "label": "Exact Itinerary (Sun Jun 6 \u2013 Thu Jun 17)",
         "is_primary": true
       },
       {
         "depart": "2027-06-05",
         "return": "2027-06-17",
-        "label": "1 Day Early (Sat Jun 5 – Thu Jun 17)",
+        "label": "1 Day Early (Sat Jun 5 \u2013 Thu Jun 17)",
         "is_primary": false
       },
       {
         "depart": "2027-06-06",
         "return": "2027-06-18",
-        "label": "1 Day Later Return (Sun Jun 6 – Fri Jun 18)",
+        "label": "1 Day Later Return (Sun Jun 6 \u2013 Fri Jun 18)",
         "is_primary": false
       }
     ]
   },
   "destinations": {
-    "target_arrival_city": "Venice (Arrive Mon Jun 7 — Fondamenta Duodo o Barbarigo)",
-    "target_departure_city": "Rome (Depart Thu Jun 17 — FCO)",
+    "target_arrival_city": "Venice (Arrive Mon Jun 7 \u2014 Fondamenta Duodo o Barbarigo)",
+    "target_departure_city": "Rome (Depart Thu Jun 17 \u2014 FCO)",
     "primary_arrival_airport": "VCE",
     "primary_departure_airport": "FCO",
     "allow_open_jaw": true,
     "benchmark_flight": {
-      "route": "PHL→VCE / FCO→PHL",
+      "route": "PHL\u2192VCE / FCO\u2192PHL",
       "airline": "American Airlines (Nonstop Open-Jaw)",
-      "outbound": "Sun Jun 6, 7:35 PM – 9:55 AM+1 (8h 20m)",
-      "return": "Thu Jun 17, 11:05 AM – 2:45 PM (9h 40m)"
+      "outbound": "Sun Jun 6, 7:35 PM \u2013 9:55 AM+1 (8h 20m)",
+      "return": "Thu Jun 17, 11:05 AM \u2013 2:45 PM (9h 40m)"
     },
     "route_pairs": [
       {
@@ -254,10 +254,10 @@
       "depart_italy": "FCO",
       "depart_date": "2027-06-06",
       "return_date": "2027-06-17",
-      "date_label": "Exact Itinerary (Sun Jun 6 – Thu Jun 17)",
+      "date_label": "Exact Itinerary (Sun Jun 6 \u2013 Thu Jun 17)",
       "airline": "United",
       "nonstop_only": true,
-      "label": "EWR→VCE/FCO→EWR (United)"
+      "label": "EWR\u2192VCE/FCO\u2192EWR (United)"
     }
   ],
   "integrations": {

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12 23:10 UTC",
+  "generated_at": "2026-12-14 02:59 UTC",
   "provider": "serpapi_google_flights",
   "is_simulated": false,
   "trip": {
@@ -135,179 +135,16 @@
     }
   },
   "summary": {
-    "total_options_evaluated": 27,
-    "best_overall_usd": 4191.0,
-    "lowest_total_usd": 3672.0,
+    "total_options_evaluated": 22,
+    "best_overall_usd": 3552.0,
+    "lowest_total_usd": 3552.0,
     "best_recommendation": "WATCH (WAIT)",
     "alert_triggered": true
   },
   "itineraries": [
     {
-      "itinerary_id": "itin_serp_EWR_VCE_FCO_2027-06-06_0",
-      "rank": 1,
-      "offer": {
-        "offer_id": "serp_EWR_VCE_FCO_2027-06-06_0",
-        "provider": "serpapi_google_flights",
-        "is_simulated": false,
-        "origin_airport": "EWR",
-        "arrive_italy_airport": "VCE",
-        "depart_italy_airport": "FCO",
-        "return_airport": "EWR",
-        "depart_date": "2027-06-06",
-        "return_date": "2027-06-17",
-        "date_label": "Exact Itinerary (Sun Jun 6 \u2013 Thu Jun 17)",
-        "airline": "Tap Air Portugal",
-        "is_open_jaw": true,
-        "outbound_stops": 1,
-        "return_stops": 1,
-        "outbound_duration_min": 690,
-        "return_duration_min": 772,
-        "max_layover_min": 90,
-        "min_layover_min": 90,
-        "airfare_total_usd": 3472.0,
-        "fare_class": "ECONOMY",
-        "bags_included": false,
-        "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20EWR%20to%20VCE%20on%202027-06-06%20and%20from%20FCO%20to%20EWR%20on%202027-06-17%20for%202%20adults%20and%202%20children",
-        "notes": "Live Google Flights price via SerpApi."
-      },
-      "trip_days": 11,
-      "us_ground_mode": "train",
-      "us_ground_label": "Amtrak (LNC \u2192 EWR Rail Station) + AirTrain",
-      "us_ground_cost_usd": 295.0,
-      "us_ground_one_way_min": 165,
-      "us_ground_notes": "Avoids NJ Turnpike traffic & EWR parking; check Keystone-to-NEC transfer times.",
-      "italy_rail_cost_usd": 124.0,
-      "italy_rail_min": 80,
-      "italy_rail_notes": "Arrival (VCE\u2192Venice): $68 (~45m); Departure (Rome\u2192FCO): $56 (~35m).",
-      "estimated_bag_fee_usd": 300.0,
-      "door_to_door_total_usd": 4191.0,
-      "per_person_avg_usd": 1047.75,
-      "outbound_door_to_door_min": 1020,
-      "return_door_to_door_min": 1092,
-      "price_score": 100.0,
-      "family_comfort_score": 33.3,
-      "overall_score": 70.0,
-      "recommendation": "WATCH (WAIT)",
-      "recommendation_reason": "Wait & watch: Near Historical Avg (+7% vs $3,248 typical). At 175d out, historical US\u2192Italy June fares typically dip during Feb 1\u2013Mar 23, 2027 (best day to book: Sun/Tue sales).",
-      "badges": [
-        "Exact Dates (Jun 6\u201317)",
-        "Exact VCE\u2192FCO Match",
-        "Open-Jaw",
-        "Amtrak from Lancaster",
-        "Higher Effort Hub"
-      ],
-      "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
-        "min_seen_usd": 4191.0,
-        "max_seen_usd": 4191.0,
-        "delta_from_min_usd": 0.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($4,191)",
-        "points": [
-          {
-            "date": "2026-12-12",
-            "d2d_usd": 4191.0,
-            "airfare_usd": 3472.0
-          }
-        ]
-      },
-      "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
-        "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
-        "historical_low_airfare_4pax": 2498,
-        "historical_typical_airfare_4pax": 3248,
-        "historical_high_airfare_4pax": 4212,
-        "pct_vs_historical_typical": 6.9,
-        "vs_historical_label": "Near Historical Avg (+7% vs $3,248 typical)",
-        "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
-    },
-    {
-      "itinerary_id": "itin_serp_EWR_BLQ_FCO_2027-06-06_0",
-      "rank": 2,
-      "offer": {
-        "offer_id": "serp_EWR_BLQ_FCO_2027-06-06_0",
-        "provider": "serpapi_google_flights",
-        "is_simulated": false,
-        "origin_airport": "EWR",
-        "arrive_italy_airport": "BLQ",
-        "depart_italy_airport": "FCO",
-        "return_airport": "EWR",
-        "depart_date": "2027-06-06",
-        "return_date": "2027-06-17",
-        "date_label": "Exact Itinerary (Sun Jun 6 \u2013 Thu Jun 17)",
-        "airline": "Tap Air Portugal",
-        "is_open_jaw": true,
-        "outbound_stops": 1,
-        "return_stops": 1,
-        "outbound_duration_min": 740,
-        "return_duration_min": 828,
-        "max_layover_min": 145,
-        "min_layover_min": 145,
-        "airfare_total_usd": 3192.0,
-        "fare_class": "ECONOMY",
-        "bags_included": false,
-        "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20EWR%20to%20BLQ%20on%202027-06-06%20and%20from%20FCO%20to%20EWR%20on%202027-06-17%20for%202%20adults%20and%202%20children",
-        "notes": "Live Google Flights price via SerpApi."
-      },
-      "trip_days": 11,
-      "us_ground_mode": "train",
-      "us_ground_label": "Amtrak (LNC \u2192 EWR Rail Station) + AirTrain",
-      "us_ground_cost_usd": 295.0,
-      "us_ground_one_way_min": 165,
-      "us_ground_notes": "Avoids NJ Turnpike traffic & EWR parking; check Keystone-to-NEC transfer times.",
-      "italy_rail_cost_usd": 201.0,
-      "italy_rail_min": 160,
-      "italy_rail_notes": "Arrival (BLQ\u2192Venice): $145 (~125m); Departure (Rome\u2192FCO): $56 (~35m).",
-      "estimated_bag_fee_usd": 300.0,
-      "door_to_door_total_usd": 3988.0,
-      "per_person_avg_usd": 997.0,
-      "outbound_door_to_door_min": 1150,
-      "return_door_to_door_min": 1148,
-      "price_score": 100.0,
-      "family_comfort_score": 19.8,
-      "overall_score": 63.9,
-      "recommendation": "WATCH (WAIT)",
-      "recommendation_reason": "Wait & watch: Near Historical Avg (-2% vs $3,248 typical). At 175d out, historical US\u2192Italy June fares typically dip during Feb 1\u2013Mar 23, 2027 (best day to book: Sun/Tue sales).",
-      "badges": [
-        "Exact Dates (Jun 6\u201317)",
-        "Open-Jaw",
-        "Amtrak from Lancaster",
-        "Higher Effort Hub"
-      ],
-      "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
-        "min_seen_usd": 3988.0,
-        "max_seen_usd": 3988.0,
-        "delta_from_min_usd": 0.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($3,988)",
-        "points": [
-          {
-            "date": "2026-12-12",
-            "d2d_usd": 3988.0,
-            "airfare_usd": 3192.0
-          }
-        ]
-      },
-      "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
-        "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
-        "historical_low_airfare_4pax": 2498,
-        "historical_typical_airfare_4pax": 3248,
-        "historical_high_airfare_4pax": 4212,
-        "pct_vs_historical_typical": -1.7,
-        "vs_historical_label": "Near Historical Avg (-2% vs $3,248 typical)",
-        "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
-    },
-    {
       "itinerary_id": "itin_serp_EWR_MXP_FCO_2027-06-06_0",
-      "rank": 3,
+      "rank": 1,
       "offer": {
         "offer_id": "serp_EWR_MXP_FCO_2027-06-06_0",
         "provider": "serpapi_google_flights",
@@ -327,7 +164,7 @@
         "return_duration_min": 784,
         "max_layover_min": 115,
         "min_layover_min": 115,
-        "airfare_total_usd": 2816.0,
+        "airfare_total_usd": 2696.0,
         "fare_class": "ECONOMY",
         "bags_included": false,
         "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20EWR%20to%20MXP%20on%202027-06-06%20and%20from%20FCO%20to%20EWR%20on%202027-06-17%20for%202%20adults%20and%202%20children",
@@ -343,15 +180,15 @@
       "italy_rail_min": 250,
       "italy_rail_notes": "Arrival (MXP\u2192Venice): $205 (~215m); Departure (Rome\u2192FCO): $56 (~35m).",
       "estimated_bag_fee_usd": 300.0,
-      "door_to_door_total_usd": 3672.0,
-      "per_person_avg_usd": 918.0,
+      "door_to_door_total_usd": 3552.0,
+      "per_person_avg_usd": 888.0,
       "outbound_door_to_door_min": 1200,
       "return_door_to_door_min": 1104,
       "price_score": 100.0,
       "family_comfort_score": 13.7,
       "overall_score": 61.2,
       "recommendation": "WATCH (WAIT)",
-      "recommendation_reason": "Wait & watch: Below Historical Avg (-13% vs $3,248 typical). At 175d out, historical US\u2192Italy June fares typically dip during Feb 1\u2013Mar 23, 2027 (best day to book: Sun/Tue sales).",
+      "recommendation_reason": "Wait & watch: Below Historical Avg (-17% vs $3,248 typical). At 174d out, historical US\u2192Italy June fares typically dip during Feb 1\u2013Mar 23, 2027 (best day to book: Sun/Tue sales).",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw",
@@ -359,36 +196,43 @@
         "Higher Effort Hub"
       ],
       "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
-        "min_seen_usd": 3672.0,
+        "status": "New Low (Down $120)",
+        "tracked_days": 2,
+        "min_seen_usd": 3552.0,
         "max_seen_usd": 3672.0,
         "delta_from_min_usd": 0.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($3,672)",
+        "delta_from_prev_usd": -120.0,
+        "summary": "New 2d low! Down $120 (range $3,552\u2013$3,672)",
         "points": [
           {
             "date": "2026-12-12",
             "d2d_usd": 3672.0,
             "airfare_usd": 2816.0
+          },
+          {
+            "date": "2026-12-14",
+            "d2d_usd": 3552.0,
+            "airfare_usd": 2696.0
           }
         ]
       },
       "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
+        "days_until_departure": 174,
+        "booking_phase": "Early Window (174d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
         "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
         "historical_low_airfare_4pax": 2498,
         "historical_typical_airfare_4pax": 3248,
         "historical_high_airfare_4pax": 4212,
-        "pct_vs_historical_typical": -13.3,
-        "vs_historical_label": "Below Historical Avg (-13% vs $3,248 typical)",
+        "pct_vs_historical_typical": -17.0,
+        "vs_historical_label": "Below Historical Avg (-17% vs $3,248 typical)",
         "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
+      },
+      "is_flagged": false,
+      "scenario_key": "EWR->MXP/FCO->EWR|2027-06-06|2027-06-17|Tap Air Portugal"
     },
     {
       "itinerary_id": "itin_serp_EWR_MXP_FCO_2027-06-06_1",
-      "rank": 4,
+      "rank": 2,
       "offer": {
         "offer_id": "serp_EWR_MXP_FCO_2027-06-06_1",
         "provider": "serpapi_google_flights",
@@ -408,7 +252,7 @@
         "return_duration_min": 789,
         "max_layover_min": 120,
         "min_layover_min": 120,
-        "airfare_total_usd": 3108.0,
+        "airfare_total_usd": 2988.0,
         "fare_class": "ECONOMY",
         "bags_included": false,
         "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20EWR%20to%20MXP%20on%202027-06-06%20and%20from%20FCO%20to%20EWR%20on%202027-06-17%20for%202%20adults%20and%202%20children",
@@ -424,15 +268,15 @@
       "italy_rail_min": 250,
       "italy_rail_notes": "Arrival (MXP\u2192Venice): $205 (~215m); Departure (Rome\u2192FCO): $56 (~35m).",
       "estimated_bag_fee_usd": 300.0,
-      "door_to_door_total_usd": 3964.0,
-      "per_person_avg_usd": 991.0,
+      "door_to_door_total_usd": 3844.0,
+      "per_person_avg_usd": 961.0,
       "outbound_door_to_door_min": 1205,
       "return_door_to_door_min": 1109,
       "price_score": 100.0,
       "family_comfort_score": 13.4,
       "overall_score": 61.0,
       "recommendation": "WATCH (WAIT)",
-      "recommendation_reason": "Wait & watch: Near Historical Avg (-4% vs $3,248 typical). At 175d out, historical US\u2192Italy June fares typically dip during Feb 1\u2013Mar 23, 2027 (best day to book: Sun/Tue sales).",
+      "recommendation_reason": "Wait & watch: Below Historical Avg (-8% vs $3,248 typical). At 174d out, historical US\u2192Italy June fares typically dip during Feb 1\u2013Mar 23, 2027 (best day to book: Sun/Tue sales).",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw",
@@ -440,38 +284,129 @@
         "Higher Effort Hub"
       ],
       "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
-        "min_seen_usd": 3672.0,
+        "status": "Up $172",
+        "tracked_days": 2,
+        "min_seen_usd": 3552.0,
         "max_seen_usd": 3672.0,
         "delta_from_min_usd": 292.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($3,672)",
+        "delta_from_prev_usd": 172.0,
+        "summary": "Up $172 today (low $3,552 / high $3,672)",
         "points": [
           {
             "date": "2026-12-12",
             "d2d_usd": 3672.0,
             "airfare_usd": 2816.0
+          },
+          {
+            "date": "2026-12-14",
+            "d2d_usd": 3552.0,
+            "airfare_usd": 2696.0
           }
         ]
       },
       "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
+        "days_until_departure": 174,
+        "booking_phase": "Early Window (174d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
         "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
         "historical_low_airfare_4pax": 2498,
         "historical_typical_airfare_4pax": 3248,
         "historical_high_airfare_4pax": 4212,
-        "pct_vs_historical_typical": -4.3,
-        "vs_historical_label": "Near Historical Avg (-4% vs $3,248 typical)",
+        "pct_vs_historical_typical": -8.0,
+        "vs_historical_label": "Below Historical Avg (-8% vs $3,248 typical)",
         "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
+      },
+      "is_flagged": false,
+      "scenario_key": "EWR->MXP/FCO->EWR|2027-06-06|2027-06-17|Tap Air Portugal"
     },
     {
-      "itinerary_id": "itin_serp_EWR_VCE_FCO_2027-06-06_1",
-      "rank": 5,
+      "itinerary_id": "itin_serp_PHL_VCE_FCO_2027-06-06_1",
+      "rank": 3,
       "offer": {
-        "offer_id": "serp_EWR_VCE_FCO_2027-06-06_1",
+        "offer_id": "serp_PHL_VCE_FCO_2027-06-06_1",
+        "provider": "serpapi_google_flights",
+        "is_simulated": false,
+        "origin_airport": "PHL",
+        "arrive_italy_airport": "VCE",
+        "depart_italy_airport": "FCO",
+        "return_airport": "PHL",
+        "depart_date": "2027-06-06",
+        "return_date": "2027-06-17",
+        "date_label": "Exact Itinerary (Sun Jun 6 \u2013 Thu Jun 17)",
+        "airline": "American",
+        "is_open_jaw": true,
+        "outbound_stops": 0,
+        "return_stops": 0,
+        "outbound_duration_min": 500,
+        "return_duration_min": 560,
+        "max_layover_min": 0,
+        "min_layover_min": 0,
+        "airfare_total_usd": 6178.0,
+        "fare_class": "ECONOMY",
+        "bags_included": false,
+        "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20PHL%20to%20VCE%20on%202027-06-06%20and%20from%20FCO%20to%20PHL%20on%202027-06-17%20for%202%20adults%20and%202%20children",
+        "notes": "Live Google Flights price via SerpApi."
+      },
+      "trip_days": 11,
+      "us_ground_mode": "train",
+      "us_ground_label": "Amtrak Keystone (LNC \u2192 30th St) + SEPTA Airport Line",
+      "us_ground_cost_usd": 176.0,
+      "us_ground_one_way_min": 105,
+      "us_ground_notes": "2 adults + 2 kids (Amtrak 50% child fare) + SEPTA Airport Line; zero airport parking.",
+      "italy_rail_cost_usd": 124.0,
+      "italy_rail_min": 80,
+      "italy_rail_notes": "Arrival (VCE\u2192Venice): $68 (~45m); Departure (Rome\u2192FCO): $56 (~35m).",
+      "estimated_bag_fee_usd": 300.0,
+      "door_to_door_total_usd": 6778.0,
+      "per_person_avg_usd": 1694.5,
+      "outbound_door_to_door_min": 770,
+      "return_door_to_door_min": 820,
+      "price_score": 27.4,
+      "family_comfort_score": 100.0,
+      "overall_score": 60.1,
+      "recommendation": "WAIT",
+      "recommendation_reason": "Wait: Above Historical Avg (+50% vs $4,105 typical). Airlines typically hold high June fares 174d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
+      "badges": [
+        "Exact Dates (Jun 6\u201317)",
+        "Exact VCE\u2192FCO Match",
+        "Nonstop",
+        "Open-Jaw",
+        "Amtrak from Lancaster"
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 6775.0,
+        "max_seen_usd": 6775.0,
+        "delta_from_min_usd": 3.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($6,775)",
+        "points": [
+          {
+            "date": "2026-12-14",
+            "d2d_usd": 6775.0,
+            "airfare_usd": 6175.0
+          }
+        ]
+      },
+      "buy_timing": {
+        "days_until_departure": 174,
+        "booking_phase": "Early Window (174d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
+        "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
+        "historical_low_airfare_4pax": 3284,
+        "historical_typical_airfare_4pax": 4105,
+        "historical_high_airfare_4pax": 5175,
+        "pct_vs_historical_typical": 50.5,
+        "vs_historical_label": "Above Historical Avg (+50% vs $4,105 typical)",
+        "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
+      },
+      "is_flagged": false,
+      "scenario_key": "PHL->VCE/FCO->PHL|2027-06-06|2027-06-17|American"
+    },
+    {
+      "itinerary_id": "itin_serp_EWR_VCE_FCO_2027-06-06_0",
+      "rank": 4,
+      "offer": {
+        "offer_id": "serp_EWR_VCE_FCO_2027-06-06_0",
         "provider": "serpapi_google_flights",
         "is_simulated": false,
         "origin_airport": "EWR",
@@ -493,7 +428,7 @@
         "fare_class": "ECONOMY",
         "bags_included": false,
         "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20EWR%20to%20VCE%20on%202027-06-06%20and%20from%20FCO%20to%20EWR%20on%202027-06-17%20for%202%20adults%20and%202%20children",
-        "notes": "Live Google Flights price via SerpApi."
+        "notes": "Live Google Flights price via SerpApi. (Closely monitored flagged route)"
       },
       "trip_days": 11,
       "us_ground_mode": "train",
@@ -509,12 +444,13 @@
       "per_person_avg_usd": 1453.25,
       "outbound_door_to_door_min": 840,
       "return_door_to_door_min": 891,
-      "price_score": 41.3,
+      "price_score": 41.6,
       "family_comfort_score": 79.9,
-      "overall_score": 58.7,
+      "overall_score": 58.8,
       "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+24% vs $4,105 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
+      "recommendation_reason": "Wait: Above Historical Avg (+24% vs $4,105 typical). Airlines typically hold high June fares 174d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
       "badges": [
+        "\u2b50 Flagged",
         "Exact Dates (Jun 6\u201317)",
         "Exact VCE\u2192FCO Match",
         "Nonstop",
@@ -523,24 +459,29 @@
         "Higher Effort Hub"
       ],
       "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
+        "status": "Up $1,622",
+        "tracked_days": 2,
         "min_seen_usd": 4191.0,
-        "max_seen_usd": 4191.0,
+        "max_seen_usd": 5813.0,
         "delta_from_min_usd": 1622.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($4,191)",
+        "delta_from_prev_usd": 1622.0,
+        "summary": "Up $1,622 today (low $4,191 / high $5,813)",
         "points": [
           {
             "date": "2026-12-12",
             "d2d_usd": 4191.0,
             "airfare_usd": 3472.0
+          },
+          {
+            "date": "2026-12-14",
+            "d2d_usd": 5813.0,
+            "airfare_usd": 5094.0
           }
         ]
       },
       "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
+        "days_until_departure": 174,
+        "booking_phase": "Early Window (174d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
         "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
         "historical_low_airfare_4pax": 3284,
         "historical_typical_airfare_4pax": 4105,
@@ -548,11 +489,13 @@
         "pct_vs_historical_typical": 24.1,
         "vs_historical_label": "Above Historical Avg (+24% vs $4,105 typical)",
         "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
+      },
+      "is_flagged": true,
+      "scenario_key": "EWR->VCE/FCO->EWR|2027-06-06|2027-06-17|United"
     },
     {
       "itinerary_id": "itin_serp_MDT_VCE_FCO_2027-06-06_0",
-      "rank": 6,
+      "rank": 5,
       "offer": {
         "offer_id": "serp_MDT_VCE_FCO_2027-06-06_0",
         "provider": "serpapi_google_flights",
@@ -572,7 +515,7 @@
         "return_duration_min": 784,
         "max_layover_min": 134,
         "min_layover_min": 134,
-        "airfare_total_usd": 5366.0,
+        "airfare_total_usd": 5700.0,
         "fare_class": "ECONOMY",
         "bags_included": false,
         "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20MDT%20to%20VCE%20on%202027-06-06%20and%20from%20FCO%20to%20MDT%20on%202027-06-17%20for%202%20adults%20and%202%20children",
@@ -588,15 +531,15 @@
       "italy_rail_min": 80,
       "italy_rail_notes": "Arrival (VCE\u2192Venice): $68 (~45m); Departure (Rome\u2192FCO): $56 (~35m).",
       "estimated_bag_fee_usd": 300.0,
-      "door_to_door_total_usd": 5976.0,
-      "per_person_avg_usd": 1494.0,
+      "door_to_door_total_usd": 6310.0,
+      "per_person_avg_usd": 1577.5,
       "outbound_door_to_door_min": 910,
       "return_door_to_door_min": 984,
-      "price_score": 38.7,
+      "price_score": 34.3,
       "family_comfort_score": 75.4,
-      "overall_score": 55.2,
+      "overall_score": 52.8,
       "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+65% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
+      "recommendation_reason": "Wait: Above Historical Avg (+76% vs $3,248 typical). Airlines typically hold high June fares 174d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Exact VCE\u2192FCO Match",
@@ -604,36 +547,43 @@
         "45m Drive"
       ],
       "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
+        "status": "Up $634",
+        "tracked_days": 2,
         "min_seen_usd": 5676.0,
-        "max_seen_usd": 5676.0,
-        "delta_from_min_usd": 300.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($5,676)",
+        "max_seen_usd": 5970.0,
+        "delta_from_min_usd": 634.0,
+        "delta_from_prev_usd": 634.0,
+        "summary": "Up $634 today (low $5,676 / high $5,970)",
         "points": [
           {
             "date": "2026-12-12",
             "d2d_usd": 5676.0,
             "airfare_usd": 5066.0
+          },
+          {
+            "date": "2026-12-14",
+            "d2d_usd": 5970.0,
+            "airfare_usd": 5360.0
           }
         ]
       },
       "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
+        "days_until_departure": 174,
+        "booking_phase": "Early Window (174d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
         "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
         "historical_low_airfare_4pax": 2498,
         "historical_typical_airfare_4pax": 3248,
         "historical_high_airfare_4pax": 4212,
-        "pct_vs_historical_typical": 65.2,
-        "vs_historical_label": "Above Historical Avg (+65% vs $3,248 typical)",
+        "pct_vs_historical_typical": 75.5,
+        "vs_historical_label": "Above Historical Avg (+76% vs $3,248 typical)",
         "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
+      },
+      "is_flagged": false,
+      "scenario_key": "MDT->VCE/FCO->MDT|2027-06-06|2027-06-17|United"
     },
     {
       "itinerary_id": "itin_serp_MDT_VCE_FCO_2027-06-06_1",
-      "rank": 7,
+      "rank": 6,
       "offer": {
         "offer_id": "serp_MDT_VCE_FCO_2027-06-06_1",
         "provider": "serpapi_google_flights",
@@ -673,11 +623,11 @@
       "per_person_avg_usd": 1605.5,
       "outbound_door_to_door_min": 1025,
       "return_door_to_door_min": 1112,
-      "price_score": 31.7,
+      "price_score": 32.6,
       "family_comfort_score": 58.6,
-      "overall_score": 43.8,
+      "overall_score": 44.3,
       "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+79% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
+      "recommendation_reason": "Wait: Above Historical Avg (+79% vs $3,248 typical). Airlines typically hold high June fares 174d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Exact VCE\u2192FCO Match",
@@ -685,24 +635,29 @@
         "45m Drive"
       ],
       "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
+        "status": "Up $746",
+        "tracked_days": 2,
         "min_seen_usd": 5676.0,
-        "max_seen_usd": 5676.0,
+        "max_seen_usd": 5970.0,
         "delta_from_min_usd": 746.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($5,676)",
+        "delta_from_prev_usd": 746.0,
+        "summary": "Up $746 today (low $5,676 / high $5,970)",
         "points": [
           {
             "date": "2026-12-12",
             "d2d_usd": 5676.0,
             "airfare_usd": 5066.0
+          },
+          {
+            "date": "2026-12-14",
+            "d2d_usd": 5970.0,
+            "airfare_usd": 5360.0
           }
         ]
       },
       "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
+        "days_until_departure": 174,
+        "booking_phase": "Early Window (174d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
         "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
         "historical_low_airfare_4pax": 2498,
         "historical_typical_airfare_4pax": 3248,
@@ -710,7 +665,92 @@
         "pct_vs_historical_typical": 78.9,
         "vs_historical_label": "Above Historical Avg (+79% vs $3,248 typical)",
         "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
+      },
+      "is_flagged": false,
+      "scenario_key": "MDT->VCE/FCO->MDT|2027-06-06|2027-06-17|American"
+    },
+    {
+      "itinerary_id": "itin_serp_PHL_VCE_FCO_2027-06-06_0",
+      "rank": 7,
+      "offer": {
+        "offer_id": "serp_PHL_VCE_FCO_2027-06-06_0",
+        "provider": "serpapi_google_flights",
+        "is_simulated": false,
+        "origin_airport": "PHL",
+        "arrive_italy_airport": "VCE",
+        "depart_italy_airport": "FCO",
+        "return_airport": "PHL",
+        "depart_date": "2027-06-06",
+        "return_date": "2027-06-17",
+        "date_label": "Exact Itinerary (Sun Jun 6 \u2013 Thu Jun 17)",
+        "airline": "British Airways",
+        "is_open_jaw": true,
+        "outbound_stops": 1,
+        "return_stops": 1,
+        "outbound_duration_min": 680,
+        "return_duration_min": 761,
+        "max_layover_min": 120,
+        "min_layover_min": 120,
+        "airfare_total_usd": 6175.0,
+        "fare_class": "ECONOMY",
+        "bags_included": false,
+        "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20PHL%20to%20VCE%20on%202027-06-06%20and%20from%20FCO%20to%20PHL%20on%202027-06-17%20for%202%20adults%20and%202%20children",
+        "notes": "Live Google Flights price via SerpApi."
+      },
+      "trip_days": 11,
+      "us_ground_mode": "train",
+      "us_ground_label": "Amtrak Keystone (LNC \u2192 30th St) + SEPTA Airport Line",
+      "us_ground_cost_usd": 176.0,
+      "us_ground_one_way_min": 105,
+      "us_ground_notes": "2 adults + 2 kids (Amtrak 50% child fare) + SEPTA Airport Line; zero airport parking.",
+      "italy_rail_cost_usd": 124.0,
+      "italy_rail_min": 80,
+      "italy_rail_notes": "Arrival (VCE\u2192Venice): $68 (~45m); Departure (Rome\u2192FCO): $56 (~35m).",
+      "estimated_bag_fee_usd": 300.0,
+      "door_to_door_total_usd": 6775.0,
+      "per_person_avg_usd": 1693.75,
+      "outbound_door_to_door_min": 950,
+      "return_door_to_door_min": 1021,
+      "price_score": 27.4,
+      "family_comfort_score": 63.2,
+      "overall_score": 43.5,
+      "recommendation": "WAIT",
+      "recommendation_reason": "Wait: Above Historical Avg (+90% vs $3,248 typical). Airlines typically hold high June fares 174d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
+      "badges": [
+        "Exact Dates (Jun 6\u201317)",
+        "Exact VCE\u2192FCO Match",
+        "Open-Jaw",
+        "Amtrak from Lancaster"
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 6775.0,
+        "max_seen_usd": 6775.0,
+        "delta_from_min_usd": 0.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($6,775)",
+        "points": [
+          {
+            "date": "2026-12-14",
+            "d2d_usd": 6775.0,
+            "airfare_usd": 6175.0
+          }
+        ]
+      },
+      "buy_timing": {
+        "days_until_departure": 174,
+        "booking_phase": "Early Window (174d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
+        "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
+        "historical_low_airfare_4pax": 2498,
+        "historical_typical_airfare_4pax": 3248,
+        "historical_high_airfare_4pax": 4212,
+        "pct_vs_historical_typical": 90.1,
+        "vs_historical_label": "Above Historical Avg (+90% vs $3,248 typical)",
+        "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
+      },
+      "is_flagged": false,
+      "scenario_key": "PHL->VCE/FCO->PHL|2027-06-06|2027-06-17|British Airways"
     },
     {
       "itinerary_id": "itin_serp_MDT_VCE_FCO_2027-06-06_2",
@@ -726,15 +766,15 @@
         "depart_date": "2027-06-06",
         "return_date": "2027-06-17",
         "date_label": "Exact Itinerary (Sun Jun 6 \u2013 Thu Jun 17)",
-        "airline": "United",
+        "airline": "American",
         "is_open_jaw": true,
         "outbound_stops": 1,
         "return_stops": 1,
-        "outbound_duration_min": 1210,
-        "return_duration_min": 1355,
-        "max_layover_min": 640,
-        "min_layover_min": 640,
-        "airfare_total_usd": 5066.0,
+        "outbound_duration_min": 1039,
+        "return_duration_min": 1163,
+        "max_layover_min": 481,
+        "min_layover_min": 481,
+        "airfare_total_usd": 5360.0,
         "fare_class": "ECONOMY",
         "bags_included": false,
         "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20MDT%20to%20VCE%20on%202027-06-06%20and%20from%20FCO%20to%20MDT%20on%202027-06-17%20for%202%20adults%20and%202%20children",
@@ -750,15 +790,15 @@
       "italy_rail_min": 80,
       "italy_rail_notes": "Arrival (VCE\u2192Venice): $68 (~45m); Departure (Rome\u2192FCO): $56 (~35m).",
       "estimated_bag_fee_usd": 300.0,
-      "door_to_door_total_usd": 5676.0,
-      "per_person_avg_usd": 1419.0,
-      "outbound_door_to_door_min": 1420,
-      "return_door_to_door_min": 1555,
-      "price_score": 43.4,
-      "family_comfort_score": 35.4,
-      "overall_score": 39.8,
+      "door_to_door_total_usd": 5970.0,
+      "per_person_avg_usd": 1492.5,
+      "outbound_door_to_door_min": 1249,
+      "return_door_to_door_min": 1363,
+      "price_score": 39.3,
+      "family_comfort_score": 45.4,
+      "overall_score": 42.0,
       "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+56% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
+      "recommendation_reason": "Wait: Above Historical Avg (+65% vs $3,248 typical). Airlines typically hold high June fares 174d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Exact VCE\u2192FCO Match",
@@ -766,32 +806,39 @@
         "45m Drive"
       ],
       "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
+        "status": "Up $294",
+        "tracked_days": 2,
         "min_seen_usd": 5676.0,
-        "max_seen_usd": 5676.0,
-        "delta_from_min_usd": 0.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($5,676)",
+        "max_seen_usd": 5970.0,
+        "delta_from_min_usd": 294.0,
+        "delta_from_prev_usd": 294.0,
+        "summary": "Up $294 today (low $5,676 / high $5,970)",
         "points": [
           {
             "date": "2026-12-12",
             "d2d_usd": 5676.0,
             "airfare_usd": 5066.0
+          },
+          {
+            "date": "2026-12-14",
+            "d2d_usd": 5970.0,
+            "airfare_usd": 5360.0
           }
         ]
       },
       "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
+        "days_until_departure": 174,
+        "booking_phase": "Early Window (174d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
         "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
         "historical_low_airfare_4pax": 2498,
         "historical_typical_airfare_4pax": 3248,
         "historical_high_airfare_4pax": 4212,
-        "pct_vs_historical_typical": 56.0,
-        "vs_historical_label": "Above Historical Avg (+56% vs $3,248 typical)",
+        "pct_vs_historical_typical": 65.0,
+        "vs_historical_label": "Above Historical Avg (+65% vs $3,248 typical)",
         "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
+      },
+      "is_flagged": false,
+      "scenario_key": "MDT->VCE/FCO->MDT|2027-06-06|2027-06-17|American"
     },
     {
       "itinerary_id": "itin_serp_MDT_MXP_FCO_2027-06-06_0",
@@ -835,35 +882,40 @@
       "per_person_avg_usd": 1596.75,
       "outbound_door_to_door_min": 1209,
       "return_door_to_door_min": 1128,
-      "price_score": 32.2,
+      "price_score": 33.1,
       "family_comfort_score": 48.8,
-      "overall_score": 39.7,
+      "overall_score": 40.2,
       "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+74% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
+      "recommendation_reason": "Wait: Above Historical Avg (+74% vs $3,248 typical). Airlines typically hold high June fares 174d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw",
         "45m Drive"
       ],
       "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
+        "status": "At Tracked Low",
+        "tracked_days": 2,
         "min_seen_usd": 6387.0,
         "max_seen_usd": 6387.0,
         "delta_from_min_usd": 0.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($6,387)",
+        "delta_from_prev_usd": 0.0,
+        "summary": "At 2d low ($6,387; high $6,387)",
         "points": [
           {
             "date": "2026-12-12",
+            "d2d_usd": 6387.0,
+            "airfare_usd": 5640.0
+          },
+          {
+            "date": "2026-12-14",
             "d2d_usd": 6387.0,
             "airfare_usd": 5640.0
           }
         ]
       },
       "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
+        "days_until_departure": 174,
+        "booking_phase": "Early Window (174d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
         "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
         "historical_low_airfare_4pax": 2498,
         "historical_typical_airfare_4pax": 3248,
@@ -871,174 +923,13 @@
         "pct_vs_historical_typical": 73.6,
         "vs_historical_label": "Above Historical Avg (+74% vs $3,248 typical)",
         "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
-    },
-    {
-      "itinerary_id": "itin_serp_EWR_VCE_FCO_2027-06-06_2",
-      "rank": 10,
-      "offer": {
-        "offer_id": "serp_EWR_VCE_FCO_2027-06-06_2",
-        "provider": "serpapi_google_flights",
-        "is_simulated": false,
-        "origin_airport": "EWR",
-        "arrive_italy_airport": "VCE",
-        "depart_italy_airport": "FCO",
-        "return_airport": "EWR",
-        "depart_date": "2027-06-06",
-        "return_date": "2027-06-17",
-        "date_label": "Exact Itinerary (Sun Jun 6 \u2013 Thu Jun 17)",
-        "airline": "SWISS",
-        "is_open_jaw": true,
-        "outbound_stops": 1,
-        "return_stops": 1,
-        "outbound_duration_min": 605,
-        "return_duration_min": 677,
-        "max_layover_min": 75,
-        "min_layover_min": 75,
-        "airfare_total_usd": 5159.0,
-        "fare_class": "ECONOMY",
-        "bags_included": false,
-        "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20EWR%20to%20VCE%20on%202027-06-06%20and%20from%20FCO%20to%20EWR%20on%202027-06-17%20for%202%20adults%20and%202%20children",
-        "notes": "Live Google Flights price via SerpApi."
       },
-      "trip_days": 11,
-      "us_ground_mode": "train",
-      "us_ground_label": "Amtrak (LNC \u2192 EWR Rail Station) + AirTrain",
-      "us_ground_cost_usd": 295.0,
-      "us_ground_one_way_min": 165,
-      "us_ground_notes": "Avoids NJ Turnpike traffic & EWR parking; check Keystone-to-NEC transfer times.",
-      "italy_rail_cost_usd": 124.0,
-      "italy_rail_min": 80,
-      "italy_rail_notes": "Arrival (VCE\u2192Venice): $68 (~45m); Departure (Rome\u2192FCO): $56 (~35m).",
-      "estimated_bag_fee_usd": 300.0,
-      "door_to_door_total_usd": 5878.0,
-      "per_person_avg_usd": 1469.5,
-      "outbound_door_to_door_min": 935,
-      "return_door_to_door_min": 997,
-      "price_score": 40.2,
-      "family_comfort_score": 38.3,
-      "overall_score": 39.3,
-      "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+59% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
-      "badges": [
-        "Exact Dates (Jun 6\u201317)",
-        "Exact VCE\u2192FCO Match",
-        "Open-Jaw",
-        "Amtrak from Lancaster",
-        "Higher Effort Hub"
-      ],
-      "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
-        "min_seen_usd": 4191.0,
-        "max_seen_usd": 4191.0,
-        "delta_from_min_usd": 1687.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($4,191)",
-        "points": [
-          {
-            "date": "2026-12-12",
-            "d2d_usd": 4191.0,
-            "airfare_usd": 3472.0
-          }
-        ]
-      },
-      "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
-        "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
-        "historical_low_airfare_4pax": 2498,
-        "historical_typical_airfare_4pax": 3248,
-        "historical_high_airfare_4pax": 4212,
-        "pct_vs_historical_typical": 58.8,
-        "vs_historical_label": "Above Historical Avg (+59% vs $3,248 typical)",
-        "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
-    },
-    {
-      "itinerary_id": "itin_serp_EWR_BLQ_FCO_2027-06-06_1",
-      "rank": 11,
-      "offer": {
-        "offer_id": "serp_EWR_BLQ_FCO_2027-06-06_1",
-        "provider": "serpapi_google_flights",
-        "is_simulated": false,
-        "origin_airport": "EWR",
-        "arrive_italy_airport": "BLQ",
-        "depart_italy_airport": "FCO",
-        "return_airport": "EWR",
-        "depart_date": "2027-06-06",
-        "return_date": "2027-06-17",
-        "date_label": "Exact Itinerary (Sun Jun 6 \u2013 Thu Jun 17)",
-        "airline": "SWISS",
-        "is_open_jaw": true,
-        "outbound_stops": 1,
-        "return_stops": 1,
-        "outbound_duration_min": 595,
-        "return_duration_min": 666,
-        "max_layover_min": 65,
-        "min_layover_min": 65,
-        "airfare_total_usd": 4407.0,
-        "fare_class": "ECONOMY",
-        "bags_included": false,
-        "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20EWR%20to%20BLQ%20on%202027-06-06%20and%20from%20FCO%20to%20EWR%20on%202027-06-17%20for%202%20adults%20and%202%20children",
-        "notes": "Live Google Flights price via SerpApi."
-      },
-      "trip_days": 11,
-      "us_ground_mode": "train",
-      "us_ground_label": "Amtrak (LNC \u2192 EWR Rail Station) + AirTrain",
-      "us_ground_cost_usd": 295.0,
-      "us_ground_one_way_min": 165,
-      "us_ground_notes": "Avoids NJ Turnpike traffic & EWR parking; check Keystone-to-NEC transfer times.",
-      "italy_rail_cost_usd": 201.0,
-      "italy_rail_min": 160,
-      "italy_rail_notes": "Arrival (BLQ\u2192Venice): $145 (~125m); Departure (Rome\u2192FCO): $56 (~35m).",
-      "estimated_bag_fee_usd": 300.0,
-      "door_to_door_total_usd": 5203.0,
-      "per_person_avg_usd": 1300.75,
-      "outbound_door_to_door_min": 1005,
-      "return_door_to_door_min": 986,
-      "price_score": 60.1,
-      "family_comfort_score": 13.4,
-      "overall_score": 39.1,
-      "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+36% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
-      "badges": [
-        "Exact Dates (Jun 6\u201317)",
-        "Open-Jaw",
-        "Amtrak from Lancaster",
-        "Higher Effort Hub"
-      ],
-      "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
-        "min_seen_usd": 3988.0,
-        "max_seen_usd": 3988.0,
-        "delta_from_min_usd": 1215.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($3,988)",
-        "points": [
-          {
-            "date": "2026-12-12",
-            "d2d_usd": 3988.0,
-            "airfare_usd": 3192.0
-          }
-        ]
-      },
-      "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
-        "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
-        "historical_low_airfare_4pax": 2498,
-        "historical_typical_airfare_4pax": 3248,
-        "historical_high_airfare_4pax": 4212,
-        "pct_vs_historical_typical": 35.7,
-        "vs_historical_label": "Above Historical Avg (+36% vs $3,248 typical)",
-        "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
+      "is_flagged": false,
+      "scenario_key": "MDT->MXP/FCO->MDT|2027-06-06|2027-06-17|United"
     },
     {
       "itinerary_id": "itin_serp_EWR_MXP_FCO_2027-06-06_2",
-      "rank": 12,
+      "rank": 10,
       "offer": {
         "offer_id": "serp_EWR_MXP_FCO_2027-06-06_2",
         "provider": "serpapi_google_flights",
@@ -1078,11 +969,11 @@
       "per_person_avg_usd": 1331.75,
       "outbound_door_to_door_min": 1105,
       "return_door_to_door_min": 997,
-      "price_score": 55.0,
+      "price_score": 54.8,
       "family_comfort_score": 19.3,
-      "overall_score": 38.9,
+      "overall_score": 38.8,
       "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+38% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
+      "recommendation_reason": "Wait: Above Historical Avg (+38% vs $3,248 typical). Airlines typically hold high June fares 174d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw",
@@ -1090,24 +981,29 @@
         "Higher Effort Hub"
       ],
       "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
-        "min_seen_usd": 3672.0,
+        "status": "Up $1,655",
+        "tracked_days": 2,
+        "min_seen_usd": 3552.0,
         "max_seen_usd": 3672.0,
-        "delta_from_min_usd": 1655.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($3,672)",
+        "delta_from_min_usd": 1775.0,
+        "delta_from_prev_usd": 1655.0,
+        "summary": "Up $1,655 today (low $3,552 / high $3,672)",
         "points": [
           {
             "date": "2026-12-12",
             "d2d_usd": 3672.0,
             "airfare_usd": 2816.0
+          },
+          {
+            "date": "2026-12-14",
+            "d2d_usd": 3552.0,
+            "airfare_usd": 2696.0
           }
         ]
       },
       "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
+        "days_until_departure": 174,
+        "booking_phase": "Early Window (174d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
         "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
         "historical_low_airfare_4pax": 2498,
         "historical_typical_airfare_4pax": 3248,
@@ -1115,92 +1011,13 @@
         "pct_vs_historical_typical": 37.7,
         "vs_historical_label": "Above Historical Avg (+38% vs $3,248 typical)",
         "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
-    },
-    {
-      "itinerary_id": "itin_serp_EWR_BLQ_FCO_2027-06-06_2",
-      "rank": 13,
-      "offer": {
-        "offer_id": "serp_EWR_BLQ_FCO_2027-06-06_2",
-        "provider": "serpapi_google_flights",
-        "is_simulated": false,
-        "origin_airport": "EWR",
-        "arrive_italy_airport": "BLQ",
-        "depart_italy_airport": "FCO",
-        "return_airport": "EWR",
-        "depart_date": "2027-06-06",
-        "return_date": "2027-06-17",
-        "date_label": "Exact Itinerary (Sun Jun 6 \u2013 Thu Jun 17)",
-        "airline": "Austrian",
-        "is_open_jaw": true,
-        "outbound_stops": 1,
-        "return_stops": 1,
-        "outbound_duration_min": 625,
-        "return_duration_min": 700,
-        "max_layover_min": 60,
-        "min_layover_min": 60,
-        "airfare_total_usd": 4430.0,
-        "fare_class": "ECONOMY",
-        "bags_included": false,
-        "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20EWR%20to%20BLQ%20on%202027-06-06%20and%20from%20FCO%20to%20EWR%20on%202027-06-17%20for%202%20adults%20and%202%20children",
-        "notes": "Live Google Flights price via SerpApi."
       },
-      "trip_days": 11,
-      "us_ground_mode": "train",
-      "us_ground_label": "Amtrak (LNC \u2192 EWR Rail Station) + AirTrain",
-      "us_ground_cost_usd": 295.0,
-      "us_ground_one_way_min": 165,
-      "us_ground_notes": "Avoids NJ Turnpike traffic & EWR parking; check Keystone-to-NEC transfer times.",
-      "italy_rail_cost_usd": 201.0,
-      "italy_rail_min": 160,
-      "italy_rail_notes": "Arrival (BLQ\u2192Venice): $145 (~125m); Departure (Rome\u2192FCO): $56 (~35m).",
-      "estimated_bag_fee_usd": 300.0,
-      "door_to_door_total_usd": 5226.0,
-      "per_person_avg_usd": 1306.5,
-      "outbound_door_to_door_min": 1035,
-      "return_door_to_door_min": 1020,
-      "price_score": 59.2,
-      "family_comfort_score": 11.6,
-      "overall_score": 37.8,
-      "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+36% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
-      "badges": [
-        "Exact Dates (Jun 6\u201317)",
-        "Open-Jaw",
-        "Amtrak from Lancaster",
-        "Higher Effort Hub"
-      ],
-      "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
-        "min_seen_usd": 3988.0,
-        "max_seen_usd": 3988.0,
-        "delta_from_min_usd": 1238.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($3,988)",
-        "points": [
-          {
-            "date": "2026-12-12",
-            "d2d_usd": 3988.0,
-            "airfare_usd": 3192.0
-          }
-        ]
-      },
-      "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
-        "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
-        "historical_low_airfare_4pax": 2498,
-        "historical_typical_airfare_4pax": 3248,
-        "historical_high_airfare_4pax": 4212,
-        "pct_vs_historical_typical": 36.4,
-        "vs_historical_label": "Above Historical Avg (+36% vs $3,248 typical)",
-        "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
+      "is_flagged": false,
+      "scenario_key": "EWR->MXP/FCO->EWR|2027-06-06|2027-06-17|SWISS"
     },
     {
       "itinerary_id": "itin_serp_PHL_MXP_FCO_2027-06-06_2",
-      "rank": 14,
+      "rank": 11,
       "offer": {
         "offer_id": "serp_PHL_MXP_FCO_2027-06-06_2",
         "provider": "serpapi_google_flights",
@@ -1240,35 +1057,40 @@
       "per_person_avg_usd": 1689.75,
       "outbound_door_to_door_min": 1080,
       "return_door_to_door_min": 976,
-      "price_score": 26.3,
+      "price_score": 27.7,
       "family_comfort_score": 46.6,
-      "overall_score": 35.4,
+      "overall_score": 36.2,
       "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+85% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
+      "recommendation_reason": "Wait: Above Historical Avg (+85% vs $3,248 typical). Airlines typically hold high June fares 174d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw",
         "Amtrak from Lancaster"
       ],
       "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
+        "status": "Up $91",
+        "tracked_days": 2,
         "min_seen_usd": 6668.0,
         "max_seen_usd": 6668.0,
         "delta_from_min_usd": 91.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($6,668)",
+        "delta_from_prev_usd": 91.0,
+        "summary": "Up $91 today (low $6,668 / high $6,668)",
         "points": [
           {
             "date": "2026-12-12",
+            "d2d_usd": 6668.0,
+            "airfare_usd": 5931.0
+          },
+          {
+            "date": "2026-12-14",
             "d2d_usd": 6668.0,
             "airfare_usd": 5931.0
           }
         ]
       },
       "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
+        "days_until_departure": 174,
+        "booking_phase": "Early Window (174d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
         "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
         "historical_low_airfare_4pax": 2498,
         "historical_typical_airfare_4pax": 3248,
@@ -1276,11 +1098,13 @@
         "pct_vs_historical_typical": 85.4,
         "vs_historical_label": "Above Historical Avg (+85% vs $3,248 typical)",
         "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
+      },
+      "is_flagged": false,
+      "scenario_key": "PHL->MXP/FCO->PHL|2027-06-06|2027-06-17|Discover Airlines / Lufthansa"
     },
     {
       "itinerary_id": "itin_serp_BWI_VCE_FCO_2027-06-06_1",
-      "rank": 15,
+      "rank": 12,
       "offer": {
         "offer_id": "serp_BWI_VCE_FCO_2027-06-06_1",
         "provider": "serpapi_google_flights",
@@ -1320,35 +1144,40 @@
       "per_person_avg_usd": 1795.0,
       "outbound_door_to_door_min": 975,
       "return_door_to_door_min": 1051,
-      "price_score": 19.7,
+      "price_score": 21.4,
       "family_comfort_score": 53.7,
-      "overall_score": 35.0,
+      "overall_score": 35.9,
       "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+102% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
+      "recommendation_reason": "Wait: Above Historical Avg (+102% vs $3,248 typical). Airlines typically hold high June fares 174d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Exact VCE\u2192FCO Match",
         "Open-Jaw"
       ],
       "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
+        "status": "At Tracked Low",
+        "tracked_days": 2,
         "min_seen_usd": 7180.0,
         "max_seen_usd": 7180.0,
         "delta_from_min_usd": 0.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($7,180)",
+        "delta_from_prev_usd": 0.0,
+        "summary": "At 2d low ($7,180; high $7,180)",
         "points": [
           {
             "date": "2026-12-12",
+            "d2d_usd": 7180.0,
+            "airfare_usd": 6572.0
+          },
+          {
+            "date": "2026-12-14",
             "d2d_usd": 7180.0,
             "airfare_usd": 6572.0
           }
         ]
       },
       "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
+        "days_until_departure": 174,
+        "booking_phase": "Early Window (174d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
         "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
         "historical_low_airfare_4pax": 2498,
         "historical_typical_airfare_4pax": 3248,
@@ -1356,171 +1185,13 @@
         "pct_vs_historical_typical": 102.3,
         "vs_historical_label": "Above Historical Avg (+102% vs $3,248 typical)",
         "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
-    },
-    {
-      "itinerary_id": "itin_serp_PHL_BLQ_FCO_2027-06-06_0",
-      "rank": 16,
-      "offer": {
-        "offer_id": "serp_PHL_BLQ_FCO_2027-06-06_0",
-        "provider": "serpapi_google_flights",
-        "is_simulated": false,
-        "origin_airport": "PHL",
-        "arrive_italy_airport": "BLQ",
-        "depart_italy_airport": "FCO",
-        "return_airport": "PHL",
-        "depart_date": "2027-06-06",
-        "return_date": "2027-06-17",
-        "date_label": "Exact Itinerary (Sun Jun 6 \u2013 Thu Jun 17)",
-        "airline": "American / British Airways",
-        "is_open_jaw": true,
-        "outbound_stops": 1,
-        "return_stops": 1,
-        "outbound_duration_min": 915,
-        "return_duration_min": 1024,
-        "max_layover_min": 340,
-        "min_layover_min": 340,
-        "airfare_total_usd": 5303.0,
-        "fare_class": "ECONOMY",
-        "bags_included": false,
-        "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20PHL%20to%20BLQ%20on%202027-06-06%20and%20from%20FCO%20to%20PHL%20on%202027-06-17%20for%202%20adults%20and%202%20children",
-        "notes": "Live Google Flights price via SerpApi."
       },
-      "trip_days": 11,
-      "us_ground_mode": "train",
-      "us_ground_label": "Amtrak Keystone (LNC \u2192 30th St) + SEPTA Airport Line",
-      "us_ground_cost_usd": 176.0,
-      "us_ground_one_way_min": 105,
-      "us_ground_notes": "2 adults + 2 kids (Amtrak 50% child fare) + SEPTA Airport Line; zero airport parking.",
-      "italy_rail_cost_usd": 201.0,
-      "italy_rail_min": 160,
-      "italy_rail_notes": "Arrival (BLQ\u2192Venice): $145 (~125m); Departure (Rome\u2192FCO): $56 (~35m).",
-      "estimated_bag_fee_usd": 300.0,
-      "door_to_door_total_usd": 5980.0,
-      "per_person_avg_usd": 1495.0,
-      "outbound_door_to_door_min": 1265,
-      "return_door_to_door_min": 1284,
-      "price_score": 38.6,
-      "family_comfort_score": 28.9,
-      "overall_score": 34.2,
-      "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+63% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
-      "badges": [
-        "Exact Dates (Jun 6\u201317)",
-        "Open-Jaw",
-        "Amtrak from Lancaster"
-      ],
-      "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
-        "min_seen_usd": 5980.0,
-        "max_seen_usd": 5980.0,
-        "delta_from_min_usd": 0.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($5,980)",
-        "points": [
-          {
-            "date": "2026-12-12",
-            "d2d_usd": 5980.0,
-            "airfare_usd": 5303.0
-          }
-        ]
-      },
-      "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
-        "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
-        "historical_low_airfare_4pax": 2498,
-        "historical_typical_airfare_4pax": 3248,
-        "historical_high_airfare_4pax": 4212,
-        "pct_vs_historical_typical": 63.3,
-        "vs_historical_label": "Above Historical Avg (+63% vs $3,248 typical)",
-        "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
-    },
-    {
-      "itinerary_id": "itin_serp_PHL_BLQ_FCO_2027-06-06_2",
-      "rank": 17,
-      "offer": {
-        "offer_id": "serp_PHL_BLQ_FCO_2027-06-06_2",
-        "provider": "serpapi_google_flights",
-        "is_simulated": false,
-        "origin_airport": "PHL",
-        "arrive_italy_airport": "BLQ",
-        "depart_italy_airport": "FCO",
-        "return_airport": "PHL",
-        "depart_date": "2027-06-06",
-        "return_date": "2027-06-17",
-        "date_label": "Exact Itinerary (Sun Jun 6 \u2013 Thu Jun 17)",
-        "airline": "Discover Airlines / Lufthansa",
-        "is_open_jaw": true,
-        "outbound_stops": 1,
-        "return_stops": 1,
-        "outbound_duration_min": 885,
-        "return_duration_min": 991,
-        "max_layover_min": 325,
-        "min_layover_min": 325,
-        "airfare_total_usd": 5394.0,
-        "fare_class": "ECONOMY",
-        "bags_included": false,
-        "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20PHL%20to%20BLQ%20on%202027-06-06%20and%20from%20FCO%20to%20PHL%20on%202027-06-17%20for%202%20adults%20and%202%20children",
-        "notes": "Live Google Flights price via SerpApi."
-      },
-      "trip_days": 11,
-      "us_ground_mode": "train",
-      "us_ground_label": "Amtrak Keystone (LNC \u2192 30th St) + SEPTA Airport Line",
-      "us_ground_cost_usd": 176.0,
-      "us_ground_one_way_min": 105,
-      "us_ground_notes": "2 adults + 2 kids (Amtrak 50% child fare) + SEPTA Airport Line; zero airport parking.",
-      "italy_rail_cost_usd": 201.0,
-      "italy_rail_min": 160,
-      "italy_rail_notes": "Arrival (BLQ\u2192Venice): $145 (~125m); Departure (Rome\u2192FCO): $56 (~35m).",
-      "estimated_bag_fee_usd": 300.0,
-      "door_to_door_total_usd": 6071.0,
-      "per_person_avg_usd": 1517.75,
-      "outbound_door_to_door_min": 1235,
-      "return_door_to_door_min": 1251,
-      "price_score": 37.2,
-      "family_comfort_score": 30.6,
-      "overall_score": 34.2,
-      "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+66% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
-      "badges": [
-        "Exact Dates (Jun 6\u201317)",
-        "Open-Jaw",
-        "Amtrak from Lancaster"
-      ],
-      "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
-        "min_seen_usd": 5980.0,
-        "max_seen_usd": 5980.0,
-        "delta_from_min_usd": 91.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($5,980)",
-        "points": [
-          {
-            "date": "2026-12-12",
-            "d2d_usd": 5980.0,
-            "airfare_usd": 5303.0
-          }
-        ]
-      },
-      "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
-        "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
-        "historical_low_airfare_4pax": 2498,
-        "historical_typical_airfare_4pax": 3248,
-        "historical_high_airfare_4pax": 4212,
-        "pct_vs_historical_typical": 66.1,
-        "vs_historical_label": "Above Historical Avg (+66% vs $3,248 typical)",
-        "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
+      "is_flagged": false,
+      "scenario_key": "BWI->VCE/FCO->BWI|2027-06-06|2027-06-17|Delta"
     },
     {
       "itinerary_id": "itin_serp_BWI_VCE_FCO_2027-06-06_0",
-      "rank": 18,
+      "rank": 13,
       "offer": {
         "offer_id": "serp_BWI_VCE_FCO_2027-06-06_0",
         "provider": "serpapi_google_flights",
@@ -1560,35 +1231,40 @@
       "per_person_avg_usd": 1795.0,
       "outbound_door_to_door_min": 1030,
       "return_door_to_door_min": 1113,
-      "price_score": 19.7,
+      "price_score": 21.4,
       "family_comfort_score": 50.5,
-      "overall_score": 33.6,
+      "overall_score": 34.5,
       "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+102% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
+      "recommendation_reason": "Wait: Above Historical Avg (+102% vs $3,248 typical). Airlines typically hold high June fares 174d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Exact VCE\u2192FCO Match",
         "Open-Jaw"
       ],
       "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
+        "status": "At Tracked Low",
+        "tracked_days": 2,
         "min_seen_usd": 7180.0,
         "max_seen_usd": 7180.0,
         "delta_from_min_usd": 0.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($7,180)",
+        "delta_from_prev_usd": 0.0,
+        "summary": "At 2d low ($7,180; high $7,180)",
         "points": [
           {
             "date": "2026-12-12",
+            "d2d_usd": 7180.0,
+            "airfare_usd": 6572.0
+          },
+          {
+            "date": "2026-12-14",
             "d2d_usd": 7180.0,
             "airfare_usd": 6572.0
           }
         ]
       },
       "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
+        "days_until_departure": 174,
+        "booking_phase": "Early Window (174d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
         "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
         "historical_low_airfare_4pax": 2498,
         "historical_typical_airfare_4pax": 3248,
@@ -1596,11 +1272,13 @@
         "pct_vs_historical_typical": 102.3,
         "vs_historical_label": "Above Historical Avg (+102% vs $3,248 typical)",
         "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
+      },
+      "is_flagged": false,
+      "scenario_key": "BWI->VCE/FCO->BWI|2027-06-06|2027-06-17|Delta"
     },
     {
       "itinerary_id": "itin_serp_BWI_VCE_FCO_2027-06-06_2",
-      "rank": 19,
+      "rank": 14,
       "offer": {
         "offer_id": "serp_BWI_VCE_FCO_2027-06-06_2",
         "provider": "serpapi_google_flights",
@@ -1640,35 +1318,40 @@
       "per_person_avg_usd": 1869.75,
       "outbound_door_to_door_min": 940,
       "return_door_to_door_min": 1012,
-      "price_score": 15.0,
+      "price_score": 17.0,
       "family_comfort_score": 55.8,
-      "overall_score": 33.4,
+      "overall_score": 34.5,
       "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+112% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
+      "recommendation_reason": "Wait: Above Historical Avg (+112% vs $3,248 typical). Airlines typically hold high June fares 174d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Exact VCE\u2192FCO Match",
         "Open-Jaw"
       ],
       "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
+        "status": "Up $299",
+        "tracked_days": 2,
         "min_seen_usd": 7180.0,
         "max_seen_usd": 7180.0,
         "delta_from_min_usd": 299.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($7,180)",
+        "delta_from_prev_usd": 299.0,
+        "summary": "Up $299 today (low $7,180 / high $7,180)",
         "points": [
           {
             "date": "2026-12-12",
+            "d2d_usd": 7180.0,
+            "airfare_usd": 6572.0
+          },
+          {
+            "date": "2026-12-14",
             "d2d_usd": 7180.0,
             "airfare_usd": 6572.0
           }
         ]
       },
       "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
+        "days_until_departure": 174,
+        "booking_phase": "Early Window (174d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
         "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
         "historical_low_airfare_4pax": 2498,
         "historical_typical_airfare_4pax": 3248,
@@ -1676,11 +1359,13 @@
         "pct_vs_historical_typical": 111.5,
         "vs_historical_label": "Above Historical Avg (+112% vs $3,248 typical)",
         "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
+      },
+      "is_flagged": false,
+      "scenario_key": "BWI->VCE/FCO->BWI|2027-06-06|2027-06-17|British Airways"
     },
     {
       "itinerary_id": "itin_serp_PHL_MXP_FCO_2027-06-06_0",
-      "rank": 20,
+      "rank": 15,
       "offer": {
         "offer_id": "serp_PHL_MXP_FCO_2027-06-06_0",
         "provider": "serpapi_google_flights",
@@ -1720,35 +1405,40 @@
       "per_person_avg_usd": 1667.0,
       "outbound_door_to_door_min": 1195,
       "return_door_to_door_min": 1105,
-      "price_score": 27.8,
+      "price_score": 29.0,
       "family_comfort_score": 39.8,
-      "overall_score": 33.2,
+      "overall_score": 33.9,
       "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+83% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
+      "recommendation_reason": "Wait: Above Historical Avg (+83% vs $3,248 typical). Airlines typically hold high June fares 174d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw",
         "Amtrak from Lancaster"
       ],
       "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
+        "status": "At Tracked Low",
+        "tracked_days": 2,
         "min_seen_usd": 6668.0,
         "max_seen_usd": 6668.0,
         "delta_from_min_usd": 0.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($6,668)",
+        "delta_from_prev_usd": 0.0,
+        "summary": "At 2d low ($6,668; high $6,668)",
         "points": [
           {
             "date": "2026-12-12",
+            "d2d_usd": 6668.0,
+            "airfare_usd": 5931.0
+          },
+          {
+            "date": "2026-12-14",
             "d2d_usd": 6668.0,
             "airfare_usd": 5931.0
           }
         ]
       },
       "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
+        "days_until_departure": 174,
+        "booking_phase": "Early Window (174d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
         "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
         "historical_low_airfare_4pax": 2498,
         "historical_typical_airfare_4pax": 3248,
@@ -1756,11 +1446,13 @@
         "pct_vs_historical_typical": 82.6,
         "vs_historical_label": "Above Historical Avg (+83% vs $3,248 typical)",
         "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
+      },
+      "is_flagged": false,
+      "scenario_key": "PHL->MXP/FCO->PHL|2027-06-06|2027-06-17|British Airways"
     },
     {
       "itinerary_id": "itin_serp_PHL_MXP_FCO_2027-06-06_1",
-      "rank": 21,
+      "rank": 16,
       "offer": {
         "offer_id": "serp_PHL_MXP_FCO_2027-06-06_1",
         "provider": "serpapi_google_flights",
@@ -1800,35 +1492,40 @@
       "per_person_avg_usd": 1672.5,
       "outbound_door_to_door_min": 1210,
       "return_door_to_door_min": 1122,
-      "price_score": 27.4,
+      "price_score": 28.7,
       "family_comfort_score": 38.9,
-      "overall_score": 32.6,
+      "overall_score": 33.3,
       "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+83% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
+      "recommendation_reason": "Wait: Above Historical Avg (+83% vs $3,248 typical). Airlines typically hold high June fares 174d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw",
         "Amtrak from Lancaster"
       ],
       "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
+        "status": "Steady",
+        "tracked_days": 2,
         "min_seen_usd": 6668.0,
         "max_seen_usd": 6668.0,
         "delta_from_min_usd": 22.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($6,668)",
+        "delta_from_prev_usd": 22.0,
+        "summary": "Steady over 2d (low $6,668 / high $6,668)",
         "points": [
           {
             "date": "2026-12-12",
+            "d2d_usd": 6668.0,
+            "airfare_usd": 5931.0
+          },
+          {
+            "date": "2026-12-14",
             "d2d_usd": 6668.0,
             "airfare_usd": 5931.0
           }
         ]
       },
       "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
+        "days_until_departure": 174,
+        "booking_phase": "Early Window (174d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
         "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
         "historical_low_airfare_4pax": 2498,
         "historical_typical_airfare_4pax": 3248,
@@ -1836,11 +1533,183 @@
         "pct_vs_historical_typical": 83.3,
         "vs_historical_label": "Above Historical Avg (+83% vs $3,248 typical)",
         "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
+      },
+      "is_flagged": false,
+      "scenario_key": "PHL->MXP/FCO->PHL|2027-06-06|2027-06-17|Air Canada"
+    },
+    {
+      "itinerary_id": "itin_serp_PHL_VCE_FCO_2027-06-06_2",
+      "rank": 17,
+      "offer": {
+        "offer_id": "serp_PHL_VCE_FCO_2027-06-06_2",
+        "provider": "serpapi_google_flights",
+        "is_simulated": false,
+        "origin_airport": "PHL",
+        "arrive_italy_airport": "VCE",
+        "depart_italy_airport": "FCO",
+        "return_airport": "PHL",
+        "depart_date": "2027-06-06",
+        "return_date": "2027-06-17",
+        "date_label": "Exact Itinerary (Sun Jun 6 \u2013 Thu Jun 17)",
+        "airline": "Air Canada",
+        "is_open_jaw": true,
+        "outbound_stops": 1,
+        "return_stops": 1,
+        "outbound_duration_min": 965,
+        "return_duration_min": 1080,
+        "max_layover_min": 367,
+        "min_layover_min": 367,
+        "airfare_total_usd": 6216.0,
+        "fare_class": "ECONOMY",
+        "bags_included": false,
+        "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20PHL%20to%20VCE%20on%202027-06-06%20and%20from%20FCO%20to%20PHL%20on%202027-06-17%20for%202%20adults%20and%202%20children",
+        "notes": "Live Google Flights price via SerpApi."
+      },
+      "trip_days": 11,
+      "us_ground_mode": "train",
+      "us_ground_label": "Amtrak Keystone (LNC \u2192 30th St) + SEPTA Airport Line",
+      "us_ground_cost_usd": 176.0,
+      "us_ground_one_way_min": 105,
+      "us_ground_notes": "2 adults + 2 kids (Amtrak 50% child fare) + SEPTA Airport Line; zero airport parking.",
+      "italy_rail_cost_usd": 124.0,
+      "italy_rail_min": 80,
+      "italy_rail_notes": "Arrival (VCE\u2192Venice): $68 (~45m); Departure (Rome\u2192FCO): $56 (~35m).",
+      "estimated_bag_fee_usd": 300.0,
+      "door_to_door_total_usd": 6816.0,
+      "per_person_avg_usd": 1704.0,
+      "outbound_door_to_door_min": 1235,
+      "return_door_to_door_min": 1340,
+      "price_score": 26.8,
+      "family_comfort_score": 36.5,
+      "overall_score": 31.2,
+      "recommendation": "WAIT",
+      "recommendation_reason": "Wait: Above Historical Avg (+91% vs $3,248 typical). Airlines typically hold high June fares 174d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
+      "badges": [
+        "Exact Dates (Jun 6\u201317)",
+        "Exact VCE\u2192FCO Match",
+        "Open-Jaw",
+        "Amtrak from Lancaster"
+      ],
+      "price_trend": {
+        "status": "Baseline (Day 1)",
+        "tracked_days": 1,
+        "min_seen_usd": 6775.0,
+        "max_seen_usd": 6775.0,
+        "delta_from_min_usd": 41.0,
+        "delta_from_prev_usd": null,
+        "summary": "Day 1 baseline ($6,775)",
+        "points": [
+          {
+            "date": "2026-12-14",
+            "d2d_usd": 6775.0,
+            "airfare_usd": 6175.0
+          }
+        ]
+      },
+      "buy_timing": {
+        "days_until_departure": 174,
+        "booking_phase": "Early Window (174d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
+        "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
+        "historical_low_airfare_4pax": 2498,
+        "historical_typical_airfare_4pax": 3248,
+        "historical_high_airfare_4pax": 4212,
+        "pct_vs_historical_typical": 91.4,
+        "vs_historical_label": "Above Historical Avg (+91% vs $3,248 typical)",
+        "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
+      },
+      "is_flagged": false,
+      "scenario_key": "PHL->VCE/FCO->PHL|2027-06-06|2027-06-17|Air Canada"
+    },
+    {
+      "itinerary_id": "itin_serp_MDT_MXP_FCO_2027-06-06_2",
+      "rank": 18,
+      "offer": {
+        "offer_id": "serp_MDT_MXP_FCO_2027-06-06_2",
+        "provider": "serpapi_google_flights",
+        "is_simulated": false,
+        "origin_airport": "MDT",
+        "arrive_italy_airport": "MXP",
+        "depart_italy_airport": "FCO",
+        "return_airport": "MDT",
+        "depart_date": "2027-06-06",
+        "return_date": "2027-06-17",
+        "date_label": "Exact Itinerary (Sun Jun 6 \u2013 Thu Jun 17)",
+        "airline": "American",
+        "is_open_jaw": true,
+        "outbound_stops": 1,
+        "return_stops": 1,
+        "outbound_duration_min": 825,
+        "return_duration_min": 924,
+        "max_layover_min": 285,
+        "min_layover_min": 285,
+        "airfare_total_usd": 6228.0,
+        "fare_class": "ECONOMY",
+        "bags_included": false,
+        "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20MDT%20to%20MXP%20on%202027-06-06%20and%20from%20FCO%20to%20MDT%20on%202027-06-17%20for%202%20adults%20and%202%20children",
+        "notes": "Live Google Flights price via SerpApi."
+      },
+      "trip_days": 11,
+      "us_ground_mode": "drive",
+      "us_ground_label": "Drive from Lancaster + MDT Long-Term Parking",
+      "us_ground_cost_usd": 186.0,
+      "us_ground_one_way_min": 45,
+      "us_ground_notes": "Short drive (~36 mi each way), easy terminal with kids ages 6 & 9.",
+      "italy_rail_cost_usd": 261.0,
+      "italy_rail_min": 250,
+      "italy_rail_notes": "Arrival (MXP\u2192Venice): $205 (~215m); Departure (Rome\u2192FCO): $56 (~35m).",
+      "estimated_bag_fee_usd": 300.0,
+      "door_to_door_total_usd": 6975.0,
+      "per_person_avg_usd": 1743.75,
+      "outbound_door_to_door_min": 1205,
+      "return_door_to_door_min": 1124,
+      "price_score": 24.5,
+      "family_comfort_score": 39.0,
+      "overall_score": 31.0,
+      "recommendation": "WAIT",
+      "recommendation_reason": "Wait: Above Historical Avg (+92% vs $3,248 typical). Airlines typically hold high June fares 174d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
+      "badges": [
+        "Exact Dates (Jun 6\u201317)",
+        "Open-Jaw",
+        "45m Drive"
+      ],
+      "price_trend": {
+        "status": "Up $588",
+        "tracked_days": 2,
+        "min_seen_usd": 6387.0,
+        "max_seen_usd": 6387.0,
+        "delta_from_min_usd": 588.0,
+        "delta_from_prev_usd": 588.0,
+        "summary": "Up $588 today (low $6,387 / high $6,387)",
+        "points": [
+          {
+            "date": "2026-12-12",
+            "d2d_usd": 6387.0,
+            "airfare_usd": 5640.0
+          },
+          {
+            "date": "2026-12-14",
+            "d2d_usd": 6387.0,
+            "airfare_usd": 5640.0
+          }
+        ]
+      },
+      "buy_timing": {
+        "days_until_departure": 174,
+        "booking_phase": "Early Window (174d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
+        "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
+        "historical_low_airfare_4pax": 2498,
+        "historical_typical_airfare_4pax": 3248,
+        "historical_high_airfare_4pax": 4212,
+        "pct_vs_historical_typical": 91.7,
+        "vs_historical_label": "Above Historical Avg (+92% vs $3,248 typical)",
+        "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
+      },
+      "is_flagged": false,
+      "scenario_key": "MDT->MXP/FCO->MDT|2027-06-06|2027-06-17|American"
     },
     {
       "itinerary_id": "itin_serp_BWI_MXP_FCO_2027-06-06_0",
-      "rank": 22,
+      "rank": 19,
       "offer": {
         "offer_id": "serp_BWI_MXP_FCO_2027-06-06_0",
         "provider": "serpapi_google_flights",
@@ -1860,7 +1729,7 @@
         "return_duration_min": 862,
         "max_layover_min": 165,
         "min_layover_min": 165,
-        "airfare_total_usd": 5680.0,
+        "airfare_total_usd": 6006.0,
         "fare_class": "ECONOMY",
         "bags_included": false,
         "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20BWI%20to%20MXP%20on%202027-06-06%20and%20from%20FCO%20to%20BWI%20on%202027-06-17%20for%202%20adults%20and%202%20children",
@@ -1876,130 +1745,57 @@
       "italy_rail_min": 250,
       "italy_rail_notes": "Arrival (MXP\u2192Venice): $205 (~215m); Departure (Rome\u2192FCO): $56 (~35m).",
       "estimated_bag_fee_usd": 300.0,
-      "door_to_door_total_usd": 6425.0,
-      "per_person_avg_usd": 1606.25,
+      "door_to_door_total_usd": 6751.0,
+      "per_person_avg_usd": 1687.75,
       "outbound_door_to_door_min": 1195,
       "return_door_to_door_min": 1107,
-      "price_score": 31.6,
+      "price_score": 27.8,
       "family_comfort_score": 31.7,
-      "overall_score": 31.6,
+      "overall_score": 29.6,
       "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+75% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
+      "recommendation_reason": "Wait: Above Historical Avg (+85% vs $3,248 typical). Airlines typically hold high June fares 174d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw"
       ],
       "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
+        "status": "Up $326",
+        "tracked_days": 2,
         "min_seen_usd": 6425.0,
-        "max_seen_usd": 6425.0,
-        "delta_from_min_usd": 0.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($6,425)",
+        "max_seen_usd": 6751.0,
+        "delta_from_min_usd": 326.0,
+        "delta_from_prev_usd": 326.0,
+        "summary": "Up $326 today (low $6,425 / high $6,751)",
         "points": [
           {
             "date": "2026-12-12",
             "d2d_usd": 6425.0,
             "airfare_usd": 5680.0
-          }
-        ]
-      },
-      "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
-        "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
-        "historical_low_airfare_4pax": 2498,
-        "historical_typical_airfare_4pax": 3248,
-        "historical_high_airfare_4pax": 4212,
-        "pct_vs_historical_typical": 74.9,
-        "vs_historical_label": "Above Historical Avg (+75% vs $3,248 typical)",
-        "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
-    },
-    {
-      "itinerary_id": "itin_serp_PHL_BLQ_FCO_2027-06-06_1",
-      "rank": 23,
-      "offer": {
-        "offer_id": "serp_PHL_BLQ_FCO_2027-06-06_1",
-        "provider": "serpapi_google_flights",
-        "is_simulated": false,
-        "origin_airport": "PHL",
-        "arrive_italy_airport": "BLQ",
-        "depart_italy_airport": "FCO",
-        "return_airport": "PHL",
-        "depart_date": "2027-06-06",
-        "return_date": "2027-06-17",
-        "date_label": "Exact Itinerary (Sun Jun 6 \u2013 Thu Jun 17)",
-        "airline": "British Airways",
-        "is_open_jaw": true,
-        "outbound_stops": 1,
-        "return_stops": 1,
-        "outbound_duration_min": 1115,
-        "return_duration_min": 1248,
-        "max_layover_min": 550,
-        "min_layover_min": 550,
-        "airfare_total_usd": 5303.0,
-        "fare_class": "ECONOMY",
-        "bags_included": false,
-        "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20PHL%20to%20BLQ%20on%202027-06-06%20and%20from%20FCO%20to%20PHL%20on%202027-06-17%20for%202%20adults%20and%202%20children",
-        "notes": "Live Google Flights price via SerpApi."
-      },
-      "trip_days": 11,
-      "us_ground_mode": "train",
-      "us_ground_label": "Amtrak Keystone (LNC \u2192 30th St) + SEPTA Airport Line",
-      "us_ground_cost_usd": 176.0,
-      "us_ground_one_way_min": 105,
-      "us_ground_notes": "2 adults + 2 kids (Amtrak 50% child fare) + SEPTA Airport Line; zero airport parking.",
-      "italy_rail_cost_usd": 201.0,
-      "italy_rail_min": 160,
-      "italy_rail_notes": "Arrival (BLQ\u2192Venice): $145 (~125m); Departure (Rome\u2192FCO): $56 (~35m).",
-      "estimated_bag_fee_usd": 300.0,
-      "door_to_door_total_usd": 5980.0,
-      "per_person_avg_usd": 1495.0,
-      "outbound_door_to_door_min": 1465,
-      "return_door_to_door_min": 1508,
-      "price_score": 38.6,
-      "family_comfort_score": 17.1,
-      "overall_score": 28.9,
-      "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+63% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
-      "badges": [
-        "Exact Dates (Jun 6\u201317)",
-        "Open-Jaw",
-        "Amtrak from Lancaster"
-      ],
-      "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
-        "min_seen_usd": 5980.0,
-        "max_seen_usd": 5980.0,
-        "delta_from_min_usd": 0.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($5,980)",
-        "points": [
+          },
           {
-            "date": "2026-12-12",
-            "d2d_usd": 5980.0,
-            "airfare_usd": 5303.0
+            "date": "2026-12-14",
+            "d2d_usd": 6751.0,
+            "airfare_usd": 6006.0
           }
         ]
       },
       "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
+        "days_until_departure": 174,
+        "booking_phase": "Early Window (174d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
         "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
         "historical_low_airfare_4pax": 2498,
         "historical_typical_airfare_4pax": 3248,
         "historical_high_airfare_4pax": 4212,
-        "pct_vs_historical_typical": 63.3,
-        "vs_historical_label": "Above Historical Avg (+63% vs $3,248 typical)",
+        "pct_vs_historical_typical": 84.9,
+        "vs_historical_label": "Above Historical Avg (+85% vs $3,248 typical)",
         "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
+      },
+      "is_flagged": false,
+      "scenario_key": "BWI->MXP/FCO->BWI|2027-06-06|2027-06-17|Icelandair"
     },
     {
       "itinerary_id": "itin_serp_BWI_MXP_FCO_2027-06-06_1",
-      "rank": 24,
+      "rank": 20,
       "offer": {
         "offer_id": "serp_BWI_MXP_FCO_2027-06-06_1",
         "provider": "serpapi_google_flights",
@@ -2039,34 +1835,39 @@
       "per_person_avg_usd": 1779.25,
       "outbound_door_to_door_min": 1140,
       "return_door_to_door_min": 1045,
-      "price_score": 20.7,
+      "price_score": 22.4,
       "family_comfort_score": 35.0,
-      "overall_score": 27.1,
+      "overall_score": 28.1,
       "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+96% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
+      "recommendation_reason": "Wait: Above Historical Avg (+96% vs $3,248 typical). Airlines typically hold high June fares 174d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw"
       ],
       "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
+        "status": "Up $692",
+        "tracked_days": 2,
         "min_seen_usd": 6425.0,
-        "max_seen_usd": 6425.0,
+        "max_seen_usd": 6751.0,
         "delta_from_min_usd": 692.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($6,425)",
+        "delta_from_prev_usd": 692.0,
+        "summary": "Up $692 today (low $6,425 / high $6,751)",
         "points": [
           {
             "date": "2026-12-12",
             "d2d_usd": 6425.0,
             "airfare_usd": 5680.0
+          },
+          {
+            "date": "2026-12-14",
+            "d2d_usd": 6751.0,
+            "airfare_usd": 6006.0
           }
         ]
       },
       "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
+        "days_until_departure": 174,
+        "booking_phase": "Early Window (174d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
         "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
         "historical_low_airfare_4pax": 2498,
         "historical_typical_airfare_4pax": 3248,
@@ -2074,11 +1875,13 @@
         "pct_vs_historical_typical": 96.2,
         "vs_historical_label": "Above Historical Avg (+96% vs $3,248 typical)",
         "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
+      },
+      "is_flagged": false,
+      "scenario_key": "BWI->MXP/FCO->BWI|2027-06-06|2027-06-17|Delta"
     },
     {
       "itinerary_id": "itin_serp_MDT_MXP_FCO_2027-06-06_1",
-      "rank": 25,
+      "rank": 21,
       "offer": {
         "offer_id": "serp_MDT_MXP_FCO_2027-06-06_1",
         "provider": "serpapi_google_flights",
@@ -2118,35 +1921,40 @@
       "per_person_avg_usd": 1743.75,
       "outbound_door_to_door_min": 1429,
       "return_door_to_door_min": 1374,
-      "price_score": 22.9,
+      "price_score": 24.5,
       "family_comfort_score": 25.8,
-      "overall_score": 24.2,
+      "overall_score": 25.1,
       "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+92% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
+      "recommendation_reason": "Wait: Above Historical Avg (+92% vs $3,248 typical). Airlines typically hold high June fares 174d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw",
         "45m Drive"
       ],
       "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
+        "status": "Up $588",
+        "tracked_days": 2,
         "min_seen_usd": 6387.0,
         "max_seen_usd": 6387.0,
         "delta_from_min_usd": 588.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($6,387)",
+        "delta_from_prev_usd": 588.0,
+        "summary": "Up $588 today (low $6,387 / high $6,387)",
         "points": [
           {
             "date": "2026-12-12",
+            "d2d_usd": 6387.0,
+            "airfare_usd": 5640.0
+          },
+          {
+            "date": "2026-12-14",
             "d2d_usd": 6387.0,
             "airfare_usd": 5640.0
           }
         ]
       },
       "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
+        "days_until_departure": 174,
+        "booking_phase": "Early Window (174d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
         "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
         "historical_low_airfare_4pax": 2498,
         "historical_typical_airfare_4pax": 3248,
@@ -2154,17 +1962,19 @@
         "pct_vs_historical_typical": 91.7,
         "vs_historical_label": "Above Historical Avg (+92% vs $3,248 typical)",
         "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
+      },
+      "is_flagged": false,
+      "scenario_key": "MDT->MXP/FCO->MDT|2027-06-06|2027-06-17|American"
     },
     {
-      "itinerary_id": "itin_serp_BWI_BLQ_FCO_2027-06-06_0",
-      "rank": 26,
+      "itinerary_id": "itin_serp_BWI_MXP_FCO_2027-06-06_2",
+      "rank": 22,
       "offer": {
-        "offer_id": "serp_BWI_BLQ_FCO_2027-06-06_0",
+        "offer_id": "serp_BWI_MXP_FCO_2027-06-06_2",
         "provider": "serpapi_google_flights",
         "is_simulated": false,
         "origin_airport": "BWI",
-        "arrive_italy_airport": "BLQ",
+        "arrive_italy_airport": "MXP",
         "depart_italy_airport": "FCO",
         "return_airport": "BWI",
         "depart_date": "2027-06-06",
@@ -2174,14 +1984,14 @@
         "is_open_jaw": true,
         "outbound_stops": 1,
         "return_stops": 1,
-        "outbound_duration_min": 1120,
-        "return_duration_min": 1254,
-        "max_layover_min": 540,
-        "min_layover_min": 540,
-        "airfare_total_usd": 5619.0,
+        "outbound_duration_min": 760,
+        "return_duration_min": 851,
+        "max_layover_min": 190,
+        "min_layover_min": 190,
+        "airfare_total_usd": 6871.0,
         "fare_class": "ECONOMY",
         "bags_included": false,
-        "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20BWI%20to%20BLQ%20on%202027-06-06%20and%20from%20FCO%20to%20BWI%20on%202027-06-17%20for%202%20adults%20and%202%20children",
+        "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20BWI%20to%20MXP%20on%202027-06-06%20and%20from%20FCO%20to%20BWI%20on%202027-06-17%20for%202%20adults%20and%202%20children",
         "notes": "Live Google Flights price via SerpApi."
       },
       "trip_days": 11,
@@ -2190,129 +2000,57 @@
       "us_ground_cost_usd": 184.0,
       "us_ground_one_way_min": 90,
       "us_ground_notes": "Fuel (~78 mi each way) + BWI Long-Term lot ($12/day).",
-      "italy_rail_cost_usd": 201.0,
-      "italy_rail_min": 160,
-      "italy_rail_notes": "Arrival (BLQ\u2192Venice): $145 (~125m); Departure (Rome\u2192FCO): $56 (~35m).",
+      "italy_rail_cost_usd": 261.0,
+      "italy_rail_min": 250,
+      "italy_rail_notes": "Arrival (MXP\u2192Venice): $205 (~215m); Departure (Rome\u2192FCO): $56 (~35m).",
       "estimated_bag_fee_usd": 300.0,
-      "door_to_door_total_usd": 6304.0,
-      "per_person_avg_usd": 1576.0,
-      "outbound_door_to_door_min": 1455,
-      "return_door_to_door_min": 1499,
-      "price_score": 33.5,
-      "family_comfort_score": 9.6,
-      "overall_score": 22.7,
+      "door_to_door_total_usd": 7616.0,
+      "per_person_avg_usd": 1904.0,
+      "outbound_door_to_door_min": 1185,
+      "return_door_to_door_min": 1096,
+      "price_score": 15.0,
+      "family_comfort_score": 32.3,
+      "overall_score": 22.8,
       "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+73% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
+      "recommendation_reason": "Wait: Above Historical Avg (+112% vs $3,248 typical). Airlines typically hold high June fares 174d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
       "badges": [
         "Exact Dates (Jun 6\u201317)",
         "Open-Jaw"
       ],
       "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
-        "min_seen_usd": 6304.0,
-        "max_seen_usd": 6304.0,
-        "delta_from_min_usd": 0.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($6,304)",
+        "status": "Up $1,191",
+        "tracked_days": 2,
+        "min_seen_usd": 6425.0,
+        "max_seen_usd": 6751.0,
+        "delta_from_min_usd": 1191.0,
+        "delta_from_prev_usd": 1191.0,
+        "summary": "Up $1,191 today (low $6,425 / high $6,751)",
         "points": [
           {
             "date": "2026-12-12",
-            "d2d_usd": 6304.0,
-            "airfare_usd": 5619.0
+            "d2d_usd": 6425.0,
+            "airfare_usd": 5680.0
+          },
+          {
+            "date": "2026-12-14",
+            "d2d_usd": 6751.0,
+            "airfare_usd": 6006.0
           }
         ]
       },
       "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
+        "days_until_departure": 174,
+        "booking_phase": "Early Window (174d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
         "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
         "historical_low_airfare_4pax": 2498,
         "historical_typical_airfare_4pax": 3248,
         "historical_high_airfare_4pax": 4212,
-        "pct_vs_historical_typical": 73.0,
-        "vs_historical_label": "Above Historical Avg (+73% vs $3,248 typical)",
+        "pct_vs_historical_typical": 111.5,
+        "vs_historical_label": "Above Historical Avg (+112% vs $3,248 typical)",
         "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
-    },
-    {
-      "itinerary_id": "itin_serp_BWI_BLQ_FCO_2027-06-06_1",
-      "rank": 27,
-      "offer": {
-        "offer_id": "serp_BWI_BLQ_FCO_2027-06-06_1",
-        "provider": "serpapi_google_flights",
-        "is_simulated": false,
-        "origin_airport": "BWI",
-        "arrive_italy_airport": "BLQ",
-        "depart_italy_airport": "FCO",
-        "return_airport": "BWI",
-        "depart_date": "2027-06-06",
-        "return_date": "2027-06-17",
-        "date_label": "Exact Itinerary (Sun Jun 6 \u2013 Thu Jun 17)",
-        "airline": "British Airways",
-        "is_open_jaw": true,
-        "outbound_stops": 1,
-        "return_stops": 1,
-        "outbound_duration_min": 1385,
-        "return_duration_min": 1551,
-        "max_layover_min": 820,
-        "min_layover_min": 820,
-        "airfare_total_usd": 5979.0,
-        "fare_class": "ECONOMY",
-        "bags_included": false,
-        "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20BWI%20to%20BLQ%20on%202027-06-06%20and%20from%20FCO%20to%20BWI%20on%202027-06-17%20for%202%20adults%20and%202%20children",
-        "notes": "Live Google Flights price via SerpApi."
       },
-      "trip_days": 11,
-      "us_ground_mode": "drive",
-      "us_ground_label": "Drive from Lancaster + BWI Long-Term Parking",
-      "us_ground_cost_usd": 184.0,
-      "us_ground_one_way_min": 90,
-      "us_ground_notes": "Fuel (~78 mi each way) + BWI Long-Term lot ($12/day).",
-      "italy_rail_cost_usd": 201.0,
-      "italy_rail_min": 160,
-      "italy_rail_notes": "Arrival (BLQ\u2192Venice): $145 (~125m); Departure (Rome\u2192FCO): $56 (~35m).",
-      "estimated_bag_fee_usd": 300.0,
-      "door_to_door_total_usd": 6664.0,
-      "per_person_avg_usd": 1666.0,
-      "outbound_door_to_door_min": 1720,
-      "return_door_to_door_min": 1796,
-      "price_score": 27.8,
-      "family_comfort_score": 0.0,
-      "overall_score": 15.3,
-      "recommendation": "WAIT",
-      "recommendation_reason": "Wait: Above Historical Avg (+84% vs $3,248 typical). Airlines typically hold high June fares 175d out; target buying between Feb 1 and Mar 23, 2027 when winter/spring Europe sales launch.",
-      "badges": [
-        "Exact Dates (Jun 6\u201317)",
-        "Open-Jaw"
-      ],
-      "price_trend": {
-        "status": "Baseline (Day 1)",
-        "tracked_days": 1,
-        "min_seen_usd": 6304.0,
-        "max_seen_usd": 6304.0,
-        "delta_from_min_usd": 360.0,
-        "delta_from_prev_usd": null,
-        "summary": "Day 1 baseline ($6,304)",
-        "points": [
-          {
-            "date": "2026-12-12",
-            "d2d_usd": 6304.0,
-            "airfare_usd": 5619.0
-          }
-        ]
-      },
-      "buy_timing": {
-        "days_until_departure": 175,
-        "booking_phase": "Early Window (175d out \u2014 winter sales usually drop fares in Feb\u2013Mar)",
-        "best_buy_window": "Feb 1 \u2013 Mar 23, 2027 (75\u2013125d out)",
-        "historical_low_airfare_4pax": 2498,
-        "historical_typical_airfare_4pax": 3248,
-        "historical_high_airfare_4pax": 4212,
-        "pct_vs_historical_typical": 84.1,
-        "vs_historical_label": "Above Historical Avg (+84% vs $3,248 typical)",
-        "flight_date_seasonality": "Early June depart (avoids mid-June school-out surge) \u2022 Sun outbound (slight weekend premium) \u2022 Thu return (midweek savings)"
-      }
+      "is_flagged": false,
+      "scenario_key": "BWI->MXP/FCO->BWI|2027-06-06|2027-06-17|British Airways"
     }
   ],
   "history": [
@@ -2327,25 +2065,45 @@
         "PHL": 5980.0,
         "BWI": 6304.0
       }
+    },
+    {
+      "date": "2026-12-14",
+      "is_simulated": false,
+      "best_overall_usd": 3552.0,
+      "lowest_total_usd": 3552.0,
+      "by_hub": {
+        "EWR": 3552.0,
+        "PHL": 6668.0,
+        "MDT": 5970.0,
+        "BWI": 6751.0
+      }
     }
   ],
   "ai_briefing": {
-    "generated_at": "2026-12-13 05:04 UTC",
+    "generated_at": "2026-12-14 03:03 UTC",
     "model": "gemini-4-hydrogen",
     "grounded_with_search": false,
     "headline_verdict": "WAIT & WATCH",
-    "executive_summary": "Hold off on booking today and stay in Wait & Watch mode. While TAP Air Portugal out of Newark (EWR) currently sits under your $4,600 door-to-door budget\u2014ranging from $3,672 into Milan (MXP) to $4,191 into Venice (VCE)\u2014those low comfort scores reflect long airport-to-Venice rail transfers, tight connections, and likely add-on bag and seat fees for a family of four. Meanwhile, every PHL, BWI, MDT, and nonstop EWR legacy-carrier option is priced 24% to 79% above historical June averages ($5,676 to $7,180 door-to-door). Watch for post-holiday legacy sales in January-March, targeting under $4,600 door-to-door for EWR nonstop or convenient PHL/MDT/BWI 1-stop routes (or under $4,000 all-in including bags and seats to trigger a Strong Buy).",
-    "top_pick_rationale": "Among today's budget-compliant options, Rank 1 (TAP EWR->VCE / FCO->EWR at $4,191 door-to-door) is the cleanest trade-off because flying straight into Venice saves your 6- and 9-year-old from an exhausting extra 2-to-3.5-hour train slog from Bologna or Milan after an overnight flight. However, United's nonstop EWR->VCE / FCO->EWR (comfort score 79.9) or a 1-stop out of MDT/PHL remains far better for family logistics if winter sales bring those $5,676-$5,980 totals down toward $4,600.",
-    "target_buy_window_note": "At 175 days out from June 6, 2027 (and only Day 1-2 of baseline tracking), you are still ahead of the primary January-through-March booking sweet spot (roughly 90-150 days prior) when US and European legacy carriers typically release competitive early-summer transatlantic fares. Aim to lock in tickets between mid-January and late March if a low-stress PHL, MDT, BWI, or nonstop EWR itinerary drops to $4,600 or less door-to-door, and avoid waiting past April when 4-seat contiguous inventory for early June tightens sharply.",
+    "executive_summary": "Hold off on booking today. While TAP Air Portugal via Milan (MXP) dipped to a 2-day low of $3,552 door-to-door\u2014well below your $4,600 budget\u2014its 13.7 comfort score reflects a Lisbon layover plus a long Milan-to-Venice train transfer right after an overnight flight with ages 6 and 9. Meanwhile, high-comfort nonstop options to Venice from EWR and PHL are currently elevated ($5,813 to $6,778), with your flagged United EWR nonstop jumping $1,622 in the last 48 hours. Wait for United EWR-VCE or American PHL-VCE fares to pull back toward the $4,100\u2013$4,600 door-to-door zone unless you strictly prioritize the lowest possible price over travel-day ease.",
+    "top_pick_rationale": "If budget is king, Rank 1 TAP Air Portugal (EWR-MXP / FCO-EWR at $3,552 door-to-door) beats your $4,000 Strong Buy mark by nearly $450, though it demands an Amtrak trip to Newark, a 115-minute Lisbon connection each way, and $261 in Milan-to-Venice rail. For much smoother logistics from Lancaster with kids ages 6 and 9, watch Rank 4 (United EWR nonstop to Venice) or Rank 3 (American PHL nonstop via easy Amtrak Keystone + SEPTA access) to drop back from today's spike.",
+    "target_buy_window_note": "At 174 days out from June 6, 2027, you are ahead of the prime transatlantic summer sweet spot of roughly 3 to 5 months prior to departure (January through early March 2027). Post-holiday winter sales in January and February frequently refresh 4-seat economy inventory on East Coast-to-Italy seasonal nonstops (PHL-VCE and EWR-VCE). Set a firm buy trigger around $4,200\u2013$4,600 door-to-door for nonstops to Venice, and avoid waiting past mid-March 2027 so 4 adjacent seats do not sell out for early June.",
     "market_signals": [
-      "Live Google Search could not be queried in this session (no web search tool available), so these signals reflect today's tracked fare feed rather than real-time airline announcements.",
-      "TAP Air Portugal is aggressively undercutting the market out of EWR ($2,816-$3,472 airfare for 4, or -13% to +7% vs. historical June averages), making EWR the only hub currently meeting your $4,600 door-to-door ceiling.",
-      "Legacy carriers across PHL, BWI, MDT, and EWR (United, American, SWISS) remain at elevated early-release pricing (+24% to +79% above typical June norms, $5,676-$7,180 door-to-door), though United's seasonal EWR->VCE / FCO->EWR nonstop is already loaded on your exact dates at $5,813 door-to-door."
+      "Sharp short-term volatility on Newark nonstops: United EWR-VCE/FCO jumped +$1,622 since Dec 12 (from $4,191 to $5,813 door-to-door), a classic fare-bucket reset that often reverts within days or weeks.",
+      "Budget European carriers are discounting Milan/Rome open-jaw itineraries: TAP Air Portugal EWR-MXP/FCO-EWR dropped $120 to $3,552 (-17% below historical June averages), signaling competitive pressure on 1-stop summer capacity.",
+      "PHL and BWI/MDT hubs remain at opening baseline highs ($5,970\u2013$7,180 door-to-door), with American's seasonal PHL-VCE nonstop priced 50% above typical June averages."
     ],
     "family_gotchas": [
-      "Hidden TAP fee trap for 4 travelers: TAP's lowest Discount/Basic fares enforce a strict 8kg (17.6 lb) carry-on weight limit and exclude checked bags and advance seat selection\u2014paying to check bags and keep ages 6 and 9 seated next to parents round-trip can easily add $400-$600+ on top of the $3,672-$4,191 quote.",
-      "Tight 90-minute Lisbon (LIS) layovers on Rank 1 (EWR->VCE): Both outbound and return flights require clearing Schengen passport control in Lisbon with a 6- and 9-year-old, leaving very little margin if an inbound transatlantic or Italian leg is slightly delayed.",
-      "Post-red-eye train fatigue and hub friction: Ranks 2-4 (BLQ and MXP) look cheaper upfront ($3,672-$3,988) but require hauling luggage and tired kids onto airport shuttles and multi-hour Italian trains to reach Venice, on top of the Amtrak/ground trek from Lancaster to Newark."
+      "TAP Air Portugal's $2,696 base fare is typically Basic/Discount economy, which excludes checked bags, charges extra for advance seat selection to keep kids ages 6 and 9 next to parents, and strictly enforces an 8 kg (17.6 lb) carry-on weight limit.",
+      "Flying into Milan (MXP) instead of Venice (VCE) adds a Malpensa Express transfer into Milan Centrale plus a 2.5-to-3-hour high-speed train to Venice with luggage and jet-lagged kids on arrival morning.",
+      "Rank 10 (SWISS via Zurich at 85m layovers) and Rank 8 (MDT on American with 481m / 8-hour layovers) represent poor family value right now\u201485 minutes in Zurich with kids is tight for Schengen passport control, while 8-hour layovers exhaust young travelers."
+    ],
+    "flagged_assessments": [
+      {
+        "scenario_label": "Rank 4: United Nonstop (EWR->VCE / FCO->EWR)",
+        "verdict": "WAIT",
+        "current_door_to_door_usd": 5813,
+        "when_to_buy_advice": "Do not buy at today's $5,813 price, which is +24% above historical June averages after an abrupt $1,622 spike from $4,191 on Dec 12. Watch closely over the next 2 to 8 weeks (especially during January post-holiday fare sales) and pounce immediately if door-to-door drops back to $4,200\u2013$4,600 (roughly $3,500\u2013$3,900 airfare). From Lancaster, taking the Amtrak Keystone/Northeast Corridor ($295) to Newark Airport Station avoids I-78/Turnpike driving stress and multi-day parking fees while keeping kids rested for the nonstop overnight flight directly into Venice."
+      }
     ]
   }
 }

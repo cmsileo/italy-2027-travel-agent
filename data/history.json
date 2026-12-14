@@ -10,5 +10,17 @@
       "PHL": 5980.0,
       "BWI": 6304.0
     }
+  },
+  {
+    "date": "2026-12-14",
+    "is_simulated": false,
+    "best_overall_usd": 3552.0,
+    "lowest_total_usd": 3552.0,
+    "by_hub": {
+      "EWR": 3552.0,
+      "PHL": 6668.0,
+      "MDT": 5970.0,
+      "BWI": 6751.0
+    }
   }
 ]
