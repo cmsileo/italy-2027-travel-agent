@@ -1,15 +1,15 @@
 {
   "summary": {
-    "compared_at": "2026-12-15 09:15 UTC",
-    "scraper_snapshot_at": "2026-12-15 08:51 UTC",
+    "compared_at": "2026-12-15 13:33 UTC",
+    "scraper_snapshot_at": "2026-12-15 13:33 UTC",
     "serpapi_routes": 6,
-    "scraper_routes": 1,
-    "matched_routes": 1,
-    "coverage_pct": 16.7,
-    "within_4pct_accuracy_pct": 100.0,
-    "avg_abs_diff_usd": 52.0,
-    "avg_abs_diff_pct": 0.8,
-    "scraper_fetch_success_rate_pct": 12.5
+    "scraper_routes": 0,
+    "matched_routes": 0,
+    "coverage_pct": 0.0,
+    "within_4pct_accuracy_pct": 0.0,
+    "avg_abs_diff_usd": null,
+    "avg_abs_diff_pct": null,
+    "scraper_fetch_success_rate_pct": 0.0
   },
   "routes": [
     {
@@ -26,11 +26,11 @@
       "route": "BWI\u2192VCE/FCO\u2192BWI (2027-06-06..2027-06-17)",
       "serpapi_airfare_usd": 6319.0,
       "serpapi_airline": "Icelandair",
-      "scraper_airfare_usd": 6371.0,
-      "scraper_airline": "Delta",
-      "diff_usd": 52.0,
-      "diff_pct": 0.8,
-      "verdict": "Close (<4%)"
+      "scraper_airfare_usd": null,
+      "scraper_airline": null,
+      "diff_usd": null,
+      "diff_pct": null,
+      "verdict": "Scraper Missed"
     },
     {
       "route": "EWR\u2192VCE/FCO\u2192EWR (2027-06-06..2027-06-17)",
@@ -106,13 +106,13 @@
     },
     {
       "date": "2026-12-15",
-      "compared_at": "2026-12-15 09:15 UTC",
-      "matched_routes": 1,
+      "compared_at": "2026-12-15 13:33 UTC",
+      "matched_routes": 0,
       "serpapi_routes": 6,
-      "coverage_pct": 16.7,
-      "within_4pct_accuracy_pct": 100.0,
-      "avg_abs_diff_usd": 52.0,
-      "avg_abs_diff_pct": 0.8
+      "coverage_pct": 0.0,
+      "within_4pct_accuracy_pct": 0.0,
+      "avg_abs_diff_usd": null,
+      "avg_abs_diff_pct": null
     }
   ]
 }
