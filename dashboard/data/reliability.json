@@ -1,15 +1,15 @@
 {
   "summary": {
-    "compared_at": "2026-12-14 11:54 UTC",
-    "scraper_snapshot_at": "2026-12-14 11:51 UTC",
+    "compared_at": "2026-12-15 08:54 UTC",
+    "scraper_snapshot_at": "2026-12-15 08:51 UTC",
     "serpapi_routes": 8,
-    "scraper_routes": 0,
-    "matched_routes": 0,
-    "coverage_pct": 0.0,
-    "within_4pct_accuracy_pct": 0.0,
-    "avg_abs_diff_usd": null,
-    "avg_abs_diff_pct": null,
-    "scraper_fetch_success_rate_pct": 0.0
+    "scraper_routes": 1,
+    "matched_routes": 1,
+    "coverage_pct": 12.5,
+    "within_4pct_accuracy_pct": 100.0,
+    "avg_abs_diff_usd": 201.0,
+    "avg_abs_diff_pct": 3.1,
+    "scraper_fetch_success_rate_pct": 12.5
   },
   "routes": [
     {
@@ -26,11 +26,11 @@
       "route": "BWI\u2192VCE/FCO\u2192BWI (2027-06-06..2027-06-17)",
       "serpapi_airfare_usd": 6572.0,
       "serpapi_airline": "Delta",
-      "scraper_airfare_usd": null,
-      "scraper_airline": null,
-      "diff_usd": null,
-      "diff_pct": null,
-      "verdict": "Scraper Missed"
+      "scraper_airfare_usd": 6371.0,
+      "scraper_airline": "Delta",
+      "diff_usd": -201.0,
+      "diff_pct": -3.1,
+      "verdict": "Close (<4%)"
     },
     {
       "route": "EWR\u2192MXP/FCO\u2192EWR (2027-06-06..2027-06-17)",
@@ -123,6 +123,16 @@
       "within_4pct_accuracy_pct": 0.0,
       "avg_abs_diff_usd": null,
       "avg_abs_diff_pct": null
+    },
+    {
+      "date": "2026-12-15",
+      "compared_at": "2026-12-15 08:54 UTC",
+      "matched_routes": 1,
+      "serpapi_routes": 8,
+      "coverage_pct": 12.5,
+      "within_4pct_accuracy_pct": 100.0,
+      "avg_abs_diff_usd": 201.0,
+      "avg_abs_diff_pct": 3.1
     }
   ]
 }
