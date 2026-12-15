@@ -1,27 +1,27 @@
 {
-  "generated_at": "2026-12-14 03:03 UTC",
-  "model": "gemini-4-hydrogen",
+  "generated_at": "2026-12-15 09:19 UTC",
+  "model": "gemini-3.5-flash-lite",
   "grounded_with_search": false,
-  "headline_verdict": "WAIT & WATCH",
-  "executive_summary": "Hold off on booking today. While TAP Air Portugal via Milan (MXP) dipped to a 2-day low of $3,552 door-to-door\u2014well below your $4,600 budget\u2014its 13.7 comfort score reflects a Lisbon layover plus a long Milan-to-Venice train transfer right after an overnight flight with ages 6 and 9. Meanwhile, high-comfort nonstop options to Venice from EWR and PHL are currently elevated ($5,813 to $6,778), with your flagged United EWR nonstop jumping $1,622 in the last 48 hours. Wait for United EWR-VCE or American PHL-VCE fares to pull back toward the $4,100\u2013$4,600 door-to-door zone unless you strictly prioritize the lowest possible price over travel-day ease.",
-  "top_pick_rationale": "If budget is king, Rank 1 TAP Air Portugal (EWR-MXP / FCO-EWR at $3,552 door-to-door) beats your $4,000 Strong Buy mark by nearly $450, though it demands an Amtrak trip to Newark, a 115-minute Lisbon connection each way, and $261 in Milan-to-Venice rail. For much smoother logistics from Lancaster with kids ages 6 and 9, watch Rank 4 (United EWR nonstop to Venice) or Rank 3 (American PHL nonstop via easy Amtrak Keystone + SEPTA access) to drop back from today's spike.",
-  "target_buy_window_note": "At 174 days out from June 6, 2027, you are ahead of the prime transatlantic summer sweet spot of roughly 3 to 5 months prior to departure (January through early March 2027). Post-holiday winter sales in January and February frequently refresh 4-seat economy inventory on East Coast-to-Italy seasonal nonstops (PHL-VCE and EWR-VCE). Set a firm buy trigger around $4,200\u2013$4,600 door-to-door for nonstops to Venice, and avoid waiting past mid-March 2027 so 4 adjacent seats do not sell out for early June.",
+  "headline_verdict": "WAIT",
+  "executive_summary": "Current June 2027 peak summer fares from regional hubs to Italy are trading significantly above historical averages, with door-to-door totals hovering around $5,700 to $5,800 against your $4,600 budget. While American and United nonstops from PHL and EWR recently dipped by roughly $1,000 from initial highs, they remain far too inflated for December booking. You should hold off until early spring when primary airline schedule adjustments and off-peak promotional sales typically drive prices down closer to the $4,500 threshold.",
+  "top_pick_rationale": "The American Airlines nonstop out of PHL offers the ultimate comfort and zero layovers for traveling with kids ages 6 and 9, departing right from your backyard region via a short Amtrak hop from Lancaster.",
+  "target_buy_window_note": "With departure scheduled for June 6, 2027 (roughly 170 days away), historical pricing curves for summer transatlantic flights dictate that the optimal booking window is between February and early April. Do not pounce at current December levels unless door-to-door totals drop sub-$4,800.",
   "market_signals": [
-    "Sharp short-term volatility on Newark nonstops: United EWR-VCE/FCO jumped +$1,622 since Dec 12 (from $4,191 to $5,813 door-to-door), a classic fare-bucket reset that often reverts within days or weeks.",
-    "Budget European carriers are discounting Milan/Rome open-jaw itineraries: TAP Air Portugal EWR-MXP/FCO-EWR dropped $120 to $3,552 (-17% below historical June averages), signaling competitive pressure on 1-stop summer capacity.",
-    "PHL and BWI/MDT hubs remain at opening baseline highs ($5,970\u2013$7,180 door-to-door), with American's seasonal PHL-VCE nonstop priced 50% above typical June averages."
+    "Transatlantic summer 2027 demand is currently pricing at a 20-30 percent premium over pre-pandemic historical averages.",
+    "Major carriers like United and American have loaded initial high bucket inventory, resulting in volatile day-to-day drops as they test early market elasticity.",
+    "East Coast nonstops from PHL and EWR are experiencing strong initial corporate and early-planner bookings, keeping baseline fares elevated."
   ],
   "family_gotchas": [
-    "TAP Air Portugal's $2,696 base fare is typically Basic/Discount economy, which excludes checked bags, charges extra for advance seat selection to keep kids ages 6 and 9 next to parents, and strictly enforces an 8 kg (17.6 lb) carry-on weight limit.",
-    "Flying into Milan (MXP) instead of Venice (VCE) adds a Malpensa Express transfer into Milan Centrale plus a 2.5-to-3-hour high-speed train to Venice with luggage and jet-lagged kids on arrival morning.",
-    "Rank 10 (SWISS via Zurich at 85m layovers) and Rank 8 (MDT on American with 481m / 8-hour layovers) represent poor family value right now\u201485 minutes in Zurich with kids is tight for Schengen passport control, while 8-hour layovers exhaust young travelers."
+    "Basic economy tiers on legacy carriers will automatically split up family seating; ensure any future booking includes standard main cabin selection.",
+    "Connecting itineraries through secondary hubs often feature tight 45-minute connections or brutal 8-hour layovers that exhaust young kids.",
+    "Ground transportation costs from Lancaster to EWR via Amtrak are significantly higher and more complex with luggage than a direct Keystone connection to PHL."
   ],
   "flagged_assessments": [
     {
-      "scenario_label": "Rank 4: United Nonstop (EWR->VCE / FCO->EWR)",
+      "scenario_label": "EWR->VCE / FCO->EWR (United Nonstop)",
       "verdict": "WAIT",
-      "current_door_to_door_usd": 5813,
-      "when_to_buy_advice": "Do not buy at today's $5,813 price, which is +24% above historical June averages after an abrupt $1,622 spike from $4,191 on Dec 12. Watch closely over the next 2 to 8 weeks (especially during January post-holiday fare sales) and pounce immediately if door-to-door drops back to $4,200\u2013$4,600 (roughly $3,500\u2013$3,900 airfare). From Lancaster, taking the Amtrak Keystone/Northeast Corridor ($295) to Newark Airport Station avoids I-78/Turnpike driving stress and multi-day parking fees while keeping kids rested for the nonstop overnight flight directly into Venice."
+      "current_door_to_door_usd": 5812.0,
+      "when_to_buy_advice": "This United nonstop hit a tracked low of $4,191 a few days ago, proving that lower fare buckets do exist for this route. Hold off on buying at the current $5,812 level and set a strict price alert to pounce immediately if it dips back below $4,500; factor in the extra Amtrak hassle and parking costs to Newark compared to flying out of PHL."
     }
   ]
 }
