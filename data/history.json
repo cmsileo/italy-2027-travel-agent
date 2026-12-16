@@ -38,13 +38,12 @@
   {
     "date": "2026-12-16",
     "is_simulated": false,
-    "best_overall_usd": 4704.0,
-    "lowest_total_usd": 3550.0,
+    "best_overall_usd": 4554.0,
+    "lowest_total_usd": 3549.0,
     "by_hub": {
-      "EWR": 3550.0,
-      "PHL": 6666.0,
-      "MDT": 5675.0,
-      "BWI": 6841.0
+      "EWR": 3549.0,
+      "MDT": 5969.0,
+      "BWI": 6856.0
     }
   }
 ]
