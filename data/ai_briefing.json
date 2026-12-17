@@ -1,20 +1,27 @@
 {
-  "generated_at": "2026-12-16 20:48 UTC",
+  "generated_at": "2026-12-17 17:32 UTC",
   "model": "gemini-4-hydrogen",
   "grounded_with_search": false,
-  "headline_verdict": "BUY NOW",
-  "executive_summary": "Lock in the United nonstop from Newark (EWR->MXP / FCO->EWR) today at $4,554 door-to-door, which comes in under your $4,600 budget and sits 10% below historical June averages. Earlier this week EWR-to-Venice jumped from $4,191 to $5,812, showing how quickly sub-$4,600 summer inventory can vanish for four seats on one reservation. Before buying United, confirm the $3,698 fare class, as Basic Economy seat-selection and checked-bag fees for four could push your true total closer to $5,000. Only wait if you strongly prefer flying from PHL or MDT directly into Venice, in which case watch for a drop under $4,600 during January-to-March sales.",
-  "top_pick_rationale": "Taking Amtrak from Lancaster to EWR for United's nonstop flights (comfort score 62.9) is far easier on kids ages 6 and 9 than TAP Air Portugal's $3,549 1-stop Lisbon itinerary (comfort score 13.7), even with a Milan-to-Venice train on arrival day. Meanwhile, easier local drives to MDT ($5,969+) or BWI ($6,979+) currently carry an unacceptable $1,400 to $2,400+ family premium.",
-  "target_buy_window_note": "At 172 days before your June 6, 2027 departure, you are entering the prime 3-to-6-month booking window where securing 4 seats together for early June becomes price-sensitive. US-East-Coast-to-Italy fares often dip during January and February winter promotions on PHL, MDT, and BWI routes currently sitting 65% to 112% above average, so if you pass on EWR today, target a booking by late March before spring fare hikes lock in.",
+  "headline_verdict": "WAIT & WATCH",
+  "executive_summary": "Hold off on booking today because nonstop fares from PHL and EWR are sitting 24% to 26% above typical June averages, running roughly $1,200 over your $4,600 door-to-door budget. At 171 days before departure, airlines have not yet released their main winter/spring Europe sales for early June 2027, and your tracked EWR-Venice nonstop already proved it can drop to $4,191 door-to-door just five days ago. While TAP Air Portugal via Milan is currently $3,548 total, its low comfort score, Portugal layovers, and extra Milan-to-Venice train time make it a tough haul with a 6- and 9-year-old when better nonstop deals are likely ahead. Target a door-to-door price under $4,600 for PHL or EWR nonstops into Venice, or pounce immediately if either dips below $4,000.",
+  "top_pick_rationale": "American's nonstop PHL-VCE/FCO-PHL at $5,786 total offers the smoothest Lancaster family logistics via Amtrak Keystone plus SEPTA to Philadelphia, earning a 100.0 comfort score by eliminating layovers and cutting US transit fatigue, though it needs to drop roughly $1,200 before buying. If budget takes priority over convenience today, TAP via EWR-MXP saves $2,238 over PHL nonstop, but adds an EWR trek, a 115-minute Lisbon layover each way, and a longer train ride from Milan to Venice.",
+  "target_buy_window_note": "With 171 days until your June 6, 2027 departure, you are just entering the early transatlantic booking window where fares frequently spike between late December and early January before winter promotional drops arrive. For a party of 4 traveling in early June, the sweet spot for US East Coast to Italy economy inventory historically opens between mid-January and late March (roughly 75 to 140 days out), so watch closely after the holidays and aim to lock seats before early April.",
   "market_signals": [
-    "Newark (EWR) open-jaw pricing into Milan and out of Rome is the clear standout right now at 8% to 17% below historical June averages, whereas EWR->VCE jumped $1,621 since Dec 12 to $5,812.",
-    "Philadelphia (PHL), Harrisburg (MDT), and Baltimore (BWI) routes into Venice and Milan remain heavily elevated at $5,969 to $7,477 door-to-door, though a brief one-day PHL->VCE dip to $5,727 on Dec 15 shows carriers are actively adjusting summer buckets.",
-    "Seasonal June competition from PHL (American to Venice/Rome) and EWR (United nonstop to Milan, Rome, and Venice) typically softens post-holiday fares in Q1, making current +65% to +112% premiums on MDT and BWI clear 'Wait' territory."
+    "PHL-VCE/FCO-PHL prices are swinging wildly day-to-day\u2014dropping $987 today to $5,786\u2014signaling active revenue-management volatility rather than sold-out cabins.",
+    "Flagged United EWR-VCE/FCO-EWR nonstop touched $4,191 door-to-door on Dec 12 before jumping to $5,811, proving sub-$4,600 inventory exists for these exact dates.",
+    "TAP Air Portugal from EWR into Milan (MXP) is holding steady at a 4-day low of $3,548 door-to-door (-17% vs historical average), setting a strong budget floor if legacy carriers stay expensive."
   ],
   "family_gotchas": [
-    "United Basic Economy add-ons: Verify whether the $3,698 airfare is Basic Economy before purchasing; paying to guarantee seats together for a 6- and 9-year-old plus checked luggage for 11 days in Italy can easily add $400 to $600+ to the total.",
-    "TAP Air Portugal hidden friction (Ranks 2 & 3 at $3,549-$3,841): TAP strictly enforces an 8 kg (17.6 lb) carry-on weight limit, and pairing a Lisbon connection with an arrival-day train from Milan to Venice creates a grueling multi-transfer day for young kids.",
-    "Arrival-day Milan-to-Venice transfer: Both EWR->MXP deals require clearing customs at Malpensa, transferring via train to Milano Centrale, and riding ~2.5 hours to Venice Santa Lucia\u2014build in snacks and patience for tired kids on Monday morning."
+    "Lead-in transatlantic fares on United, American, and British Airways are almost always Basic Economy, meaning you could pay $400-$600+ extra for checked bags and advance seat assignments to keep your 6- and 9-year-old next to parents.",
+    "TAP Air Portugal enforces a strict 8kg (17.6 lb) carry-on weight limit and charges hefty fees for checked bags and seats on Discount fares, plus flying into Milan (MXP) adds a Malpensa Express transfer and ~2.5-hour train to Venice after an overnight flight.",
+    "Amtrak Keystone to PHL is easy and predictable from Lancaster, whereas getting a family of 4 with luggage to EWR by Amtrak requires a transfer or extra driving time along the busy I-95 corridor\u2014factor that stress into EWR savings."
   ],
-  "flagged_assessments": []
+  "flagged_assessments": [
+    {
+      "scenario_label": "Rank #3: EWR->VCE / FCO->EWR (United Nonstop, Jun 6-17, 2027)",
+      "verdict": "WAIT",
+      "current_door_to_door_usd": 5811,
+      "when_to_buy_advice": "Wait for a pullback rather than buying at $5,811 ($1,211 over your $4,600 budget). Tracked history shows this exact United nonstop priced at $4,191 door-to-door on December 12 before spiking $1,622; target buying during the Jan-Mar 2027 sale window if it drops back to $4,200-$4,600 door-to-door (airfare around $3,480-$3,880), and strong-buy under $4,000. From Lancaster, EWR takes a $295 Amtrak ride or a ~2.5-hour drive, so only favor EWR over PHL if it stays at least $300-$400 cheaper than American's PHL nonstop once bags and seats are included."
+    }
+  ]
 }
