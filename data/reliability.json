@@ -1,7 +1,7 @@
 {
   "summary": {
-    "compared_at": "2026-12-19 03:26 UTC",
-    "scraper_snapshot_at": "2026-12-19 03:24 UTC",
+    "compared_at": "2026-12-19 16:02 UTC",
+    "scraper_snapshot_at": "2026-12-19 15:59 UTC",
     "serpapi_routes": 8,
     "scraper_routes": 0,
     "matched_routes": 0,
@@ -166,7 +166,7 @@
     },
     {
       "date": "2026-12-19",
-      "compared_at": "2026-12-19 03:26 UTC",
+      "compared_at": "2026-12-19 16:02 UTC",
       "matched_routes": 0,
       "serpapi_routes": 8,
       "coverage_pct": 0.0,
