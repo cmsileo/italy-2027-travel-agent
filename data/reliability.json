@@ -1,6 +1,6 @@
 {
   "summary": {
-    "compared_at": "2026-12-20 16:16 UTC",
+    "compared_at": "2026-12-20 16:35 UTC",
     "scraper_snapshot_at": "2026-12-20 16:16 UTC",
     "serpapi_routes": 8,
     "scraper_routes": 0,
@@ -24,8 +24,8 @@
     },
     {
       "route": "BWI\u2192VCE/FCO\u2192BWI (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 6370.0,
-      "serpapi_airline": "Delta",
+      "serpapi_airfare_usd": 5801.0,
+      "serpapi_airline": "Icelandair",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
       "diff_usd": null,
@@ -54,7 +54,7 @@
     },
     {
       "route": "MDT\u2192MXP/FCO\u2192MDT (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 5127.0,
+      "serpapi_airfare_usd": 5100.0,
       "serpapi_airline": "United",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
@@ -176,7 +176,7 @@
     },
     {
       "date": "2026-12-20",
-      "compared_at": "2026-12-20 16:16 UTC",
+      "compared_at": "2026-12-20 16:35 UTC",
       "matched_routes": 0,
       "serpapi_routes": 8,
       "coverage_pct": 0.0,

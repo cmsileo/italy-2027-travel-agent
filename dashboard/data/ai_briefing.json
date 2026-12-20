@@ -1,27 +1,25 @@
 {
-  "generated_at": "2026-12-19 16:24 UTC",
+  "generated_at": "2026-12-20 16:39 UTC",
   "model": "gemini-3.5-flash-lite",
   "grounded_with_search": false,
   "headline_verdict": "WAIT & WATCH",
-  "executive_summary": "Most direct options departing from PHL and EWR are currently tracking well above your $4,600 door-to-door target, with direct United flights hovering around $4,676 to $5,810. While TAP Air Portugal offers cheaper connecting options under your budget, the poor comfort scores and strict baggage rules make them risky with two young kids. You should wait and watch as we are still roughly six months out from peak June travel, giving prices room to dip toward historical averages.",
-  "top_pick_rationale": "Taking the Amtrak Keystone train from Lancaster to Newark (EWR) to catch a direct United flight to Milan (MXP) balances cost and convenience, keeping total door-to-door expenses right around $4,676.",
-  "target_buy_window_note": "With departure scheduled for June 6, 2027, historical summer fare curves suggest the optimal booking window opens between February and March 2027 when airlines typically release promotional inventory for early summer.",
+  "executive_summary": "Direct summer flights to Italy from local hubs are currently trending above historical averages, keeping total costs well above your target budget. We recommend waiting because June 2027 inventories are still maturing, and early-winter pricing often sees downward corrections in late winter or early spring. Keep a close eye on EWR and PHL options as carriers release additional seasonal capacity.",
+  "top_pick_rationale": "Departing from EWR to MXP via connecting options offers the best value trade-off, but for a family of four with young kids, non-stop EWR or PHL service minimizes travel fatigue despite the higher premium.",
+  "target_buy_window_note": "With departure scheduled for June 6, 2027 (roughly 170 days away), historical seasonal curves suggest the optimal booking window for peak summer travel lands between February and March 2027.",
   "market_signals": [
-    "Transatlantic summer fares from East Coast hubs remain inflated by roughly 20% compared to historical seasonal averages.",
-    "Connecting itineraries through carriers like TAP Air Portugal offer the only immediate sub-$4,000 door-to-door options.",
-    "Major carriers like United and American have not yet launched their primary early-year transatlantic fare sales for June 2027."
+    "Transatlantic summer fares from East Coast hubs are holding firm above typical baseline averages.",
+    "Non-stop options from PHL and EWR are commanding a heavy seasonal markup due to high family travel demand."
   ],
   "family_gotchas": [
-    "Budget connecting carriers often enforce strict 8kg carry-on weight limits, which can be challenging when traveling with family gear.",
-    "Connecting itineraries through European hubs feature tight layovers that increase stress and the risk of lost baggage with ages 6 and 9.",
-    "Basic economy fares on direct legacy carriers frequently exclude free seat selection, risking family separation on overnight flights."
+    "Connecting flights with short layovers can be high-stress with children aged 6 and 9 if inbound delays occur.",
+    "Budget airlines or basic economy tiers often enforce strict carry-on weight limits and charge extra for family seat selection."
   ],
   "flagged_assessments": [
     {
       "scenario_label": "United EWR->VCE / FCO->EWR (Rank 6)",
       "verdict": "WAIT",
       "current_door_to_door_usd": 5810.0,
-      "when_to_buy_advice": "This direct Venice itinerary is currently overpriced at $5,810 door-to-door, well above your $4,600 target. Take Amtrak from Lancaster to EWR to avoid airport parking hassles, and set a price alert to pounce if the total drops below $4,800 during late winter airline sales."
+      "when_to_buy_advice": "This direct United route into Venice offers great convenience for your initial itinerary leg, but at nearly $5,810 door-to-door, it sits well above your $4,600 target. Hold off until late February to see if United drops fares to match competing carrier sales."
     }
   ]
 }
