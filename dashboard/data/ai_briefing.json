@@ -1,25 +1,27 @@
 {
-  "generated_at": "2026-12-20 16:39 UTC",
+  "generated_at": "2026-12-21 20:43 UTC",
   "model": "gemini-3.5-flash-lite",
   "grounded_with_search": false,
   "headline_verdict": "WAIT & WATCH",
-  "executive_summary": "Direct summer flights to Italy from local hubs are currently trending above historical averages, keeping total costs well above your target budget. We recommend waiting because June 2027 inventories are still maturing, and early-winter pricing often sees downward corrections in late winter or early spring. Keep a close eye on EWR and PHL options as carriers release additional seasonal capacity.",
-  "top_pick_rationale": "Departing from EWR to MXP via connecting options offers the best value trade-off, but for a family of four with young kids, non-stop EWR or PHL service minimizes travel fatigue despite the higher premium.",
-  "target_buy_window_note": "With departure scheduled for June 6, 2027 (roughly 170 days away), historical seasonal curves suggest the optimal booking window for peak summer travel lands between February and March 2027.",
+  "executive_summary": "Summer 2027 peak European airfares are currently holding above historical averages across direct routes from PHL and EWR. The lowest current door-to-door option is TAP Air Portugal via EWR at $3,546, which sits comfortably below your $4,600 budget, but features a 1-stop itinerary with tight layovers. Direct United flights out of EWR to Milan offer a solid compromise at $4,723, while your flagged United direct flight to Venice is currently overpriced at $5,810. We recommend holding off for now as peak summer seat sales typically materialize in late winter or early spring.",
+  "top_pick_rationale": "Taking Amtrak from Lancaster to Newark (EWR) to catch TAP Air Portugal's 1-stop itinerary (Rank 4) delivers the lowest total door-to-door cost at $3,546, though it requires navigating a connection with two kids.",
+  "target_buy_window_note": "With departure on June 6, 2027 (roughly 166 days away), historical booking curves suggest that peak-season June fares for family-sized blocks (4 seats together) dip to their lowest points between February and early March.",
   "market_signals": [
-    "Transatlantic summer fares from East Coast hubs are holding firm above typical baseline averages.",
-    "Non-stop options from PHL and EWR are commanding a heavy seasonal markup due to high family travel demand."
+    "EWR continues to show significantly more aggressive pricing competition for Northern Italy (MXP) than Philadelphia (PHL) for June departures.",
+    "Major carriers are holding firm on direct summer transatlantic pricing, keeping direct routings well above historical averages (+20% to +50%).",
+    "Connecting itineraries through European hubs like Lisbon (TAP) remain the primary vehicle for sub-$4,000 family pricing."
   ],
   "family_gotchas": [
-    "Connecting flights with short layovers can be high-stress with children aged 6 and 9 if inbound delays occur.",
-    "Budget airlines or basic economy tiers often enforce strict carry-on weight limits and charge extra for family seat selection."
+    "TAP Air Portugal enforces a strict 8kg (17.6 lb) carry-on weight limit per bag, which can easily be exceeded when packing for two kids across a 10-day trip.",
+    "Choosing budget fares on connection-heavy routes often excludes advance seat assignment, risking family separation across the cabin unless you pay extra.",
+    "Traveling from Lancaster to EWR via Amtrak requires managing luggage transfers through Newark Liberty's AirTrain system with children in tow."
   ],
   "flagged_assessments": [
     {
-      "scenario_label": "United EWR->VCE / FCO->EWR (Rank 6)",
+      "scenario_label": "United EWR->VCE / FCO->EWR (Rank 5)",
       "verdict": "WAIT",
       "current_door_to_door_usd": 5810.0,
-      "when_to_buy_advice": "This direct United route into Venice offers great convenience for your initial itinerary leg, but at nearly $5,810 door-to-door, it sits well above your $4,600 target. Hold off until late February to see if United drops fares to match competing carrier sales."
+      "when_to_buy_advice": "This direct routing to Venice is currently tracking near its 9-day high of $5,813 and is well above your $4,600 budget. Wait until late February and target a drop below $4,800 door-to-door before pulling the trigger, keeping the Amtrak ride from Lancaster to EWR in mind for easy airport access."
     }
   ]
 }
