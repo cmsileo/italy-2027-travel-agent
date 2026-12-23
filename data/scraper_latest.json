@@ -1,13 +1,20 @@
 {
-  "generated_at": "2026-12-23 04:17 UTC",
+  "generated_at": "2026-12-23 18:04 UTC",
   "provider": "python_playwright_flights",
   "scraper_stats": {
-    "queries_attempted": 1,
+    "queries_attempted": 8,
     "queries_succeeded": 0,
-    "queries_failed": 1,
+    "queries_failed": 8,
     "success_rate_pct": 0.0,
     "errors": [
-      "EWR->VCE/FCO: Blocked by Google anti-bot check"
+      "EWR->VCE/FCO (2027-06-06): 0 flight cards parsed",
+      "PHL->VCE/FCO (2027-06-06): 0 flight cards parsed",
+      "MDT->VCE/FCO (2027-06-06): 0 flight cards parsed",
+      "BWI->VCE/FCO (2027-06-06): 0 flight cards parsed",
+      "PHL->MXP/FCO (2027-06-06): 0 flight cards parsed",
+      "MDT->MXP/FCO (2027-06-06): 0 flight cards parsed",
+      "BWI->MXP/FCO (2027-06-06): 0 flight cards parsed",
+      "EWR->MXP/FCO (2027-06-06): 0 flight cards parsed"
     ]
   },
   "summary": {
