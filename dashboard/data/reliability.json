@@ -1,6 +1,6 @@
 {
   "summary": {
-    "compared_at": "2026-12-23 18:06 UTC",
+    "compared_at": "2026-12-23 18:28 UTC",
     "scraper_snapshot_at": "2026-12-23 18:04 UTC",
     "serpapi_routes": 8,
     "scraper_routes": 0,
@@ -14,7 +14,7 @@
   "routes": [
     {
       "route": "BWI\u2192MXP/FCO\u2192BWI (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 6123.0,
+      "serpapi_airfare_usd": 6124.0,
       "serpapi_airline": "Icelandair",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
@@ -34,7 +34,7 @@
     },
     {
       "route": "EWR\u2192MXP/FCO\u2192EWR (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 2689.0,
+      "serpapi_airfare_usd": 2690.0,
       "serpapi_airline": "Tap Air Portugal",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
@@ -54,7 +54,7 @@
     },
     {
       "route": "MDT\u2192MXP/FCO\u2192MDT (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 5099.0,
+      "serpapi_airfare_usd": 5105.0,
       "serpapi_airline": "United",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
@@ -64,7 +64,7 @@
     },
     {
       "route": "MDT\u2192VCE/FCO\u2192MDT (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 5069.0,
+      "serpapi_airfare_usd": 5061.0,
       "serpapi_airline": "American",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
@@ -74,7 +74,7 @@
     },
     {
       "route": "PHL\u2192MXP/FCO\u2192PHL (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 4901.0,
+      "serpapi_airfare_usd": 4894.0,
       "serpapi_airline": "American / British Airways",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
@@ -84,7 +84,7 @@
     },
     {
       "route": "PHL\u2192VCE/FCO\u2192PHL (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 5145.0,
+      "serpapi_airfare_usd": 5138.0,
       "serpapi_airline": "British Airways",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
@@ -206,7 +206,7 @@
     },
     {
       "date": "2026-12-23",
-      "compared_at": "2026-12-23 18:06 UTC",
+      "compared_at": "2026-12-23 18:28 UTC",
       "matched_routes": 0,
       "serpapi_routes": 8,
       "coverage_pct": 0.0,

@@ -1,25 +1,27 @@
 {
-  "generated_at": "2026-12-22 18:38 UTC",
+  "generated_at": "2026-12-23 18:34 UTC",
   "model": "gemini-3.5-flash-lite",
   "grounded_with_search": false,
   "headline_verdict": "WAIT & WATCH",
-  "executive_summary": "Summer 2027 peak season fares from the NY/PHL corridor are currently hovering well above your target door-to-door budget of $4,600. While TAP Air Portugal offers a budget-friendly connection through EWR at around $3,545, its low comfort score and strict family baggage restrictions make it risky. We recommend waiting through January as early-bird summer schedules fully mature and standard carriers release more competitive promotional inventory.",
-  "top_pick_rationale": "Direct options from EWR to MXP offer the best balance of nonstop convenience and pricing compared to severely overpriced direct routes into Venice out of PHL.",
-  "target_buy_window_note": "With departure on June 6, 2027, the optimal booking window is between late February and early April 2027, roughly 60 to 90 days out.",
+  "executive_summary": "We are currently over five months away from your June 2027 departure date, and summer peak fares for non-stop options out of Newark and Philadelphia are sitting well above your $4,600 target budget. While budget carriers like TAP Air Portugal offer attractive sub-$4,000 door-to-door pricing via Milan with short connections, they carry severe comfort and baggage constraints for a family of four. Hold off on booking today as non-stop seasonal inventory is still maturing, and watch for promotional fare drops toward the late winter window.",
+  "top_pick_rationale": "Departing from Newark (EWR) to Milan (MXP) on United or TAP offers the best balance of lower headline airfares compared to PHL, though you will need to budget extra train time down to Venice via rail.",
+  "target_buy_window_note": "With departure scheduled for June 6, 2027, the optimal booking window for peak summer transatlantic routes typically falls between February and early March 2027, when airlines release wider inventory and counter early-bird pricing.",
   "market_signals": [
-    "Transatlantic summer demand remains strong, keeping baseline fares from PHL and EWR elevated above historical averages.",
-    "Connecting itineraries via TAP Air Portugal remain discounted compared to legacy carriers but carry strict 8kg carry-on enforcement."
+    "Transatlantic summer 2027 schedules are currently loaded, but peak June dates are commanding a 20-30 percent premium over historical averages.",
+    "Non-stop options from EWR and PHL remain elevated, with airlines testing high price ceilings before discounting spring and early summer seats.",
+    "Connecting itineraries through secondary European hubs provide the only current path below the $4,000 threshold."
   ],
   "family_gotchas": [
-    "TAP Air Portugal enforces a strict 8kg limit on carry-on bags, which is tough when traveling with children.",
-    "Basic economy fares on legacy carriers do not include free seat selection, risking family separation."
+    "TAP Air Portugal enforces a strict 8kg carry-on weight limit, which can easily trigger gate check fees with kids' gear.",
+    "Basic economy tiers on major carriers like United and American often do not guarantee adjacent seating for children ages 6 and 9 without a paid seat selection fee.",
+    "Landing in Milan (MXP) or Rome (FCO) instead of flying directly into Venice adds significant train travel time with luggage and tired kids."
   ],
   "flagged_assessments": [
     {
-      "scenario_label": "United EWR->VCE / FCO->EWR (Rank 6)",
+      "scenario_label": "United EWR->VCE / FCO->EWR (Non-stop)",
       "verdict": "WAIT",
       "current_door_to_door_usd": 5810.0,
-      "when_to_buy_advice": "This direct flight into Venice is currently overpriced at over $5,800 door-to-door. Wait for a fare drop below $4,800 or consider flying into Milan (MXP) instead to save over $1,000."
+      "when_to_buy_advice": "This direct United route to Venice is currently overpriced at over $5,800 door-to-door. Wait until late February 2027 and target a drop below $4,800 before pulling the trigger, keeping in mind the easy Amtrak connection from Lancaster to Newark Airport station."
     }
   ]
 }
