@@ -1,27 +1,27 @@
 {
-  "generated_at": "2026-12-23 18:34 UTC",
+  "generated_at": "2026-12-24 18:11 UTC",
   "model": "gemini-3.5-flash-lite",
   "grounded_with_search": false,
   "headline_verdict": "WAIT & WATCH",
-  "executive_summary": "We are currently over five months away from your June 2027 departure date, and summer peak fares for non-stop options out of Newark and Philadelphia are sitting well above your $4,600 target budget. While budget carriers like TAP Air Portugal offer attractive sub-$4,000 door-to-door pricing via Milan with short connections, they carry severe comfort and baggage constraints for a family of four. Hold off on booking today as non-stop seasonal inventory is still maturing, and watch for promotional fare drops toward the late winter window.",
-  "top_pick_rationale": "Departing from Newark (EWR) to Milan (MXP) on United or TAP offers the best balance of lower headline airfares compared to PHL, though you will need to budget extra train time down to Venice via rail.",
-  "target_buy_window_note": "With departure scheduled for June 6, 2027, the optimal booking window for peak summer transatlantic routes typically falls between February and early March 2027, when airlines release wider inventory and counter early-bird pricing.",
+  "executive_summary": "Direct summer flights to Italy from our regional hubs are currently trending well above historical averages, with the best non-stop options resting around $5,700 door-to-door. While TAP Air Portugal offers a tempting multi-stop route under your $4,600 budget at $3,546, its comfort score is poor and involves stressful connections with kids. We recommend holding off until late winter or early spring for peak-season fare sales to drop direct carrier prices closer to target levels.",
+  "top_pick_rationale": "Departing from EWR on United into MXP and returning from FCO provides a strong non-stop hub balance, though it requires taking the Amtrak Keystone from Lancaster to Newark Liberty via Philadelphia or NYC.",
+  "target_buy_window_note": "With departure scheduled for June 6, 2027 (about 164 days away), historical June transatlantic pricing suggests the optimal booking window for summer family travel is between February and early March 2027.",
   "market_signals": [
-    "Transatlantic summer 2027 schedules are currently loaded, but peak June dates are commanding a 20-30 percent premium over historical averages.",
-    "Non-stop options from EWR and PHL remain elevated, with airlines testing high price ceilings before discounting spring and early summer seats.",
-    "Connecting itineraries through secondary European hubs provide the only current path below the $4,000 threshold."
+    "Transatlantic summer 2027 airfares from East Coast hubs (PHL and EWR) are currently showing a 20% to 25% premium compared to historical seasonal averages.",
+    "Major carriers like United and American have not yet rolled out their late-winter competitive fare sales for peak June departures.",
+    "Direct flights into Venice (VCE) carry a severe premium over Milan (MXP) due to high early-summer cruise and leisure demand."
   ],
   "family_gotchas": [
-    "TAP Air Portugal enforces a strict 8kg carry-on weight limit, which can easily trigger gate check fees with kids' gear.",
-    "Basic economy tiers on major carriers like United and American often do not guarantee adjacent seating for children ages 6 and 9 without a paid seat selection fee.",
-    "Landing in Milan (MXP) or Rome (FCO) instead of flying directly into Venice adds significant train travel time with luggage and tired kids."
+    "TAP Air Portugal budget-friendly fares have strict 8kg carry-on weight limits and frequently exclude seat selection, risking family separation.",
+    "Connecting itineraries with short layovers (under 120 minutes) increase the risk of missing luggage or sprinting through terminals with a 6 and 9-year-old.",
+    "Ground transit from Lancaster to Newark (EWR) via Amtrak adds significant logistical friction and luggage hauling compared to flying out of Harrisburg (MDT) or driving directly to Philadelphia (PHL)."
   ],
   "flagged_assessments": [
     {
-      "scenario_label": "United EWR->VCE / FCO->EWR (Non-stop)",
+      "scenario_label": "EWR->VCE / FCO->EWR (United Non-Stop)",
       "verdict": "WAIT",
       "current_door_to_door_usd": 5810.0,
-      "when_to_buy_advice": "This direct United route to Venice is currently overpriced at over $5,800 door-to-door. Wait until late February 2027 and target a drop below $4,800 before pulling the trigger, keeping in mind the easy Amtrak connection from Lancaster to Newark Airport station."
+      "when_to_buy_advice": "This flagged United direct flight is currently sitting at an inflated $5,810 door-to-door total. Wait until late February 2027 and look for prices to drop below $4,800 before pulling the trigger, utilizing the Amtrak Keystone from Lancaster to connect seamlessly to EWR."
     }
   ]
 }
