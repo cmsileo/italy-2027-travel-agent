@@ -1,27 +1,27 @@
 {
-  "generated_at": "2026-12-24 18:11 UTC",
-  "model": "gemini-3.5-flash-lite",
+  "generated_at": "2026-12-25 18:11 UTC",
+  "model": "gemini-4-hydrogen",
   "grounded_with_search": false,
   "headline_verdict": "WAIT & WATCH",
-  "executive_summary": "Direct summer flights to Italy from our regional hubs are currently trending well above historical averages, with the best non-stop options resting around $5,700 door-to-door. While TAP Air Portugal offers a tempting multi-stop route under your $4,600 budget at $3,546, its comfort score is poor and involves stressful connections with kids. We recommend holding off until late winter or early spring for peak-season fare sales to drop direct carrier prices closer to target levels.",
-  "top_pick_rationale": "Departing from EWR on United into MXP and returning from FCO provides a strong non-stop hub balance, though it requires taking the Amtrak Keystone from Lancaster to Newark Liberty via Philadelphia or NYC.",
-  "target_buy_window_note": "With departure scheduled for June 6, 2027 (about 164 days away), historical June transatlantic pricing suggests the optimal booking window for summer family travel is between February and early March 2027.",
+  "executive_summary": "Hold off on booking today, as Christmas-week pricing has legacy nonstops out of PHL and EWR sitting $1,100 to $1,210 above your $4,600 door-to-door budget. While TAP Air Portugal offers a $3,545 door-to-door fare via Lisbon into Milan, its low comfort score, strict baggage limits, and added Milan-to-Venice train leg make it a rough trade-off with a 6- and 9-year-old. At 163 days out, wait for post-holiday January and February sales to pull United's EWR-to-Venice nonstop or American's PHL-to-Venice nonstop down toward your $4,600 target, or watch if United's $4,721 EWR-to-Milan nonstop dips under $4,500.",
+  "top_pick_rationale": "For a family of four from Lancaster, American's PHL-to-Venice nonstop (comfort score 100, $176 Amtrak/SEPTA ride) is the easiest door-to-door trip, but at $5,750 it is far too expensive today. United's EWR-to-Milan nonstop at $4,721 is the closest practical option to your budget, trading a longer Amtrak trip to Newark and a 2.5-hour Italian train ride to Venice for $1,000+ in savings over PHL.",
+  "target_buy_window_note": "With 163 days until June 6, 2027, you are still slightly ahead of the historical sweet spot for early-June Europe fares, which typically peaks 90 to 150 days before departure (January through early March). Keep daily alerts active because buying 4 seats together requires a full fare-bucket of 4, so pounce immediately if a post-holiday fare drop brings a Venice nonstop into the $4,200 to $4,600 door-to-door range.",
   "market_signals": [
-    "Transatlantic summer 2027 airfares from East Coast hubs (PHL and EWR) are currently showing a 20% to 25% premium compared to historical seasonal averages.",
-    "Major carriers like United and American have not yet rolled out their late-winter competitive fare sales for peak June departures.",
-    "Direct flights into Venice (VCE) carry a severe premium over Milan (MXP) due to high early-summer cruise and leisure demand."
+    "PHL and EWR direct seasonal routes to Venice (American and United) are holding steady 20% to 26% above historical June averages during the late-December holiday period.",
+    "TAP Air Portugal is aggressively discounting East Coast-to-Milan itineraries ($2,689 airfare for 4, 17% below typical 1-stop June fares), creating downward pressure on EWR-to-Italy routes.",
+    "Secondary hubs like MDT (51% to 56% above avg) and BWI ($6,733+ door-to-door) remain uncompetitive right now despite a minor $165 dip on a long-layover MDT option."
   ],
   "family_gotchas": [
-    "TAP Air Portugal budget-friendly fares have strict 8kg carry-on weight limits and frequently exclude seat selection, risking family separation.",
-    "Connecting itineraries with short layovers (under 120 minutes) increase the risk of missing luggage or sprinting through terminals with a 6 and 9-year-old.",
-    "Ground transit from Lancaster to Newark (EWR) via Amtrak adds significant logistical friction and luggage hauling compared to flying out of Harrisburg (MDT) or driving directly to Philadelphia (PHL)."
+    "TAP Air Portugal's $3,545 headline price likely reflects a Basic/Discount fare with an 8kg carry-on cap and no free advance seat selection; paying to keep kids ages 6 and 9 seated with parents plus checked bags can add $400 to $600.",
+    "Flying into Milan (MXP) instead of Venice (VCE) adds a $261 high-speed rail transfer and roughly 2.5 to 3 hours of post-overnight transit with luggage and tired kids.",
+    "Transatlantic Basic Economy fares on United and American often exclude free checked bags and charge for adjacent family seating, so verify Main Cabin or Economy (non-Basic) pricing before pulling the trigger."
   ],
   "flagged_assessments": [
     {
-      "scenario_label": "EWR->VCE / FCO->EWR (United Non-Stop)",
+      "scenario_label": "Rank 6: EWR->VCE / FCO->EWR (United Nonstop, Jun 6 - Jun 17, 2027)",
       "verdict": "WAIT",
-      "current_door_to_door_usd": 5810.0,
-      "when_to_buy_advice": "This flagged United direct flight is currently sitting at an inflated $5,810 door-to-door total. Wait until late February 2027 and look for prices to drop below $4,800 before pulling the trigger, utilizing the Amtrak Keystone from Lancaster to connect seamlessly to EWR."
+      "current_door_to_door_usd": 5810,
+      "when_to_buy_advice": "Do not buy at $5,810 door-to-door ($5,091 airfare), which has been stuck flat for the past week at 24% above historical June averages and $1,210 over your budget. Because this exact itinerary already touched a 13-day low of $4,191 earlier this month, wait for post-holiday fare resets in January or February and pounce immediately if it drops back to $4,600 or below (strong buy under $4,200). From Lancaster, taking Amtrak to Newark Airport ($295) avoids I-78/Turnpike traffic and expensive 11-day parking, while flying nonstop straight into Venice saves your 6- and 9-year-old from both European layovers and a long Milan-to-Venice train ride."
     }
   ]
 }

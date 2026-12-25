@@ -1,6 +1,6 @@
 {
   "summary": {
-    "compared_at": "2026-12-25 17:56 UTC",
+    "compared_at": "2026-12-25 18:08 UTC",
     "scraper_snapshot_at": "2026-12-25 17:54 UTC",
     "serpapi_routes": 8,
     "scraper_routes": 0,
@@ -24,7 +24,7 @@
     },
     {
       "route": "BWI\u2192VCE/FCO\u2192BWI (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 5744.0,
+      "serpapi_airfare_usd": 6125.0,
       "serpapi_airline": "Icelandair",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
@@ -34,7 +34,7 @@
     },
     {
       "route": "EWR\u2192MXP/FCO\u2192EWR (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 2690.0,
+      "serpapi_airfare_usd": 2689.0,
       "serpapi_airline": "Tap Air Portugal",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
@@ -54,7 +54,7 @@
     },
     {
       "route": "MDT\u2192MXP/FCO\u2192MDT (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 5105.0,
+      "serpapi_airfare_usd": 5104.0,
       "serpapi_airline": "United",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
@@ -64,8 +64,8 @@
     },
     {
       "route": "MDT\u2192VCE/FCO\u2192MDT (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 5070.0,
-      "serpapi_airline": "American",
+      "serpapi_airfare_usd": 4905.0,
+      "serpapi_airline": "United",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
       "diff_usd": null,
@@ -226,7 +226,7 @@
     },
     {
       "date": "2026-12-25",
-      "compared_at": "2026-12-25 17:56 UTC",
+      "compared_at": "2026-12-25 18:08 UTC",
       "matched_routes": 0,
       "serpapi_routes": 8,
       "coverage_pct": 0.0,
