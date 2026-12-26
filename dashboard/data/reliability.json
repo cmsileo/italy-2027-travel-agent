@@ -1,15 +1,15 @@
 {
   "summary": {
-    "compared_at": "2026-12-26 17:11 UTC",
-    "scraper_snapshot_at": "2026-12-26 16:56 UTC",
+    "compared_at": "2026-12-26 21:14 UTC",
+    "scraper_snapshot_at": "2026-12-26 21:12 UTC",
     "serpapi_routes": 8,
-    "scraper_routes": 1,
-    "matched_routes": 1,
-    "coverage_pct": 12.5,
+    "scraper_routes": 0,
+    "matched_routes": 0,
+    "coverage_pct": 0.0,
     "within_4pct_accuracy_pct": 0.0,
-    "avg_abs_diff_usd": 288.0,
-    "avg_abs_diff_pct": 5.7,
-    "scraper_fetch_success_rate_pct": 12.5
+    "avg_abs_diff_usd": null,
+    "avg_abs_diff_pct": null,
+    "scraper_fetch_success_rate_pct": 0.0
   },
   "routes": [
     {
@@ -66,11 +66,11 @@
       "route": "MDT\u2192VCE/FCO\u2192MDT (2027-06-06..2027-06-17)",
       "serpapi_airfare_usd": 5070.0,
       "serpapi_airline": "American",
-      "scraper_airfare_usd": 5358.0,
-      "scraper_airline": "American",
-      "diff_usd": 288.0,
-      "diff_pct": 5.7,
-      "verdict": "Price Drift"
+      "scraper_airfare_usd": null,
+      "scraper_airline": null,
+      "diff_usd": null,
+      "diff_pct": null,
+      "verdict": "Scraper Missed"
     },
     {
       "route": "PHL\u2192MXP/FCO\u2192PHL (2027-06-06..2027-06-17)",
@@ -236,13 +236,13 @@
     },
     {
       "date": "2026-12-26",
-      "compared_at": "2026-12-26 17:11 UTC",
-      "matched_routes": 1,
+      "compared_at": "2026-12-26 21:14 UTC",
+      "matched_routes": 0,
       "serpapi_routes": 8,
-      "coverage_pct": 12.5,
+      "coverage_pct": 0.0,
       "within_4pct_accuracy_pct": 0.0,
-      "avg_abs_diff_usd": 288.0,
-      "avg_abs_diff_pct": 5.7
+      "avg_abs_diff_usd": null,
+      "avg_abs_diff_pct": null
     }
   ]
 }
