@@ -1,6 +1,6 @@
 {
   "summary": {
-    "compared_at": "2026-12-28 21:41 UTC",
+    "compared_at": "2026-12-28 21:51 UTC",
     "scraper_snapshot_at": "2026-12-28 21:39 UTC",
     "serpapi_routes": 8,
     "scraper_routes": 0,
@@ -14,7 +14,7 @@
   "routes": [
     {
       "route": "BWI\u2192MXP/FCO\u2192BWI (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 6046.0,
+      "serpapi_airfare_usd": 6152.0,
       "serpapi_airline": "Icelandair",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
@@ -24,8 +24,8 @@
     },
     {
       "route": "BWI\u2192VCE/FCO\u2192BWI (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 6125.0,
-      "serpapi_airline": "Icelandair",
+      "serpapi_airfare_usd": 6868.0,
+      "serpapi_airline": "British Airways",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
       "diff_usd": null,
@@ -34,8 +34,8 @@
     },
     {
       "route": "EWR\u2192MXP/FCO\u2192EWR (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 3861.0,
-      "serpapi_airline": "United",
+      "serpapi_airfare_usd": 2690.0,
+      "serpapi_airline": "Tap Air Portugal",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
       "diff_usd": null,
@@ -54,7 +54,7 @@
     },
     {
       "route": "MDT\u2192MXP/FCO\u2192MDT (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 5662.0,
+      "serpapi_airfare_usd": 5194.0,
       "serpapi_airline": "United",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
@@ -64,7 +64,7 @@
     },
     {
       "route": "MDT\u2192VCE/FCO\u2192MDT (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 5070.0,
+      "serpapi_airfare_usd": 5059.0,
       "serpapi_airline": "American",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
@@ -74,7 +74,7 @@
     },
     {
       "route": "PHL\u2192MXP/FCO\u2192PHL (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 4902.0,
+      "serpapi_airfare_usd": 4892.0,
       "serpapi_airline": "American / British Airways",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
@@ -84,7 +84,7 @@
     },
     {
       "route": "PHL\u2192VCE/FCO\u2192PHL (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 5146.0,
+      "serpapi_airfare_usd": 5136.0,
       "serpapi_airline": "British Airways",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
@@ -256,7 +256,7 @@
     },
     {
       "date": "2026-12-28",
-      "compared_at": "2026-12-28 21:41 UTC",
+      "compared_at": "2026-12-28 21:51 UTC",
       "matched_routes": 0,
       "serpapi_routes": 8,
       "coverage_pct": 0.0,
