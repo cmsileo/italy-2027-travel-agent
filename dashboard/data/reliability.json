@@ -1,15 +1,15 @@
 {
   "summary": {
-    "compared_at": "2026-12-31 04:38 UTC",
-    "scraper_snapshot_at": "2026-12-31 04:36 UTC",
+    "compared_at": "2026-12-31 18:58 UTC",
+    "scraper_snapshot_at": "2026-12-31 18:55 UTC",
     "serpapi_routes": 8,
-    "scraper_routes": 0,
-    "matched_routes": 0,
-    "coverage_pct": 0.0,
+    "scraper_routes": 2,
+    "matched_routes": 2,
+    "coverage_pct": 25.0,
     "within_4pct_accuracy_pct": 0.0,
-    "avg_abs_diff_usd": null,
-    "avg_abs_diff_pct": null,
-    "scraper_fetch_success_rate_pct": 0.0
+    "avg_abs_diff_usd": 703.5,
+    "avg_abs_diff_pct": 14.4,
+    "scraper_fetch_success_rate_pct": 25.0
   },
   "routes": [
     {
@@ -56,11 +56,11 @@
       "route": "MDT\u2192MXP/FCO\u2192MDT (2027-06-06..2027-06-17)",
       "serpapi_airfare_usd": 5131.0,
       "serpapi_airline": "American",
-      "scraper_airfare_usd": null,
-      "scraper_airline": null,
-      "diff_usd": null,
-      "diff_pct": null,
-      "verdict": "Scraper Missed"
+      "scraper_airfare_usd": 5429.0,
+      "scraper_airline": "American",
+      "diff_usd": 298.0,
+      "diff_pct": 5.8,
+      "verdict": "Price Drift"
     },
     {
       "route": "MDT\u2192VCE/FCO\u2192MDT (2027-06-06..2027-06-17)",
@@ -76,11 +76,11 @@
       "route": "PHL\u2192MXP/FCO\u2192PHL (2027-06-06..2027-06-17)",
       "serpapi_airfare_usd": 4818.0,
       "serpapi_airline": "American / British Airways",
-      "scraper_airfare_usd": null,
-      "scraper_airline": null,
-      "diff_usd": null,
-      "diff_pct": null,
-      "verdict": "Scraper Missed"
+      "scraper_airfare_usd": 5927.0,
+      "scraper_airline": "American and British Airways",
+      "diff_usd": 1109.0,
+      "diff_pct": 23.0,
+      "verdict": "Price Drift"
     },
     {
       "route": "PHL\u2192VCE/FCO\u2192PHL (2027-06-06..2027-06-17)",
@@ -286,13 +286,13 @@
     },
     {
       "date": "2026-12-31",
-      "compared_at": "2026-12-31 04:38 UTC",
-      "matched_routes": 0,
+      "compared_at": "2026-12-31 18:58 UTC",
+      "matched_routes": 2,
       "serpapi_routes": 8,
-      "coverage_pct": 0.0,
+      "coverage_pct": 25.0,
       "within_4pct_accuracy_pct": 0.0,
-      "avg_abs_diff_usd": null,
-      "avg_abs_diff_pct": null
+      "avg_abs_diff_usd": 703.5,
+      "avg_abs_diff_pct": 14.4
     }
   ]
 }
