@@ -1,20 +1,20 @@
 {
   "summary": {
-    "compared_at": "2026-12-31 18:58 UTC",
+    "compared_at": "2026-12-31 19:17 UTC",
     "scraper_snapshot_at": "2026-12-31 18:55 UTC",
     "serpapi_routes": 8,
     "scraper_routes": 2,
     "matched_routes": 2,
     "coverage_pct": 25.0,
     "within_4pct_accuracy_pct": 0.0,
-    "avg_abs_diff_usd": 703.5,
-    "avg_abs_diff_pct": 14.4,
+    "avg_abs_diff_usd": 714.0,
+    "avg_abs_diff_pct": 14.6,
     "scraper_fetch_success_rate_pct": 25.0
   },
   "routes": [
     {
       "route": "BWI\u2192MXP/FCO\u2192BWI (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 6086.0,
+      "serpapi_airfare_usd": 6085.0,
       "serpapi_airline": "Icelandair",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
@@ -24,7 +24,7 @@
     },
     {
       "route": "BWI\u2192VCE/FCO\u2192BWI (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 5845.0,
+      "serpapi_airfare_usd": 5844.0,
       "serpapi_airline": "Icelandair",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
@@ -54,17 +54,17 @@
     },
     {
       "route": "MDT\u2192MXP/FCO\u2192MDT (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 5131.0,
-      "serpapi_airline": "American",
+      "serpapi_airfare_usd": 5104.0,
+      "serpapi_airline": "United",
       "scraper_airfare_usd": 5429.0,
       "scraper_airline": "American",
-      "diff_usd": 298.0,
-      "diff_pct": 5.8,
+      "diff_usd": 325.0,
+      "diff_pct": 6.4,
       "verdict": "Price Drift"
     },
     {
       "route": "MDT\u2192VCE/FCO\u2192MDT (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 5429.0,
+      "serpapi_airfare_usd": 5029.0,
       "serpapi_airline": "American",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
@@ -74,18 +74,18 @@
     },
     {
       "route": "PHL\u2192MXP/FCO\u2192PHL (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 4818.0,
+      "serpapi_airfare_usd": 4824.0,
       "serpapi_airline": "American / British Airways",
       "scraper_airfare_usd": 5927.0,
       "scraper_airline": "American and British Airways",
-      "diff_usd": 1109.0,
-      "diff_pct": 23.0,
+      "diff_usd": 1103.0,
+      "diff_pct": 22.9,
       "verdict": "Price Drift"
     },
     {
       "route": "PHL\u2192VCE/FCO\u2192PHL (2027-06-06..2027-06-17)",
-      "serpapi_airfare_usd": 5062.0,
-      "serpapi_airline": "American / British Airways",
+      "serpapi_airfare_usd": 5068.0,
+      "serpapi_airline": "British Airways",
       "scraper_airfare_usd": null,
       "scraper_airline": null,
       "diff_usd": null,
@@ -286,13 +286,13 @@
     },
     {
       "date": "2026-12-31",
-      "compared_at": "2026-12-31 18:58 UTC",
+      "compared_at": "2026-12-31 19:17 UTC",
       "matched_routes": 2,
       "serpapi_routes": 8,
       "coverage_pct": 25.0,
       "within_4pct_accuracy_pct": 0.0,
-      "avg_abs_diff_usd": 703.5,
-      "avg_abs_diff_pct": 14.4
+      "avg_abs_diff_usd": 714.0,
+      "avg_abs_diff_pct": 14.6
     }
   ]
 }
