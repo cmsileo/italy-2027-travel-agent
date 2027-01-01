@@ -1,15 +1,15 @@
 {
   "summary": {
-    "compared_at": "2027-01-01 04:54 UTC",
-    "scraper_snapshot_at": "2027-01-01 04:51 UTC",
+    "compared_at": "2027-01-01 19:00 UTC",
+    "scraper_snapshot_at": "2027-01-01 18:58 UTC",
     "serpapi_routes": 8,
-    "scraper_routes": 0,
-    "matched_routes": 0,
-    "coverage_pct": 0.0,
+    "scraper_routes": 1,
+    "matched_routes": 1,
+    "coverage_pct": 12.5,
     "within_4pct_accuracy_pct": 0.0,
-    "avg_abs_diff_usd": null,
-    "avg_abs_diff_pct": null,
-    "scraper_fetch_success_rate_pct": 0.0
+    "avg_abs_diff_usd": 319.0,
+    "avg_abs_diff_pct": 5.5,
+    "scraper_fetch_success_rate_pct": 12.5
   },
   "routes": [
     {
@@ -26,11 +26,11 @@
       "route": "BWI\u2192VCE/FCO\u2192BWI (2027-06-06..2027-06-17)",
       "serpapi_airfare_usd": 5844.0,
       "serpapi_airline": "Icelandair",
-      "scraper_airfare_usd": null,
-      "scraper_airline": null,
-      "diff_usd": null,
-      "diff_pct": null,
-      "verdict": "Scraper Missed"
+      "scraper_airfare_usd": 6163.0,
+      "scraper_airline": "Icelandair",
+      "diff_usd": 319.0,
+      "diff_pct": 5.5,
+      "verdict": "Price Drift"
     },
     {
       "route": "EWR\u2192MXP/FCO\u2192EWR (2027-06-06..2027-06-17)",
@@ -296,13 +296,13 @@
     },
     {
       "date": "2027-01-01",
-      "compared_at": "2027-01-01 04:54 UTC",
-      "matched_routes": 0,
+      "compared_at": "2027-01-01 19:00 UTC",
+      "matched_routes": 1,
       "serpapi_routes": 8,
-      "coverage_pct": 0.0,
+      "coverage_pct": 12.5,
       "within_4pct_accuracy_pct": 0.0,
-      "avg_abs_diff_usd": null,
-      "avg_abs_diff_pct": null
+      "avg_abs_diff_usd": 319.0,
+      "avg_abs_diff_pct": 5.5
     }
   ]
 }
