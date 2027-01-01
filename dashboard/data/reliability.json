@@ -1,7 +1,7 @@
 {
   "summary": {
-    "compared_at": "2026-12-31 22:55 UTC",
-    "scraper_snapshot_at": "2026-12-31 22:55 UTC",
+    "compared_at": "2027-01-01 04:54 UTC",
+    "scraper_snapshot_at": "2027-01-01 04:51 UTC",
     "serpapi_routes": 8,
     "scraper_routes": 0,
     "matched_routes": 0,
@@ -287,6 +287,16 @@
     {
       "date": "2026-12-31",
       "compared_at": "2026-12-31 22:55 UTC",
+      "matched_routes": 0,
+      "serpapi_routes": 8,
+      "coverage_pct": 0.0,
+      "within_4pct_accuracy_pct": 0.0,
+      "avg_abs_diff_usd": null,
+      "avg_abs_diff_pct": null
+    },
+    {
+      "date": "2027-01-01",
+      "compared_at": "2027-01-01 04:54 UTC",
       "matched_routes": 0,
       "serpapi_routes": 8,
       "coverage_pct": 0.0,
